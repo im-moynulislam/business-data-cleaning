@@ -1,0 +1,38 @@
+DATA CLEANER
+
+SETUP (only the first time)
+  1. Unzip this folder.
+  2. Open a terminal inside the csv_cleaner folder.
+     (Windows: open the folder, click the address bar, type cmd, press Enter.)
+  3. Run:   pip install -r requirements.txt
+     (Mac: use pip3 instead of pip, and python3 instead of python.)
+
+EVERY TIME YOU HAVE A JOB
+  1. In the same folder run:   python -m streamlit run app.py
+     If it asks for an email, just press Enter.
+  2. Your browser opens. If not, go to  http://localhost:8501
+  3. Upload the file, choose the client, choose reject / flag,
+     click "Save settings and clean the file".
+  4. Download the reports.
+  To stop it, press Ctrl+C in the terminal.
+
+TRY IT NOW
+  Upload samples/customers.csv and play with the choices. You can't break anything.
+
+WHAT THE REPORTS ARE
+  ..._cleaned.csv     clean rows. Flagged rows are here, see the _flags column.
+  ..._review.csv      rows the client has to make a decision about, with the reason.
+  ..._errors.csv      rejected rows, with the reason.
+  ..._changes.csv     every value the program changed, before and after.
+  ..._summary.csv     the counts.
+  ..._report.xlsx     all of them in one Excel file. Good for sending to the client.
+
+FOLDERS
+  clients/   one settings file per client. Back this folder up.
+  output/    every job you have run, by client and date.
+
+WITHOUT THE FORM (optional)
+  python clean_csv.py data.csv --client example_flag_duplicates
+
+AFTER ANY CHANGE TO THE CODE
+  python test_cleaner.py      It should end with "All good."

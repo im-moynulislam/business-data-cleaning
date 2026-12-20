@@ -1,0 +1,7 @@
+customer_id,name,email,phone,country
+001,Rahim,rahim@example.com,01711111111,Bangladesh
+002,Karim,karim@example.com,01822222222,Bangladesh
+003,Rahim Uddin,RAHIM@example.com,01933333333,Bangladesh
+004,,nobody@example.com,01644444444,Bangladesh
+005,Sara,sara-at-example.com,01555555555,Namibia
+006,John,,01366666666,NA

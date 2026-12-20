@@ -1,0 +1,13 @@
+customer_id,name,email,phone,city,order_amount,signup_date
+C101,  RAHIM AHMED  , Rahim@Example.COM ,017-1111 1111,DHAKA,"1,200",15/03/2026
+C102,karim hossain,karim@example.com,018 2222 2222,chittagong,850,2026-03-16
+C103,Sara Khan,,01933333333,Sylhet,430,17-03-2026
+C104,Nusrat Jahan,nusrat@example.com,,Chattogram,-500,18/03/2026
+C105,Tanvir Islam,tanvir-at-example.com,01655555555,khulna,990,19/03/2026
+C106,Mitu Akter,mitu@example.com,01566666666,Rajshahi,abc,20/03/2026
+C107,Jamil Hasan,jamil@example.com,01377777777,dhaka,620,31/02/2026
+C108,Farhana Yasmin,farhana@example.com,01488888888,Dhaka,300,03/04/2026
+C109,Imran Ali,imran@example.com,01799999999,SYLHET,510,22 March 2026
+C109,Lima Begum,lima@example.com,01812121212,Barishal,275,23/03/2026
+,Unknown Person,unknown@example.com,01913131313,Dhaka,100,24/03/2026
+C111,,noname@example.com,01614141414,Rangpur,700,25/03/2026
