@@ -629,18 +629,17 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
         cleaned, changes = fill_missing_skus(cleaned, changes, inv)
     rejects, reviews, flags = validate_rows(cleaned, settings)
     processed, review, errors = build_results(cleaned, renamed, settings, rejects, reviews, flags)
-    # Only corrections visible in an output file are logged.
+    # Only corrections visible in an output file are logged. Review rows keep
+    # their safe fixes, so those fixes are logged too (applied_to says which file).
+    in_cleaned = changes["source_row"].isin(processed.index)
+    in_review = changes["source_row"].isin(review.index)
+    changes = changes.assign(applied_to=np.where(in_cleaned, "Cleaned file", "Review file"))[in_cleaned | in_review]
+    changes = changes.sort_values("source_row", kind="stable").reset_index(drop=True)
     if inv:
-        in_cleaned = changes["source_row"].isin(processed.index)
-        in_review = changes["source_row"].isin(review.index)
-        changes = changes.assign(applied_to=np.where(in_cleaned, "Cleaned file", "Review file"))[in_cleaned | in_review]
-        changes = changes.sort_values("source_row", kind="stable").reset_index(drop=True)
         stock_report, outcome = build_inventory(cleaned, processed, review, errors, settings)
         review["sku_used_for_calculation"] = [cleaned.at[row, inv["sku"]] for row in review.index]
         review["counted_in_stock"] = [outcome[row][0] for row in review.index]
         review["how_it_was_treated"] = [outcome[row][1] for row in review.index]
-    else:
-        changes = changes[changes["source_row"].isin(processed.index)].reset_index(drop=True)
 
     values = {
         "Client": label,

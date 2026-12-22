@@ -236,7 +236,7 @@ def test_na_is_kept_and_client_words_work(clean):
 
 def test_change_log(clean):
     log = clean(["order_id", "v"], [["A1", " x "]], {"v": {}})["changes"]
-    assert log.values.tolist() == [[2, "A1", "v", " x ", "x", "trimmed spaces"]]
+    assert log.values.tolist() == [[2, "A1", "v", " x ", "x", "trimmed spaces", "Cleaned file"]]
 
 
 # ---------------------------------------------------------------- validation
@@ -623,10 +623,22 @@ def test_every_row_in_a_duplicate_group_goes_to_review(run, second):
     assert len(run(CUSTOMER_HEADER, [first, second], CUSTOMER)["review"]) == 2
 
 
-def test_only_applied_corrections_are_logged(run):
+def test_corrections_in_review_rows_are_logged(run):
+    # The email is missing, so the row goes to review, but the name is still tidied
+    # there. A fix that appears in an output file must also appear in the change log.
     result = customer(run, email="", name="  RAHIM  ")
+    assert len(result["review"]) == 1
+    assert result["review"]["name"].iloc[0] == "Rahim"
+    # two fixes: the name, and the date 15/03/2026 -> 2026-03-15
+    assert len(result["changes"]) == 2
+    assert set(result["changes"]["applied_to"]) == {"Review file"}
+    assert result["summary"]["Automatic Fixes"].iloc[0] == 2
+
+
+def test_rejected_rows_are_never_logged(run):
+    result = customer(run, name="", email="  UPPER@X.COM ")
+    assert len(result["errors"]) == 1
     assert len(result["changes"]) == 0
-    assert result["summary"]["Automatic Fixes"].iloc[0] == 0
 
 
 # =====================================================================
