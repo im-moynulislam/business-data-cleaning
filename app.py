@@ -254,6 +254,28 @@ if st.checkbox("This client needs an inventory report (stock per product)",
     inventory["fill_sku"] = st.checkbox(
         "If the SKU is empty, fill it in when the product name matches exactly one SKU",
         value=saved_inv.get("fill_sku", False), key=ikey + "fill")
+    inventory["fill_sku_majority"] = st.checkbox(
+        "Also fill an empty SKU when most records with that product name use one SKU (needs the box above)",
+        value=saved_inv.get("fill_sku_majority", False), key=ikey + "fillmajority")
+    inventory["standardise_names"] = st.checkbox(
+        "Change a product name to the usual name of its SKU (capitals, spaces, small spelling mistakes)",
+        value=saved_inv.get("standardise_names", False), key=ikey + "names")
+    inventory["sku_name_check"] = rule_pick("If the SKU does not belong to the product name", "sku_name_check", {
+        "ignore": "Do nothing", "review": "Send to review and don't count it in stock",
+        "flag": "Flag it, but keep it in the cleaned file"})
+    use_outliers = st.checkbox(
+        "Report a quantity or price that is much bigger than usual for the product (for example an extra zero)",
+        value=bool(saved_inv.get("outlier_ratio")), key=ikey + "outliers")
+    if use_outliers:
+        inventory["outlier_ratio"] = st.number_input(
+            "How many times bigger than the usual value?", min_value=1.5, step=0.5,
+            value=float(saved_inv.get("outlier_ratio") or 4), key=ikey + "ratio")
+        inventory["outlier_action"] = rule_pick("A strange quantity or price is", "outlier_action", {
+            "review": "Sent to review (not counted in stock / not used in the value)",
+            "flag": "Flagged only"})
+    inventory["duplicate_entries"] = rule_pick("A record that repeats an earlier one (same product, date, quantity, price)",
+                                               "duplicate_entries", {
+        "count_all": "Count every record", "count_once": "Count it only once"})
     inventory["count_review"] = st.checkbox(
         "Records in the review file still count in stock, if their quantity is usable",
         value=saved_inv.get("count_review", True), key=ikey + "review")

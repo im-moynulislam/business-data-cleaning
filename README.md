@@ -45,6 +45,22 @@ A practical exercise involving an inventory dataset containing 120 records.
 - Flagging records requiring further review.
 - Generating cleaned and organized output files.
 
+**Settings for messier inventory files** (all optional, added to a client's settings file):
+
+| Where | Setting | What it does |
+|---|---|---|
+| a column | `"strip_time": true` | a date with a time (`2024-07-13 14:08:02`) is read as a date |
+| a column | `"date_formats": ["%d.%m.%Y", "%b %d, %Y"]` | more date styles, e.g. `02.11.2024`, `Jul 16, 2024` |
+| a number column | `"units": ["pc", "pcs", "nos"]` | `25 pcs` is read as `25` |
+| a text column | `"canonical": [...]` or `"auto"` | a spelling variant (`Accessory`, `Delta Suply`) is changed to the closest correct value; two equally close values are left alone |
+| `inventory` | `"standardise_names": true` | a product name is changed to the usual name of its SKU (capitals, spaces, small spelling mistakes) |
+| `inventory` | `"fill_sku_majority": true` | with `fill_sku`, a missing SKU is filled when most records with that name use one SKU |
+| `inventory` | `"sku_name_check": "review"` | a SKU that does not belong to the product name goes to review and is not counted |
+| `inventory` | `"outlier_ratio": 4` | a quantity or price 4 or more times bigger than the product's usual one (an extra zero) goes to review |
+| `inventory` | `"duplicate_entries": "count_once"` | a repeated record (same product, date, quantity, price) is counted only once |
+
+Every automatic change is written to the change log, one line per cell.
+
 ## Data Cleaning Workflow
 
 The general processing workflow includes:

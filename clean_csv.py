@@ -15,12 +15,14 @@ form, or copy a file in the clients/ folder and change it.
 The original file is never modified. Every run gets its own output folder.
 """
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 import warnings
@@ -75,6 +77,12 @@ class CleanerError(Exception):
 #   standardise      true (dates) -> write as YYYY-MM-DD, reading day before month
 #   date_formats     with standardise: accept ONLY these formats (plus YYYY-MM-DD),
 #                    e.g. ["%d/%m/%Y", "%m-%d-%Y", "%d-%b-%Y"]
+#   strip_time       true (dates, with standardise) -> "2024-07-13 14:08:02" counts as 2024-07-13
+#   units            ["pc", "pcs", "nos"] (numbers) -> "25 pcs" is read as 25
+#   canonical        ["Accessories", "Home"]  or  "auto"  (text) -> a spelling mistake or
+#                    a variant ("Accessory", "Delta Suply") is changed to the closest
+#                    correct value, only when exactly one value is clearly the closest.
+#                    "auto" learns the correct values from the values that appear often.
 #   compare          when are two values "the same": ignore_case / exact / digits_only
 #   aliases          other header names for this column, e.g. ["qty"]
 #   positive, min, max   for numbers
@@ -151,6 +159,13 @@ def check_settings(settings):
             raise CleanerError(f"Column '{column}': compare must be one of {COMPARE}")
         if spec.get("case", "keep") not in CASES:
             raise CleanerError(f"Column '{column}': case must be one of {CASES}")
+        canon = spec.get("canonical")
+        if canon is not None and canon != "auto" and not (
+                isinstance(canon, list) and canon and all(isinstance(c, str) and c.strip() for c in canon)):
+            raise CleanerError(f'Column \'{column}\': canonical must be "auto" or a list of words.')
+        units = spec.get("units")
+        if units is not None and not (isinstance(units, list) and all(isinstance(u, str) and u.strip() for u in units)):
+            raise CleanerError(f"Column '{column}': units must be a list of words, e.g. [\"pcs\", \"nos\"].")
         for problem in ("missing", "invalid", "duplicate", "negative"):
             if spec.get(problem, "ignore") not in ACTIONS:
                 raise CleanerError(f"Column '{column}': {problem} must be one of {ACTIONS}")
@@ -324,13 +339,26 @@ def read_number_text(value):
     return value
 
 
+def strip_units(value, units):
+    """'25 pcs' -> '25' (only when the rest is a plain number)."""
+    words = "|".join(re.escape(u.strip()) for u in sorted(units, key=len, reverse=True))
+    match = re.fullmatch(rf"(?i)([+-]?\d[\d,]*(?:\.\d+)?)\s*(?:{words})\.?", value)
+    return match.group(1) if match else value
+
+
 DATE_FORMATS = ["%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y",
                 "%d %b %Y", "%d %B %Y", "%d-%b-%Y", "%b %d, %Y", "%B %d, %Y"]
 
 
-def standard_date(value, formats=None):
-    """Return the date as YYYY-MM-DD (day before month), or None if not sure."""
+TIME_AT_END = re.compile(r"[ T](?:[01]?\d|2[0-3]):[0-5]\d(:[0-5]\d)?(\.\d+)?\s*(Z|[+-]\d{2}:?\d{2})?$")
+
+
+def standard_date(value, formats=None, strip_time=False):
+    """Return the date as YYYY-MM-DD (day before month), or None if not sure.
+    strip_time: a time of day after the date ("2024-07-13 14:08:02") is ignored."""
     text = re.sub(r"[ T]00:00(:00)?$", "", value)
+    if strip_time:
+        text = TIME_AT_END.sub("", text)
     for pattern in (["%Y-%m-%d"] + list(formats)) if formats else DATE_FORMATS:
         try:
             return datetime.strptime(text, pattern).date().isoformat()
@@ -357,9 +385,12 @@ def apply_column_rules(value, spec):
             done.append(what)
 
     if spec.get("type") in NUMBER_TYPES:
+        if spec.get("units"):
+            step(strip_units(value, spec["units"]), "removed unit text")
         step(read_number_text(value), "removed commas / currency symbol")
     if spec.get("type") == "date" and spec.get("standardise"):
-        step(standard_date(value, spec.get("date_formats")) or value, "date written as YYYY-MM-DD")
+        step(standard_date(value, spec.get("date_formats"), spec.get("strip_time")) or value,
+             "date written as YYYY-MM-DD")
     if spec.get("phone") and re.fullmatch(r"\+?[\d\s()./-]+", value):
         step(re.sub(r"[\s()./-]", "", value), "removed phone separators")
     case = spec.get("case", "keep")
@@ -401,6 +432,81 @@ def clean_cells(df, settings):
             values.append(new)
         cleaned[column] = values
     return cleaned, pd.DataFrame(records, columns=CHANGE_COLUMNS)
+
+
+def spelling_key(text):
+    """Capitals, extra spaces, dashes and dots do not matter: 'A.B.C  Traders' -> 'abc traders'."""
+    text = str(text).casefold().replace("-", " ").replace("_", " ")
+    return " ".join(re.sub(r"[^\w\s]", "", text).split())
+
+
+def closest_key(key, known, cutoff=0.8, margin=0.05):
+    """The one key in `known` that clearly looks like `key`, or None.
+    Two close candidates (a tie) mean None: it is better to leave a value than to guess."""
+    if key in known:
+        return key
+    scores = []
+    for other in known:
+        score = SequenceMatcher(None, key, other).ratio()
+        shorter = min(len(key), len(other))
+        common = len(os.path.commonprefix([key, other]))
+        if shorter >= 4 and common >= max(4, 0.75 * shorter):
+            score = max(score, 0.9)
+        if score >= cutoff:
+            scores.append((score, other))
+    scores.sort(reverse=True)
+    if scores and (len(scores) == 1 or scores[0][0] - scores[1][0] >= margin):
+        return scores[0][1]
+    return None
+
+
+def merge_changes(changes, updates, original):
+    """Add later corrections to the change log. updates: [(row, column, new value, what)].
+    A cell keeps ONE record: its original value and its final value."""
+    if not updates:
+        return changes
+    changes = changes.copy()
+    id_column = next((c for c in original.columns if normalize_header(c).endswith("_id")), None)
+    where = {(r, c): i for i, (r, c) in enumerate(zip(changes["source_row"], changes["column"]))}
+    new_records = []
+    for row, column, value, what in updates:
+        i = where.get((row, column))
+        if i is not None:
+            changes.iat[i, CHANGE_COLUMNS.index("new_value")] = value
+            changes.iat[i, CHANGE_COLUMNS.index("action")] = f"{changes.iat[i, CHANGE_COLUMNS.index('action')]}; {what}"
+        else:
+            record_id = original.at[row, id_column].strip() if id_column else ""
+            new_records.append([row, record_id, column, original.at[row, column], value, what])
+    if new_records:
+        changes = pd.concat([changes, pd.DataFrame(new_records, columns=CHANGE_COLUMNS)], ignore_index=True)
+    return changes
+
+
+def apply_canonical(cleaned, original, changes, settings):
+    """Columns with "canonical": change spelling variants to the correct value."""
+    cleaned, updates = cleaned.copy(), []
+    for column, spec in settings["columns"].items():
+        canon = spec.get("canonical")
+        if not canon or column not in cleaned.columns:
+            continue
+        filled = cleaned[column][cleaned[column] != ""]
+        if canon == "auto":
+            groups = defaultdict(Counter)
+            for value in filled:
+                groups[spelling_key(value)][value] += 1
+            floor = max(3, 0.01 * len(filled))
+            known = {k: sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+                     for k, c in groups.items() if sum(c.values()) >= floor and k}
+        else:
+            known = {spelling_key(c): c.strip() for c in canon}
+        if not known:
+            continue
+        for row, value in filled.items():
+            hit = closest_key(spelling_key(value), known)
+            if hit is not None and known[hit] != value:
+                cleaned.at[row, column] = known[hit]
+                updates.append((row, column, known[hit], f"changed to the usual spelling: {value} -> {known[hit]}"))
+    return cleaned, merge_changes(changes, updates, original)
 
 
 def find_invalid(series, spec):
@@ -625,9 +731,14 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
     if inv:
         settings = with_number_columns(settings)
     cleaned, changes = clean_cells(renamed, settings)
+    cleaned, changes = apply_canonical(cleaned, renamed, changes, settings)
+    held, price_ignored = {}, set()
     if inv:
         cleaned, changes = fill_missing_skus(cleaned, changes, inv)
+        cleaned, changes, mismatches = inventory_names(cleaned, renamed, changes, inv)
     rejects, reviews, flags = validate_rows(cleaned, settings)
+    if inv:
+        add_inventory_checks(cleaned, inv, mismatches, rejects, reviews, flags, held, price_ignored)
     processed, review, errors = build_results(cleaned, renamed, settings, rejects, reviews, flags)
     # Only corrections visible in an output file are logged. Review rows keep
     # their safe fixes, so those fixes are logged too (applied_to says which file).
@@ -636,7 +747,7 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
     changes = changes.assign(applied_to=np.where(in_cleaned, "Cleaned file", "Review file"))[in_cleaned | in_review]
     changes = changes.sort_values("source_row", kind="stable").reset_index(drop=True)
     if inv:
-        stock_report, outcome = build_inventory(cleaned, processed, review, errors, settings)
+        stock_report, outcome = build_inventory(cleaned, processed, review, errors, settings, held, price_ignored)
         review["sku_used_for_calculation"] = [cleaned.at[row, inv["sku"]] for row in review.index]
         review["counted_in_stock"] = [outcome[row][0] for row in review.index]
         review["how_it_was_treated"] = [outcome[row][1] for row in review.index]
@@ -709,6 +820,21 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
 #     "reorder_rule":  latest / highest / fixed   (+ "fixed_level": 10)
 #     "low_when":      below / at_or_below
 #     "note":          text printed on top of the report
+#     "standardise_names": true -> a product name is changed to the usual name of its SKU
+#                      when it only differs by capitals, spaces or a small spelling mistake
+#     "fill_sku_majority": true -> with fill_sku, a missing SKU is also filled when most
+#                      records with that product name (clearly more than 80%) use one SKU
+#     "sku_name_check": review / flag / ignore -> a SKU that does not belong to the product
+#                      name (this name is nearly always used with another SKU) is reported;
+#                      with "review" the record is not counted in stock
+#     "outlier_ratio": 5   -> a quantity or price 5 or more times BIGGER than the usual one
+#                      for that product (the median) is reported, e.g. an extra zero typed.
+#                      Needs 5 or more records of the product. Small values are not reported
+#                      because small deliveries and prices are normal.
+#     "outlier_action": review / flag (default review; with "review" a strange quantity is
+#                      not counted in stock and a strange price is not used in the value)
+#     "duplicate_entries": count_all / count_once -> count_once: a record that repeats an
+#                      earlier one (same product, date, quantity and price) is not counted again
 #   }
 
 INV_CHOICES = {
@@ -718,6 +844,8 @@ INV_CHOICES = {
     "missing_price": ["not_valued", "average", "exclude"],
     "reorder_rule": ["latest", "highest", "fixed"],
     "low_when": ["below", "at_or_below"],
+    "duplicate_entries": ["count_all", "count_once"],
+    "outlier_action": ["review", "flag"],
 }
 INV_COLUMN_KEYS = ["sku", "name", "category", "quantity", "price", "reorder", "date", "direction"]
 IN_WORDS = ["in", "stock in", "received", "receive", "purchase", "purchased", "return", "returned"]
@@ -731,6 +859,11 @@ def check_inventory_settings(settings, columns_in_file=None):
     for key, allowed in INV_CHOICES.items():
         if inv.get(key, allowed[0]) not in allowed:
             raise CleanerError(f'inventory: "{key}" must be one of {allowed}')
+    if inv.get("sku_name_check", "ignore") not in ACTIONS or inv.get("sku_name_check") == "reject":
+        raise CleanerError('inventory: "sku_name_check" must be review, flag or ignore')
+    ratio = inv.get("outlier_ratio")
+    if ratio is not None and (isinstance(ratio, bool) or not isinstance(ratio, (int, float)) or ratio <= 1):
+        raise CleanerError('inventory: "outlier_ratio" must be a number bigger than 1, e.g. 5')
     if not inv.get("sku") or not inv.get("quantity"):
         raise CleanerError("The inventory report needs a product ID (SKU) column and a quantity column.")
     if inv.get("rows_are") == "counts" and not inv.get("date"):
@@ -795,6 +928,132 @@ def fill_missing_skus(cleaned, changes, inv):
     return cleaned, changes
 
 
+def inventory_names(cleaned, original, changes, inv):
+    """Name checks that use the SKU: (1) tidy names to the usual name of the SKU,
+    (2) fill a missing SKU when the name clearly belongs to one SKU,
+    (3) find records whose SKU does not belong to the name.
+    Returns (cleaned, changes, {row: reason} for SKU / name mismatches)."""
+    sku, name = inv["sku"], inv.get("name")
+    wants = inv.get("standardise_names") or inv.get("fill_sku_majority") or inv.get("sku_name_check", "ignore") != "ignore"
+    if not name or not wants:
+        return cleaned, changes, {}
+    cleaned, updates, mismatches = cleaned.copy(), [], {}
+
+    # usual name of each SKU = the most common spelling of its most common name
+    per_sku = defaultdict(lambda: defaultdict(Counter))
+    shown = {}
+    for s, n in zip(cleaned[sku], cleaned[name]):
+        if s and n:
+            per_sku[_words(s)][spelling_key(n)][n] += 1
+            shown.setdefault(_words(s), s)
+    usual = {}  # SKU -> (key of the usual name, spelling)
+    for s, groups in per_sku.items():
+        if sum(sum(c.values()) for c in groups.values()) < 3:
+            continue
+        key, counter = max(groups.items(), key=lambda kv: (sum(kv[1].values()), kv[0]))
+        usual[s] = (key, sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[0][0])
+    owners = defaultdict(set)  # usual name key -> SKUs that use it
+    for s, (key, _) in usual.items():
+        owners[key].add(s)
+    owner = {k: next(iter(v)) for k, v in owners.items() if len(v) == 1}
+
+    votes = defaultdict(Counter)  # name key -> {SKU: records}
+    for s, n in zip(cleaned[sku], cleaned[name]):
+        if s and n:
+            votes[spelling_key(n)][_words(s)] += 1
+
+    # (2) fill a missing SKU: most records with this product name use one SKU
+    if inv.get("fill_sku_majority") and inv.get("fill_sku"):
+        for row in cleaned.index[(cleaned[sku] == "") & (cleaned[name] != "")]:
+            key = spelling_key(cleaned.at[row, name])
+            counter = votes.get(key)  # exact name (capitals / spaces ignored); no guessing from a likeness
+            if not counter:
+                continue
+            (top, top_n), rest = counter.most_common(1)[0], sum(counter.values()) - counter.most_common(1)[0][1]
+            if top_n >= 2 and top_n / (top_n + rest) > 0.8:
+                value = shown.get(top)
+                if value:
+                    cleaned.at[row, sku] = value
+                    updates.append((row, sku, value, f"SKU identified from product name '{cleaned.at[row, name]}'"))
+
+    # (1) tidy names, (3) find SKU / name mismatches
+    for row in cleaned.index:
+        s, n = _words(cleaned.at[row, sku]), cleaned.at[row, name]
+        if not s or not n:
+            continue
+        key = spelling_key(n)
+        if s in usual:
+            ukey, uname = usual[s]
+            if key == ukey:
+                hit = ukey
+            elif key in owner and owner[key] != s:
+                hit = None  # this is the name of another product
+            else:
+                hit = closest_key(key, [ukey], cutoff=0.85)
+            if hit is not None:
+                if inv.get("standardise_names") and n != uname:
+                    cleaned.at[row, name] = uname
+                    updates.append((row, name, uname, f"product name changed to the usual name: {n} -> {uname}"))
+                continue
+        likeness = key if key in owner else closest_key(key, owner.keys(), cutoff=0.88)
+        other = owner.get(likeness)
+        if other and other != s:
+            counts = votes.get(likeness, Counter())
+            total = sum(counts.values())
+            if total >= 3 and counts[other] / total > 0.8:
+                mismatches[row] = (f"Product ID {cleaned.at[row, sku]} does not match the product name "
+                                   f"'{n}' (this name is usually {shown[other]})")
+    return cleaned, merge_changes(changes, updates, original), mismatches
+
+
+def find_outliers(cleaned, inv):
+    """{row: {"quantity": reason, "price": reason}} for values far from the usual
+    value of the same product (median of its records)."""
+    ratio = inv.get("outlier_ratio")
+    found = defaultdict(dict)
+    if not ratio:
+        return found
+    for key in ("quantity", "price"):
+        column = inv.get(key)
+        if not column:
+            continue
+        by_sku = defaultdict(list)
+        for row, s, v in zip(cleaned.index, cleaned[inv["sku"]], cleaned[column]):
+            number = _number(v)
+            if s and number is not None and number > 0:
+                by_sku[_words(s)].append((row, number))
+        for items in by_sku.values():
+            if len(items) < 5:
+                continue
+            usual = float(np.median([v for _, v in items]))
+            for row, v in items:
+                if v >= usual * ratio:
+                    found[row][key] = f"Unusual {column}: {v:g} is much bigger than the usual {usual:g} for this product"
+    return found
+
+
+def add_inventory_checks(cleaned, inv, mismatches, rejects, reviews, flags, held, price_ignored):
+    """Report SKU/name mismatches and strange quantities or prices.
+    held: {row: reason} rows that must not be counted in stock.
+    price_ignored: rows whose price must not be used in the stock value."""
+    action = inv.get("sku_name_check", "ignore")
+    if action != "ignore":
+        for row, reason in mismatches.items():
+            (reviews if action == "review" else flags)[row].append(reason)
+            if action == "review":
+                held[row] = "product ID does not match the product name"
+    outliers = find_outliers(cleaned, inv)
+    action = inv.get("outlier_action", "review")
+    for row, found in outliers.items():
+        for key, reason in found.items():
+            (reviews if action == "review" else flags)[row].append(reason)
+            if action == "review":
+                if key == "quantity":
+                    held.setdefault(row, "unusual quantity, waiting for review")
+                else:
+                    price_ignored.add(row)
+
+
 def _number(text):
     try:
         value = float(text)
@@ -810,7 +1069,7 @@ def _date(text):
     return None
 
 
-def build_inventory(cleaned, processed, review, errors, settings):
+def build_inventory(cleaned, processed, review, errors, settings, held=None, price_ignored=None):
     """Return (report table, {source row: (counted Yes/No, explanation)})."""
     inv = settings["inventory"]
     mode = inv.get("rows_are", "entries")
@@ -822,6 +1081,9 @@ def build_inventory(cleaned, processed, review, errors, settings):
     qty_spec.pop("min", None)
     bad_qty = find_invalid(cleaned[inv["quantity"]], qty_spec)
     rejected, in_review = set(errors.index), set(review.index)
+    held, price_ignored = held or {}, price_ignored or set()
+    once = inv.get("duplicate_entries", "count_all") == "count_once"
+    seen = set()
 
     notes, groups, spelling = {}, defaultdict(list), {}
     for row, r in cleaned.iterrows():
@@ -837,11 +1099,13 @@ def build_inventory(cleaned, processed, review, errors, settings):
             "date": _date(r[inv["date"]]) if inv.get("date") else None,
             "why": None,
         }
-        if item["price"] is not None and item["price"] < 0:
+        if item["price"] is not None and (item["price"] < 0 or row in price_ignored):
             item["price"] = None
         q = item["qty"]
         if not key[0]:
             item["why"] = "no product ID"
+        elif row in held:
+            item["why"] = held[row]
         elif row in in_review and not inv.get("count_review", True):
             item["why"] = "waiting for review"
         elif q is None or bad_qty[row]:
@@ -862,6 +1126,12 @@ def build_inventory(cleaned, processed, review, errors, settings):
             item["why"] = "negative quantity"
         else:
             item["stock"] = q
+        if once and item["stock"] is not None and key[0]:
+            same = (_words(key[0]),) + tuple(
+                _number(r[inv[k]]) if k != "date" else r[inv[k]] for k in ("date", "quantity", "price") if inv.get(k))
+            if same in seen:
+                item["stock"], item["why"] = None, "repeats an earlier record (same product, date, quantity and price)"
+            seen.add(same)
         if (item["stock"] is not None and item["stock"] > 0 and item["price"] is None
                 and valuation != "none" and missing_price == "exclude" and mode != "counts"):
             item["stock"], item["why"] = None, "missing price"
@@ -1023,6 +1293,15 @@ def inventory_rules_table(settings):
     rules.append(("Restocking", text[inv.get("low_when", "below")]))
     rules.append(("Records under review", "Counted if they have a usable quantity and product ID."
                   if inv.get("count_review", True) else "Not counted until they have been reviewed."))
+    if inv.get("duplicate_entries") == "count_once":
+        rules.append(("Repeated records", "A record that repeats an earlier one (same product, date, quantity "
+                      "and price) is counted once."))
+    if inv.get("outlier_ratio") and inv.get("outlier_action", "review") == "review":
+        rules.append(("Unusual quantity or price", f"A value {inv['outlier_ratio']:g} or more times bigger than "
+                      "the usual one for the product is sent to review; an unusual quantity is not counted "
+                      "and an unusual price is not used in the value."))
+    if inv.get("sku_name_check") == "review":
+        rules.append(("Product ID and name do not match", "Sent to review and not counted in stock."))
     if inv.get("fill_sku") and inv.get("name"):
         rules.append(("Missing product ID", "Filled only when the product name matches exactly one existing ID."))
     if inv.get("note"):
