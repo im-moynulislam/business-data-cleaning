@@ -1,0 +1,371 @@
+﻿source_row,record_id,column,old_value,new_value,action,applied_to
+2,,category, Electronics ,Electronics,trimmed spaces,Cleaned file
+2,,last_received_date,04/07/2024,2024-07-04,date written as YYYY-MM-DD,Cleaned file
+3,,product_name,marker set 12,Marker Set 12,product name changed to the usual name: marker set 12 -> Marker Set 12,Cleaned file
+4,,supplier, Surma Supply ,Surma Supply,trimmed spaces,Cleaned file
+4,,last_received_date,07-02-2024,2024-07-02,date written as YYYY-MM-DD,Cleaned file
+5,,last_received_date,2/7/2024,2024-07-02,date written as YYYY-MM-DD,Cleaned file
+5,,supplier,JAMUNA ELECTRONICS,Jamuna Electronics,changed to the usual spelling: JAMUNA ELECTRONICS -> Jamuna Electronics,Cleaned file
+6,,last_received_date,3/7/2024,2024-07-03,date written as YYYY-MM-DD,Cleaned file
+8,,product_name,HDMI Cable 1.5m ,HDMI Cable 1.5m,trimmed spaces,Cleaned file
+8,,last_received_date,4/7/2024,2024-07-04,date written as YYYY-MM-DD,Cleaned file
+8,,supplier,karnaphuli trading,Karnaphuli Trading,changed to the usual spelling: karnaphuli trading -> Karnaphuli Trading,Cleaned file
+8,SKU1023,product_sku,,SKU1023,SKU identified from product name 'HDMI Cable 1.5m',Cleaned file
+9,,last_received_date,01/07/2024,2024-07-01,date written as YYYY-MM-DD,Cleaned file
+9,,product_name,lightning cable,Lightning Cable,product name changed to the usual name: lightning cable -> Lightning Cable,Cleaned file
+10,,last_received_date,04/07/2024,2024-07-04,date written as YYYY-MM-DD,Cleaned file
+11,,reorder_level, ,,trimmed spaces,Cleaned file
+11,,last_received_date,04-Jul-2024,2024-07-04,date written as YYYY-MM-DD,Cleaned file
+12,,last_received_date,04/07/2024,2024-07-04,date written as YYYY-MM-DD,Cleaned file
+13,,category, Accessories ,Accessories,trimmed spaces,Cleaned file
+13,,last_received_date,06-Jul-2024,2024-07-06,date written as YYYY-MM-DD,Cleaned file
+14,,last_received_date,06/07/2024,2024-07-06,date written as YYYY-MM-DD,Cleaned file
+15,,last_received_date,06/07/2024,2024-07-06,date written as YYYY-MM-DD,Cleaned file
+16,,last_received_date,06/07/2024,2024-07-06,date written as YYYY-MM-DD,Cleaned file
+16,,product_name,Memory Card 64GBs,Memory Card 64GB,product name changed to the usual name: Memory Card 64GBs -> Memory Card 64GB,Cleaned file
+17,,last_received_date,06-Jul-2024,2024-07-06,date written as YYYY-MM-DD,Cleaned file
+17,,category,Accessory,Accessories,changed to the usual spelling: Accessory -> Accessories,Cleaned file
+19,,supplier,   Orchid Wholesale   ,Orchid Wholesale,trimmed spaces,Cleaned file
+19,,last_received_date,07/07/2024,2024-07-07,date written as YYYY-MM-DD,Cleaned file
+20,,last_received_date,07/07/2024,2024-07-07,date written as YYYY-MM-DD,Cleaned file
+21,,last_received_date,7/7/2024,2024-07-07,date written as YYYY-MM-DD,Cleaned file
+23,,unit_price_bdt,Tk 450,450,removed commas / currency symbol,Cleaned file
+23,,last_received_date,not recorded,,null-like value set to blank,Cleaned file
+24,,last_received_date,08/07/2024,2024-07-08,date written as YYYY-MM-DD,Cleaned file
+25,,unit_price_bdt,189 Tk,189,removed commas / currency symbol,Cleaned file
+25,,last_received_date,08/07/2024,2024-07-08,date written as YYYY-MM-DD,Cleaned file
+26,,product_name,  Cable Organizer  ,Cable Organizer,trimmed spaces,Cleaned file
+26,,last_received_date,09/07/2024,2024-07-09,date written as YYYY-MM-DD,Cleaned file
+27,,last_received_date,09-Jul-2024,2024-07-09,date written as YYYY-MM-DD,Cleaned file
+28,,last_received_date,10/07/2024,2024-07-10,date written as YYYY-MM-DD,Cleaned file
+29,,quantity_in_stock,200.0,200,removed .0,Cleaned file
+29,,supplier,karnaphuli trading,Karnaphuli Trading,changed to the usual spelling: karnaphuli trading -> Karnaphuli Trading,Cleaned file
+30,,product_name,   Mouse Pad   ,Mouse Pad,trimmed spaces,Review file
+30,,quantity_in_stock,N/A,,null-like value set to blank,Review file
+30,,reorder_level,-,,null-like value set to blank,Review file
+31,,product_name, ,,trimmed spaces,Review file
+31,,last_received_date,10/07/2024,2024-07-10,date written as YYYY-MM-DD,Review file
+32,,last_received_date,11/07/2024,2024-07-11,date written as YYYY-MM-DD,Cleaned file
+33,,last_received_date,11/07/2024,2024-07-11,date written as YYYY-MM-DD,Cleaned file
+34,,last_received_date,12/07/2024,2024-07-12,date written as YYYY-MM-DD,Cleaned file
+35,,last_received_date,13/07/2024,2024-07-13,date written as YYYY-MM-DD,Cleaned file
+36,,last_received_date,2024-07-13 14:08:02,2024-07-13,date written as YYYY-MM-DD,Cleaned file
+38,,last_received_date,13/07/2024,2024-07-13,date written as YYYY-MM-DD,Cleaned file
+39,,last_received_date,13/07/2024,2024-07-13,date written as YYYY-MM-DD,Cleaned file
+40,,product_name,Power Bank 10000mAh ,Power Bank 10000mAh,trimmed spaces,Cleaned file
+41,,last_received_date,14/07/2024,2024-07-14,date written as YYYY-MM-DD,Cleaned file
+42,,product_name,   Phone Stand   ,Phone Stand,trimmed spaces,Cleaned file
+42,,last_received_date,07-15-2024,2024-07-15,date written as YYYY-MM-DD,Cleaned file
+43,,reorder_level,5.0,5,removed .0,Cleaned file
+44,,category,kitchen,Kitchen,standardised capitalisation / spaces,Cleaned file
+44,,last_received_date,15-Jul-2024,2024-07-15,date written as YYYY-MM-DD,Cleaned file
+44,,supplier,eastern imports,Eastern Imports,changed to the usual spelling: eastern imports -> Eastern Imports,Cleaned file
+45,,product_name, Bed Sheet Double ,Bed Sheet Double,trimmed spaces,Cleaned file
+45,,category,HOME,Home,standardised capitalisation / spaces,Cleaned file
+45,,last_received_date,15/07/2024,2024-07-15,date written as YYYY-MM-DD,Cleaned file
+47,,last_received_date,"Jul 16, 2024",2024-07-16,date written as YYYY-MM-DD,Cleaned file
+48,,last_received_date,16/07/2024,2024-07-16,date written as YYYY-MM-DD,Cleaned file
+49,,reorder_level, ,,trimmed spaces,Cleaned file
+49,,last_received_date,16/7/2024,2024-07-16,date written as YYYY-MM-DD,Cleaned file
+49,,supplier,DELTA SUPPLY,Delta Supply,changed to the usual spelling: DELTA SUPPLY -> Delta Supply,Cleaned file
+50,,last_received_date,17/07/2024,2024-07-17,date written as YYYY-MM-DD,Cleaned file
+50,,product_name,ballpoint pen,Ballpoint Pen,product name changed to the usual name: ballpoint pen -> Ballpoint Pen,Cleaned file
+51,,category,stationery,Stationery,standardised capitalisation / spaces,Review file
+52,,product_sku,SKU1059 ,SKU1059,trimmed spaces,Cleaned file
+52,,supplier,  Meghna Distribution  ,Meghna Distribution,trimmed spaces,Cleaned file
+53,,last_received_date,18/07/2024,2024-07-18,date written as YYYY-MM-DD,Cleaned file
+54,,unit_price_bdt,38/-,38,removed commas / currency symbol,Cleaned file
+54,,last_received_date,07-18-2024,2024-07-18,date written as YYYY-MM-DD,Cleaned file
+55,,product_name,LAPTOP STAND,Laptop Stand,product name changed to the usual name: LAPTOP STAND -> Laptop Stand,Review file
+56,,last_received_date,18/07/2024,2024-07-18,date written as YYYY-MM-DD,Cleaned file
+57,,last_received_date,18/07/2024,2024-07-18,date written as YYYY-MM-DD,Cleaned file
+58,,last_received_date,21/07/2024,2024-07-21,date written as YYYY-MM-DD,Cleaned file
+59,SKU1029,product_sku,,SKU1029,SKU identified from product name 'Screen Protector',Cleaned file
+60,,supplier, ,,trimmed spaces,Cleaned file
+60,,product_name,hand sanitizer 250ml,Hand Sanitizer 250ml,product name changed to the usual name: hand sanitizer 250ml -> Hand Sanitizer 250ml,Cleaned file
+61,,last_received_date,21/07/2024,2024-07-21,date written as YYYY-MM-DD,Cleaned file
+62,,last_received_date,21/07/2024,2024-07-21,date written as YYYY-MM-DD,Cleaned file
+63,,product_name,Car  Charger,Car Charger,product name changed to the usual name: Car  Charger -> Car Charger,Review file
+64,,supplier,abc traders,ABC Traders,changed to the usual spelling: abc traders -> ABC Traders,Cleaned file
+65,,last_received_date,22/07/2024,2024-07-22,date written as YYYY-MM-DD,Cleaned file
+65,,supplier,karnaphuli trading,Karnaphuli Trading,changed to the usual spelling: karnaphuli trading -> Karnaphuli Trading,Cleaned file
+66,,last_received_date,22/07/2024,2024-07-22,date written as YYYY-MM-DD,Cleaned file
+66,,supplier,surma supply,Surma Supply,changed to the usual spelling: surma supply -> Surma Supply,Cleaned file
+67,,last_received_date,22/07/2024,2024-07-22,date written as YYYY-MM-DD,Cleaned file
+68,,last_received_date,23/7/2024,2024-07-23,date written as YYYY-MM-DD,Cleaned file
+69,,last_received_date,23/07/2024,2024-07-23,date written as YYYY-MM-DD,Cleaned file
+69,SKU1039,product_sku,,SKU1039,SKU identified from product name 'Pillow Cover',Cleaned file
+70,,last_received_date,23/7/2024,2024-07-23,date written as YYYY-MM-DD,Cleaned file
+70,,supplier,karnaphuli trading,Karnaphuli Trading,changed to the usual spelling: karnaphuli trading -> Karnaphuli Trading,Cleaned file
+71,,last_received_date,23/07/2024,2024-07-23,date written as YYYY-MM-DD,Cleaned file
+72,,supplier, Orchid Wholesale ,Orchid Wholesale,trimmed spaces,Cleaned file
+72,,last_received_date,not recorded,,null-like value set to blank,Cleaned file
+73,,supplier,alif trading,Alif Trading,changed to the usual spelling: alif trading -> Alif Trading,Cleaned file
+74,,category,HOME,Home,standardised capitalisation / spaces,Cleaned file
+74,,last_received_date,24/7/2024,2024-07-24,date written as YYYY-MM-DD,Cleaned file
+74,,supplier,eastern imports,Eastern Imports,changed to the usual spelling: eastern imports -> Eastern Imports,Cleaned file
+75,,last_received_date,2024-07-25 08:13:27,2024-07-25,date written as YYYY-MM-DD,Cleaned file
+76,,last_received_date,25-Jul-2024,2024-07-25,date written as YYYY-MM-DD,Cleaned file
+77,,product_name,memory card 64gb,Memory Card 64GB,product name changed to the usual name: memory card 64gb -> Memory Card 64GB,Cleaned file
+79,,product_sku,SKU1032 ,SKU1032,trimmed spaces,Cleaned file
+79,,product_name, Backpack 25L,Backpack 25L,trimmed spaces,Cleaned file
+79,,last_received_date,07-27-2024,2024-07-27,date written as YYYY-MM-DD,Cleaned file
+80,,category,personal care,Personal Care,standardised capitalisation / spaces,Cleaned file
+80,,last_received_date,27/07/2024,2024-07-27,date written as YYYY-MM-DD,Cleaned file
+80,,product_name,toothbrush pack 4pc,Toothbrush Pack 4pc,product name changed to the usual name: toothbrush pack 4pc -> Toothbrush Pack 4pc,Cleaned file
+81,,product_sku,sku1056,SKU1056,converted to uppercase,Cleaned file
+81,,last_received_date,28/07/2024,2024-07-28,date written as YYYY-MM-DD,Cleaned file
+82,,last_received_date,29/07/2024,2024-07-29,date written as YYYY-MM-DD,Cleaned file
+83,,reorder_level, ,,trimmed spaces,Cleaned file
+83,,last_received_date,29/07/2024,2024-07-29,date written as YYYY-MM-DD,Cleaned file
+83,,supplier,delta supply,Delta Supply,changed to the usual spelling: delta supply -> Delta Supply,Cleaned file
+84,,last_received_date,29/07/2024,2024-07-29,date written as YYYY-MM-DD,Cleaned file
+85,,product_name,   USB Flash Drive 32GB   ,USB Flash Drive 32GB,trimmed spaces,Cleaned file
+85,,quantity_in_stock,6.0,6,removed .0,Cleaned file
+86,,last_received_date,30-Jul-2024,2024-07-30,date written as YYYY-MM-DD,Cleaned file
+86,,product_name,sticky notes,Sticky Notes,product name changed to the usual name: sticky notes -> Sticky Notes,Cleaned file
+87,,product_name, ,,trimmed spaces,Review file
+87,,category,accessories,Accessories,standardised capitalisation / spaces,Review file
+87,,supplier,Karnaphuli Trdg,Karnaphuli Trading,changed to the usual spelling: Karnaphuli Trdg -> Karnaphuli Trading,Review file
+88,,reorder_level,8.0,8,removed .0,Cleaned file
+89,,last_received_date,07-31-2024,2024-07-31,date written as YYYY-MM-DD,Cleaned file
+91,,last_received_date,2024-07-31 17:19:09,2024-07-31,date written as YYYY-MM-DD,Cleaned file
+92,,last_received_date,31/07/2024,2024-07-31,date written as YYYY-MM-DD,Cleaned file
+93,,reorder_level,5.0,5,removed .0,Cleaned file
+93,,last_received_date,01-Aug-2024,2024-08-01,date written as YYYY-MM-DD,Cleaned file
+93,SKU1027,product_sku,,SKU1027,SKU identified from product name 'Laptop Stand',Cleaned file
+94,,product_name,Knife  Set 5pc,Knife Set 5pc,product name changed to the usual name: Knife  Set 5pc -> Knife Set 5pc,Cleaned file
+96,,last_received_date,08-03-2024,2024-08-03,date written as YYYY-MM-DD,Cleaned file
+96,,supplier,DELTA SUPPLY,Delta Supply,changed to the usual spelling: DELTA SUPPLY -> Delta Supply,Cleaned file
+98,,last_received_date,04-Aug-2024,2024-08-04,date written as YYYY-MM-DD,Cleaned file
+100,,last_received_date,04-Aug-2024,2024-08-04,date written as YYYY-MM-DD,Cleaned file
+101,,last_received_date,08-04-2024,2024-08-04,date written as YYYY-MM-DD,Review file
+102,,supplier,MEGHNA DISTRIBUTION ,Meghna Distribution,trimmed spaces; changed to the usual spelling: MEGHNA DISTRIBUTION -> Meghna Distribution,Cleaned file
+103,,last_received_date,05/08/2024,2024-08-05,date written as YYYY-MM-DD,Cleaned file
+104,,last_received_date,06/08/2024,2024-08-06,date written as YYYY-MM-DD,Cleaned file
+105,,last_received_date,06/08/2024,2024-08-06,date written as YYYY-MM-DD,Cleaned file
+106,,last_received_date,06/08/2024,2024-08-06,date written as YYYY-MM-DD,Cleaned file
+107,,reorder_level,20.0,20,removed .0,Cleaned file
+107,,last_received_date,06/08/2024,2024-08-06,date written as YYYY-MM-DD,Cleaned file
+108,,reorder_level,5.0,5,removed .0,Cleaned file
+108,,last_received_date,07/08/2024,2024-08-07,date written as YYYY-MM-DD,Cleaned file
+109,,quantity_in_stock,N/A,,null-like value set to blank,Review file
+109,,last_received_date,07/08/2024,2024-08-07,date written as YYYY-MM-DD,Review file
+109,,product_name,water bottle,Water Bottle,product name changed to the usual name: water bottle -> Water Bottle,Review file
+111,,product_name,wired earphones,Wired Earphones,product name changed to the usual name: wired earphones -> Wired Earphones,Cleaned file
+112,,category,  HOME  ,Home,standardised capitalisation / spaces,Cleaned file
+112,,last_received_date,"Aug 10, 2024",2024-08-10,date written as YYYY-MM-DD,Cleaned file
+113,,last_received_date,13/08/2024,2024-08-13,date written as YYYY-MM-DD,Cleaned file
+114,,last_received_date,10/08/2024,2024-08-10,date written as YYYY-MM-DD,Cleaned file
+115,,last_received_date,10/08/2024,2024-08-10,date written as YYYY-MM-DD,Cleaned file
+116,,last_received_date,11/08/2024,2024-08-11,date written as YYYY-MM-DD,Cleaned file
+116,,supplier,orchid wholesale,Orchid Wholesale,changed to the usual spelling: orchid wholesale -> Orchid Wholesale,Cleaned file
+117,,last_received_date,not recorded,,null-like value set to blank,Cleaned file
+118,,last_received_date,10/08/2024,2024-08-10,date written as YYYY-MM-DD,Cleaned file
+119,,category,ELECTRONICS,Electronics,standardised capitalisation / spaces,Cleaned file
+121,,category,electronics,Electronics,standardised capitalisation / spaces,Cleaned file
+121,,supplier, ,,trimmed spaces,Cleaned file
+121,,product_name,USB Flash Dive 32GB,USB Flash Drive 32GB,product name changed to the usual name: USB Flash Dive 32GB -> USB Flash Drive 32GB,Cleaned file
+123,,last_received_date,13/8/2024,2024-08-13,date written as YYYY-MM-DD,Cleaned file
+125,,last_received_date,13-Aug-2024,2024-08-13,date written as YYYY-MM-DD,Cleaned file
+126,,last_received_date,14-Aug-2024,2024-08-14,date written as YYYY-MM-DD,Cleaned file
+127,,product_name,Notebook  A5,Notebook A5,product name changed to the usual name: Notebook  A5 -> Notebook A5,Cleaned file
+129,,last_received_date,15-Aug-2024,2024-08-15,date written as YYYY-MM-DD,Cleaned file
+131,,last_received_date,17/08/2024,2024-08-17,date written as YYYY-MM-DD,Cleaned file
+132,,last_received_date,17/08/2024,2024-08-17,date written as YYYY-MM-DD,Cleaned file
+132,,supplier,MEGHNA DISTRIBUTION,Meghna Distribution,changed to the usual spelling: MEGHNA DISTRIBUTION -> Meghna Distribution,Cleaned file
+135,,category,Home ,Home,trimmed spaces,Cleaned file
+135,,supplier,padma wholesale,Padma Wholesale,changed to the usual spelling: padma wholesale -> Padma Wholesale,Cleaned file
+136,,product_name,   Gel Pen Pack 5pc   ,Gel Pen Pack 5pc,trimmed spaces,Cleaned file
+136,,category,stationery,Stationery,standardised capitalisation / spaces,Cleaned file
+137,,last_received_date,18/08/2024,2024-08-18,date written as YYYY-MM-DD,Cleaned file
+138,,last_received_date,2024-08-18 16:04:56,2024-08-18,date written as YYYY-MM-DD,Cleaned file
+140,,supplier, abc traders,ABC Traders,trimmed spaces; changed to the usual spelling: abc traders -> ABC Traders,Cleaned file
+140,,last_received_date,19/08/2024,2024-08-19,date written as YYYY-MM-DD,Cleaned file
+141,,last_received_date,19-Aug-2024,2024-08-19,date written as YYYY-MM-DD,Cleaned file
+142,,product_name,water bottle,Water Bottle,product name changed to the usual name: water bottle -> Water Bottle,Cleaned file
+143,,reorder_level, ,,trimmed spaces,Review file
+143,,last_received_date,20/08/2024,2024-08-20,date written as YYYY-MM-DD,Review file
+144,,category,home,Home,standardised capitalisation / spaces,Cleaned file
+144,,last_received_date,20/08/2024,2024-08-20,date written as YYYY-MM-DD,Cleaned file
+144,,supplier,eastern imports,Eastern Imports,changed to the usual spelling: eastern imports -> Eastern Imports,Cleaned file
+145,,last_received_date,08-20-2024,2024-08-20,date written as YYYY-MM-DD,Cleaned file
+146,,last_received_date,21/8/2024,2024-08-21,date written as YYYY-MM-DD,Cleaned file
+147,,supplier,   Karnaphuli Trading   ,Karnaphuli Trading,trimmed spaces,Cleaned file
+148,,reorder_level,20.0,20,removed .0,Cleaned file
+150,,last_received_date,21/8/2024,2024-08-21,date written as YYYY-MM-DD,Cleaned file
+151,,last_received_date,22-Aug-2024,2024-08-22,date written as YYYY-MM-DD,Cleaned file
+152,,last_received_date,22/08/2024,2024-08-22,date written as YYYY-MM-DD,Cleaned file
+153,,last_received_date,24/08/2024,2024-08-24,date written as YYYY-MM-DD,Cleaned file
+154,,last_received_date,24/08/2024,2024-08-24,date written as YYYY-MM-DD,Cleaned file
+154,,supplier,karnaphuli trading,Karnaphuli Trading,changed to the usual spelling: karnaphuli trading -> Karnaphuli Trading,Cleaned file
+154,SKU1004,product_sku,,SKU1004,SKU identified from product name 'Ballpoint Pen',Cleaned file
+155,,last_received_date,24-Aug-2024,2024-08-24,date written as YYYY-MM-DD,Cleaned file
+156,,last_received_date,25/08/2024,2024-08-25,date written as YYYY-MM-DD,Cleaned file
+156,,supplier,DELTA SUPPLY,Delta Supply,changed to the usual spelling: DELTA SUPPLY -> Delta Supply,Cleaned file
+157,,last_received_date,25/08/2024,2024-08-25,date written as YYYY-MM-DD,Review file
+157,SKU1061,product_sku,,SKU1061,SKU identified from product name 'Highlighter Set',Review file
+159,,last_received_date,08-25-2024,2024-08-25,date written as YYYY-MM-DD,Cleaned file
+159,,supplier,rahman enterprise,Rahman Enterprise,changed to the usual spelling: rahman enterprise -> Rahman Enterprise,Cleaned file
+160,,last_received_date,25/8/2024,2024-08-25,date written as YYYY-MM-DD,Cleaned file
+161,,last_received_date,08-25-2024,2024-08-25,date written as YYYY-MM-DD,Cleaned file
+163,,unit_price_bdt,350 Tk,350,removed commas / currency symbol,Cleaned file
+163,,last_received_date,26/8/2024,2024-08-26,date written as YYYY-MM-DD,Cleaned file
+163,,supplier,rahman enterprise,Rahman Enterprise,changed to the usual spelling: rahman enterprise -> Rahman Enterprise,Cleaned file
+163,,product_name,wall clock,Wall Clock,product name changed to the usual name: wall clock -> Wall Clock,Cleaned file
+164,,last_received_date,26/08/2024,2024-08-26,date written as YYYY-MM-DD,Cleaned file
+165,,unit_price_bdt,60/-,60,removed commas / currency symbol,Cleaned file
+165,,last_received_date,28/08/2024,2024-08-28,date written as YYYY-MM-DD,Cleaned file
+165,,supplier,RAHMAN ENTERPRISE,Rahman Enterprise,changed to the usual spelling: RAHMAN ENTERPRISE -> Rahman Enterprise,Cleaned file
+166,,last_received_date,28/08/2024,2024-08-28,date written as YYYY-MM-DD,Cleaned file
+168,,last_received_date,08-29-2024,2024-08-29,date written as YYYY-MM-DD,Cleaned file
+168,,product_name,glass set 6pc,Glass Set 6pc,product name changed to the usual name: glass set 6pc -> Glass Set 6pc,Cleaned file
+169,,last_received_date,29/08/2024,2024-08-29,date written as YYYY-MM-DD,Cleaned file
+169,,category,Personal-Care,Personal Care,changed to the usual spelling: Personal-Care -> Personal Care,Cleaned file
+170,,last_received_date,29/08/2024,2024-08-29,date written as YYYY-MM-DD,Cleaned file
+171,,last_received_date,31/08/2024,2024-08-31,date written as YYYY-MM-DD,Cleaned file
+172,,last_received_date,31/08/2024,2024-08-31,date written as YYYY-MM-DD,Cleaned file
+173,,supplier,Jamuna Electronics ,Jamuna Electronics,trimmed spaces,Cleaned file
+175,,quantity_in_stock,60.0,60,removed .0,Cleaned file
+175,,supplier, ,,trimmed spaces,Cleaned file
+176,,last_received_date,01/09/2024,2024-09-01,date written as YYYY-MM-DD,Review file
+177,,category,kitchen,Kitchen,standardised capitalisation / spaces,Cleaned file
+179,,last_received_date,01/09/2024,2024-09-01,date written as YYYY-MM-DD,Cleaned file
+179,,supplier,Shapla Trader,Shapla Traders,changed to the usual spelling: Shapla Trader -> Shapla Traders,Cleaned file
+179,,product_name,electric kettle 1.5l,Electric Kettle 1.5L,product name changed to the usual name: electric kettle 1.5l -> Electric Kettle 1.5L,Cleaned file
+181,,last_received_date,02/09/2024,2024-09-02,date written as YYYY-MM-DD,Cleaned file
+181,,category,Accessory,Accessories,changed to the usual spelling: Accessory -> Accessories,Cleaned file
+182,,last_received_date,10/09/2024,2024-09-10,date written as YYYY-MM-DD,Cleaned file
+183,,supplier,meghna distribution,Meghna Distribution,changed to the usual spelling: meghna distribution -> Meghna Distribution,Cleaned file
+184,,category,   Electronics   ,Electronics,trimmed spaces,Cleaned file
+184,,last_received_date,03/09/2024,2024-09-03,date written as YYYY-MM-DD,Cleaned file
+185,,category,  Electronics  ,Electronics,trimmed spaces,Cleaned file
+185,,last_received_date,03/09/2024,2024-09-03,date written as YYYY-MM-DD,Cleaned file
+186,,last_received_date,09-03-2024,2024-09-03,date written as YYYY-MM-DD,Cleaned file
+187,,product_name,   USB Flash Drive 32GB   ,USB Flash Drive 32GB,trimmed spaces,Cleaned file
+187,,last_received_date,03-Sep-2024,2024-09-03,date written as YYYY-MM-DD,Cleaned file
+187,,supplier,alif trading,Alif Trading,changed to the usual spelling: alif trading -> Alif Trading,Cleaned file
+188,,product_name,notebook a5,Notebook A5,product name changed to the usual name: notebook a5 -> Notebook A5,Cleaned file
+189,,quantity_in_stock,95.0,95,removed .0,Cleaned file
+189,,supplier,orchid wholesale,Orchid Wholesale,changed to the usual spelling: orchid wholesale -> Orchid Wholesale,Cleaned file
+191,,last_received_date,07/09/2024,2024-09-07,date written as YYYY-MM-DD,Cleaned file
+192,,last_received_date,8/9/2024,2024-09-08,date written as YYYY-MM-DD,Cleaned file
+193,,product_name,Non-stick Pan 24cm ,Non-stick Pan 24cm,trimmed spaces,Cleaned file
+194,,product_sku,  SKU1042  ,SKU1042,trimmed spaces,Cleaned file
+195,,last_received_date,09-Sep-2024,2024-09-09,date written as YYYY-MM-DD,Cleaned file
+196,,last_received_date,02/09/2024,2024-09-02,date written as YYYY-MM-DD,Cleaned file
+199,,last_received_date,10/09/2024,2024-09-10,date written as YYYY-MM-DD,Cleaned file
+199,,supplier,PADMA WHOLESALE,Padma Wholesale,changed to the usual spelling: PADMA WHOLESALE -> Padma Wholesale,Cleaned file
+199,SKU1044,product_sku,,SKU1044,SKU identified from product name 'Hanger Set 12pc',Cleaned file
+203,,last_received_date,09-11-2024,2024-09-11,date written as YYYY-MM-DD,Cleaned file
+204,,supplier,Padma Wholesale ,Padma Wholesale,trimmed spaces,Cleaned file
+204,,last_received_date,11/09/2024,2024-09-11,date written as YYYY-MM-DD,Cleaned file
+205,,product_name,BLUETOOTH EARBUDS,Bluetooth Earbuds,product name changed to the usual name: BLUETOOTH EARBUDS -> Bluetooth Earbuds,Cleaned file
+206,,category,   Electronics   ,Electronics,trimmed spaces,Cleaned file
+207,,last_received_date,09-11-2024,2024-09-11,date written as YYYY-MM-DD,Cleaned file
+208,,last_received_date,12/09/2024,2024-09-12,date written as YYYY-MM-DD,Cleaned file
+209,,last_received_date,09-12-2024,2024-09-12,date written as YYYY-MM-DD,Cleaned file
+210,,last_received_date,12/09/2024,2024-09-12,date written as YYYY-MM-DD,Cleaned file
+211,,last_received_date,12/09/2024,2024-09-12,date written as YYYY-MM-DD,Review file
+212,,last_received_date,12/09/2024,2024-09-12,date written as YYYY-MM-DD,Cleaned file
+212,,product_name,Gel  Pen Pack 5pc,Gel Pen Pack 5pc,product name changed to the usual name: Gel  Pen Pack 5pc -> Gel Pen Pack 5pc,Cleaned file
+213,,unit_price_bdt,460 Tk,460,removed commas / currency symbol,Cleaned file
+213,,last_received_date,14/09/2024,2024-09-14,date written as YYYY-MM-DD,Cleaned file
+214,,last_received_date,14/09/2024,2024-09-14,date written as YYYY-MM-DD,Cleaned file
+217,,last_received_date,15-Sep-2024,2024-09-15,date written as YYYY-MM-DD,Cleaned file
+219,,last_received_date,15/09/2024,2024-09-15,date written as YYYY-MM-DD,Cleaned file
+220,,supplier,meghna distribution,Meghna Distribution,changed to the usual spelling: meghna distribution -> Meghna Distribution,Cleaned file
+221,,last_received_date,16/09/2024,2024-09-16,date written as YYYY-MM-DD,Cleaned file
+222,,product_name,Bluetooh Earbuds,Bluetooth Earbuds,product name changed to the usual name: Bluetooh Earbuds -> Bluetooth Earbuds,Cleaned file
+223,,last_received_date,17/09/2024,2024-09-17,date written as YYYY-MM-DD,Cleaned file
+224,,last_received_date,17/09/2024,2024-09-17,date written as YYYY-MM-DD,Cleaned file
+225,,last_received_date,2024-09-17 19:07:20,2024-09-17,date written as YYYY-MM-DD,Cleaned file
+226,,last_received_date,17/09/2024,2024-09-17,date written as YYYY-MM-DD,Cleaned file
+227,,last_received_date,17/09/2024,2024-09-17,date written as YYYY-MM-DD,Cleaned file
+227,,supplier,delta supply,Delta Supply,changed to the usual spelling: delta supply -> Delta Supply,Cleaned file
+228,,product_sku,SKU1050 ,SKU1050,trimmed spaces,Cleaned file
+228,,product_name, Cutting Board,Cutting Board,trimmed spaces,Cleaned file
+229,,product_sku,sku1002,SKU1002,converted to uppercase,Cleaned file
+230,,product_name, Bed Sheet Double ,Bed Sheet Double,trimmed spaces,Cleaned file
+230,,last_received_date,19/09/2024,2024-09-19,date written as YYYY-MM-DD,Cleaned file
+230,,supplier,eastern imports,Eastern Imports,changed to the usual spelling: eastern imports -> Eastern Imports,Cleaned file
+231,,category,   Kitchen   ,Kitchen,trimmed spaces,Cleaned file
+231,,last_received_date,19/09/2024,2024-09-19,date written as YYYY-MM-DD,Cleaned file
+232,,last_received_date,19-Sep-2024,2024-09-19,date written as YYYY-MM-DD,Cleaned file
+233,,last_received_date,21/09/2024,2024-09-21,date written as YYYY-MM-DD,Cleaned file
+233,,product_name,HIGHLIGHTER SET,Highlighter Set,product name changed to the usual name: HIGHLIGHTER SET -> Highlighter Set,Cleaned file
+234,,last_received_date,21-Sep-2024,2024-09-21,date written as YYYY-MM-DD,Cleaned file
+235,,supplier,  Delta Supply  ,Delta Supply,trimmed spaces,Cleaned file
+235,,last_received_date,21/09/2024,2024-09-21,date written as YYYY-MM-DD,Cleaned file
+236,,last_received_date,21/09/2024,2024-09-21,date written as YYYY-MM-DD,Cleaned file
+237,,category,STATIONERY,Stationery,standardised capitalisation / spaces,Cleaned file
+237,,last_received_date,21/9/2024,2024-09-21,date written as YYYY-MM-DD,Cleaned file
+237,SKU1058,product_sku,,SKU1058,SKU identified from product name 'Marker Set 12',Cleaned file
+238,,last_received_date,21/09/2024,2024-09-21,date written as YYYY-MM-DD,Cleaned file
+239,,last_received_date,21/09/2024,2024-09-21,date written as YYYY-MM-DD,Cleaned file
+239,SKU1019,product_sku,,SKU1019,SKU identified from product name 'Extension Board 4-Socket',Cleaned file
+240,,supplier,Jamuna Electronics ,Jamuna Electronics,trimmed spaces,Cleaned file
+240,,last_received_date,22/09/2024,2024-09-22,date written as YYYY-MM-DD,Cleaned file
+241,,last_received_date,22/09/2024,2024-09-22,date written as YYYY-MM-DD,Cleaned file
+242,,last_received_date,23/09/2024,2024-09-23,date written as YYYY-MM-DD,Cleaned file
+243,,product_name,   Backpack 25L   ,Backpack 25L,trimmed spaces,Cleaned file
+243,,supplier,surma supply,Surma Supply,changed to the usual spelling: surma supply -> Surma Supply,Cleaned file
+248,,last_received_date,24/09/2024,2024-09-24,date written as YYYY-MM-DD,Cleaned file
+250,,last_received_date,09-24-2024,2024-09-24,date written as YYYY-MM-DD,Cleaned file
+250,,supplier,alif trading,Alif Trading,changed to the usual spelling: alif trading -> Alif Trading,Cleaned file
+250,,product_name,NON-STICK PAN 24CM,Non-stick Pan 24cm,product name changed to the usual name: NON-STICK PAN 24CM -> Non-stick Pan 24cm,Cleaned file
+251,,last_received_date,25/09/2024,2024-09-25,date written as YYYY-MM-DD,Cleaned file
+252,,last_received_date,25/09/2024,2024-09-25,date written as YYYY-MM-DD,Cleaned file
+253,,supplier,  Delta Supply  ,Delta Supply,trimmed spaces,Cleaned file
+253,,last_received_date,25/09/2024,2024-09-25,date written as YYYY-MM-DD,Cleaned file
+254,,last_received_date,26/09/2024,2024-09-26,date written as YYYY-MM-DD,Cleaned file
+256,,last_received_date,26/09/2024,2024-09-26,date written as YYYY-MM-DD,Cleaned file
+257,,supplier,  Padma Wholesale  ,Padma Wholesale,trimmed spaces,Cleaned file
+257,,last_received_date,27/09/2024,2024-09-27,date written as YYYY-MM-DD,Cleaned file
+259,,last_received_date,28/9/2024,2024-09-28,date written as YYYY-MM-DD,Cleaned file
+260,,last_received_date,28/9/2024,2024-09-28,date written as YYYY-MM-DD,Cleaned file
+262,,category, Electronics ,Electronics,trimmed spaces,Cleaned file
+263,,last_received_date,not recorded,,null-like value set to blank,Cleaned file
+265,,supplier,padma wholesale,Padma Wholesale,changed to the usual spelling: padma wholesale -> Padma Wholesale,Cleaned file
+265,,product_name,Phone Charger 20Ws,Phone Charger 20W,product name changed to the usual name: Phone Charger 20Ws -> Phone Charger 20W,Cleaned file
+266,,supplier,PADMA WHOLESALE,Padma Wholesale,changed to the usual spelling: PADMA WHOLESALE -> Padma Wholesale,Cleaned file
+267,,category,Home & Living,Home,changed to the usual spelling: Home & Living -> Home,Cleaned file
+268,,last_received_date,30/09/2024,2024-09-30,date written as YYYY-MM-DD,Cleaned file
+270,,last_received_date,1/10/2024,2024-10-01,date written as YYYY-MM-DD,Cleaned file
+271,,supplier, Delta Supply ,Delta Supply,trimmed spaces,Review file
+271,,last_received_date,01/10/2024,2024-10-01,date written as YYYY-MM-DD,Review file
+272,,last_received_date,02/10/2024,2024-10-02,date written as YYYY-MM-DD,Cleaned file
+272,,product_name,umbrella folding,Umbrella Folding,product name changed to the usual name: umbrella folding -> Umbrella Folding,Cleaned file
+273,,last_received_date,02/10/2024,2024-10-02,date written as YYYY-MM-DD,Cleaned file
+274,,last_received_date,02/10/2024,2024-10-02,date written as YYYY-MM-DD,Cleaned file
+275,,last_received_date,02/10/2024,2024-10-02,date written as YYYY-MM-DD,Cleaned file
+277,,category,personal care,Personal Care,standardised capitalisation / spaces,Cleaned file
+279,,last_received_date,03-Oct-2024,2024-10-03,date written as YYYY-MM-DD,Cleaned file
+279,,product_name,EMERGENCY LIGHT,Emergency Light,product name changed to the usual name: EMERGENCY LIGHT -> Emergency Light,Cleaned file
+280,,last_received_date,03/10/2024,2024-10-03,date written as YYYY-MM-DD,Cleaned file
+281,,category, Kitchen ,Kitchen,trimmed spaces,Cleaned file
+281,,last_received_date,03/10/2024,2024-10-03,date written as YYYY-MM-DD,Cleaned file
+284,,product_name, Car Charger ,Car Charger,trimmed spaces,Cleaned file
+285,,last_received_date,05/10/2024,2024-10-05,date written as YYYY-MM-DD,Cleaned file
+286,,last_received_date,06/10/2024,2024-10-06,date written as YYYY-MM-DD,Cleaned file
+286,,product_name,Memory Card 64GBs,Memory Card 64GB,product name changed to the usual name: Memory Card 64GBs -> Memory Card 64GB,Cleaned file
+287,,supplier,ABC TRADERS,ABC Traders,changed to the usual spelling: ABC TRADERS -> ABC Traders,Cleaned file
+288,,last_received_date,06-Oct-2024,2024-10-06,date written as YYYY-MM-DD,Cleaned file
+289,,quantity_in_stock,140.0,140,removed .0,Cleaned file
+289,,unit_price_bdt,BDT 175,175,removed commas / currency symbol,Cleaned file
+289,,last_received_date,06-Oct-2024,2024-10-06,date written as YYYY-MM-DD,Cleaned file
+290,,product_sku, ,SKU1066,trimmed spaces; SKU identified from product name 'Calculator Scientific',Cleaned file
+290,,last_received_date,06/10/2024,2024-10-06,date written as YYYY-MM-DD,Cleaned file
+291,SKU1018,product_sku,,SKU1018,SKU identified from product name 'LED Bulb 9W',Cleaned file
+292,,supplier, ,,trimmed spaces,Cleaned file
+293,,quantity_in_stock,25 pc,25,removed unit text,Cleaned file
+293,,last_received_date,08/10/2024,2024-10-08,date written as YYYY-MM-DD,Cleaned file
+293,,product_name,knife set 5pc,Knife Set 5pc,product name changed to the usual name: knife set 5pc -> Knife Set 5pc,Cleaned file
+296,,category,home,Home,standardised capitalisation / spaces,Cleaned file
+297,,product_name,  Rice Cooker 1.8L  ,Rice Cooker 1.8L,trimmed spaces,Cleaned file
+297,,last_received_date,09/10/2024,2024-10-09,date written as YYYY-MM-DD,Cleaned file
+298,,supplier,   Eastern Imports   ,Eastern Imports,trimmed spaces,Cleaned file
+298,,last_received_date,09/10/2024,2024-10-09,date written as YYYY-MM-DD,Cleaned file
+299,,last_received_date,09/10/2024,2024-10-09,date written as YYYY-MM-DD,Cleaned file
+300,,last_received_date,10-Oct-2024,2024-10-10,date written as YYYY-MM-DD,Cleaned file
+301,,last_received_date,12/10/2024,2024-10-12,date written as YYYY-MM-DD,Cleaned file

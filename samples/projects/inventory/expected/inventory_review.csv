@@ -1,0 +1,23 @@
+﻿_source_row,product_sku,product_name,category,quantity_in_stock,unit_price_bdt,reorder_level,supplier,last_received_date,_review_reason,sku_used_for_calculation,counted_in_stock,how_it_was_treated
+22,SKU1059,Stapler,Stationery,150,950,30,Alif Trading,2024-07-08,Unusual unit_price_bdt: 950 is much bigger than the usual 92.5 for this product,SKU1059,Yes,Units counted; this record has no price
+30,SKU1028,Mouse Pad,Accessories,,107,,Alif Trading,2024-07-10,Missing quantity_in_stock,SKU1028,No,Not counted: missing or invalid quantity
+31,SKU1059,,Stationery,76,90,30,Meghna Distribution,2024-07-10,Missing product_name,SKU1059,Yes,Counted
+46,SKU1001,Notebook A5,Stationery,300,-76,50,Delta Supply,2024-07-15,Negative unit_price_bdt,SKU1001,Yes,Units counted; this record has no price
+51,SKU1056,Notebook A4,Stationery,460,108,80,Delta Supply,31/06/2024,Invalid last_received_date,SKU1056,Yes,Counted
+55,SKU1027,Laptop Stand,Accessories,,635,5,Karnaphuli Trading,2024-07-18,Missing quantity_in_stock,SKU1027,No,Not counted: missing or invalid quantity
+63,SKU1017,Car Charger,Electronics,,240,10,Jamuna Electronics,2024-07-21,Missing quantity_in_stock,SKU1017,No,Not counted: missing or invalid quantity
+78,SKU1012,Bluetooth Earbuds,Electronics,90,,20,Delta Supply,2024-07-27,Missing unit_price_bdt,SKU1012,Yes,Units counted; this record has no price
+87,SKU1008,,Accessories,85,395,15,Karnaphuli Trading,2024-07-31,Missing product_name,SKU1008,Yes,Counted
+101,SKU1059,Stapler,Stationery,-8,91,30,Meghna Distribution,2024-08-04,Negative quantity,SKU1059,No,Not counted: negative quantity
+109,SKU1005,Water Bottle,Home,,235,30,Rahman Enterprise,2024-08-07,Missing quantity_in_stock,SKU1005,No,Not counted: missing or invalid quantity
+133,SKU1027,Laptop Stand,Accessories,55,-645,5,Karnaphuli Trading,2024-08-17,Negative unit_price_bdt,SKU1027,Yes,Units counted; this record has no price
+143,SKU1044,Hanger Set 12pc,Home,-40,144,,Padma Wholesale,2024-08-20,Negative quantity,SKU1044,No,Not counted: negative quantity
+157,SKU1061,Highlighter Set,Stationery,,128,30,Surma Supply,2024-08-25,Missing quantity_in_stock,SKU1061,No,Not counted: missing or invalid quantity
+176,SKU1009,Micro USB Cable,Electronics,,69,25,Delta Supply,2024-09-01,Missing quantity_in_stock,SKU1009,No,Not counted: missing or invalid quantity
+201,SKU1036,Wall Clock,Home,65,330,5,Rahman Enterprise,2024-09-11,"Possible duplicate (same product_sku + last_received_date + quantity_in_stock + unit_price_bdt), found on rows 201, 202",SKU1036,Yes,Counted
+202,SKU1036,Wall Clock,Home,65,330,5,Rahman Enterprise,2024-09-11,"Possible duplicate (same product_sku + last_received_date + quantity_in_stock + unit_price_bdt), found on rows 201, 202",SKU1036,No,"Not counted: repeats an earlier record (same product, date, quantity and price)"
+211,SKU1027,Laptop Stand,Accessories,,685,,Karnaphuli Trading,2024-09-12,Missing quantity_in_stock,SKU1027,No,Not counted: missing or invalid quantity
+216,SKU1031,Cable Organizer,Accessories,156,58,25,Eastern Imports,31/13/2024,Invalid last_received_date,SKU1031,Yes,Counted
+244,SKU1019,Extension Board 4-Socket,Electronics,20,385,15,Meghna Distribution,2024-09-24,"Possible duplicate (same product_sku + last_received_date + quantity_in_stock + unit_price_bdt), found on rows 244, 245",SKU1019,Yes,Counted
+245,SKU1019,Extension Board 4-Socket,Electronics,20,385,15,Meghna Distribution,2024-09-24,"Possible duplicate (same product_sku + last_received_date + quantity_in_stock + unit_price_bdt), found on rows 244, 245",SKU1019,No,"Not counted: repeats an earlier record (same product, date, quantity and price)"
+271,SKU1055,Glass Set 6pc,Kitchen,,285,20,Delta Supply,2024-10-01,Missing quantity_in_stock,SKU1055,No,Not counted: missing or invalid quantity

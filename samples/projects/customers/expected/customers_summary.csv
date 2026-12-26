@@ -1,0 +1,2 @@
+﻿Client,Rows Read,Cleaned Records,Needs Review,Rejected Records,Flagged Records,Automatic Fixes,Flagged Records Means
+customers,300,238,57,5,62,446,"Records with at least one validation problem (review, rejected or flagged)"

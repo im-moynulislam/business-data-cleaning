@@ -1,0 +1,2 @@
+# the sample data is compared byte for byte: Git must not change its line endings
+samples/**/*.csv -text

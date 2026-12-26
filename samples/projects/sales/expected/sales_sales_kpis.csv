@@ -1,0 +1,14 @@
+﻿Measure,Value,How it is worked out
+Net sales,575992.0,"quantity x unit price - discount, for lines whose status counts as sold (Delivered); shipping is not included"
+Units sold,297.0,
+Orders sold,138.0,
+Orders returned,11.0,
+Orders cancelled,22.0,
+All orders in the cleaned file,171.0,
+Return rate,0.0738,returned orders / (sold + returned orders)
+Cancellation rate,0.1287,cancelled orders / all orders
+Average order value,4241.9,average of the line totals of each sold order (shipping included)
+Coupon usage rate,0.2105,orders with a coupon / all orders
+Repeat customer rate,0.0303,customers with 2 or more orders / all customers
+Lines in the review file (not in this report),138.0,they are counted once they are checked
+Lines rejected (not in this report),4.0,

@@ -1,6 +1,7 @@
 """The click form for clean_csv.py.   Start it with:  streamlit run app.py"""
 
 import io
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -8,7 +9,12 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-import clean_csv as cc
+try:
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+except NameError:  # started by the test harness, which sets the path itself
+    pass
+
+import cleaner.api as cc  # noqa: E402
 
 
 ACTION_LABELS = {"ignore": "Do nothing", "flag": "Keep it, but flag it", "review": "Send to review file", "reject": "Reject the row"}
@@ -333,7 +339,7 @@ if save_only or run:
         cc.check_settings(for_run)
         if run:
             result = cc.clean_file(upload.name, for_run, label,
-                                   output_folder=cc.BASE_DIR / "output", df=df)
+                                   output_folder=cc.paths.BASE_DIR / "output", df=df)
             bundle = io.BytesIO()
             with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as z:
                 for file in sorted(result["folder"].iterdir()):
@@ -374,12 +380,11 @@ if result and (result["source"] == prefix or choice == NEW):
         for table_name, table in result["sales_report"].items():
             titles.append(table_name)
             names.append(("sales_report", table_name))
-        if "Net Sales" in summary:
-            p, q, r, t = st.columns(4)
-            p.metric("Net sales", f"{summary['Net Sales']:,.0f}")
-            q.metric("Average order value", f"{summary['Average Order Value']:,.2f}")
-            r.metric("Return rate", f"{summary['Return Rate']:.1%}")
-            t.metric("Cancellation rate", f"{summary['Cancellation Rate']:.1%}")
+        order_metrics = [("Net sales", "Net Sales", "{:,.0f}"), ("Average order value", "Average Order Value", "{:,.2f}"),
+                         ("Return rate", "Return Rate", "{:.1%}"), ("Cancellation rate", "Cancellation Rate", "{:.1%}")]
+        shown = [m for m in order_metrics if m[1] in summary]
+        for column, (label, key, pattern) in zip(st.columns(len(shown)) if shown else [], shown):
+            column.metric(label, pattern.format(summary[key]))
     tabs = st.tabs(titles)
     for tab, name in zip(tabs, names):
         with tab:

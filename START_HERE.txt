@@ -18,6 +18,7 @@ EVERY TIME YOU HAVE A JOB
 
 TRY IT NOW
   Upload samples/customers.csv and play with the choices. You can't break anything.
+  Bigger examples with their settings: samples/projects/ (customers, inventory, sales).
 
 WHAT THE REPORTS ARE
   ..._cleaned.csv     clean rows. Flagged rows are here, see the _flags column.
@@ -32,7 +33,13 @@ FOLDERS
   output/    every job you have run, by client and date.
 
 WITHOUT THE FORM (optional)
-  python clean_csv.py data.csv --client example_flag_duplicates
+  python clean_csv.py samples/first_client_data.csv --client example_flag_duplicates
 
 AFTER ANY CHANGE TO THE CODE
-  python test_cleaner.py      It should end with "All good."
+  pip install -r requirements-dev.txt     (the first time)
+  python -m pytest -q                     It should end with "passed", nothing failed.
+  If a golden test fails, the output of a job would have changed. See docs/STRUCTURE.md.
+
+WHERE IS THE CODE?
+  src/cleaner/   the program.  docs/STRUCTURE.md explains which file does what.
+  docs/SETTINGS.md   every setting a client file can have.
