@@ -1,0 +1,611 @@
+{
+  "_help": "Example client settings for an order export. Keep price_list.csv in the same folder as this file, or in clients/. See README section 3 for every key.",
+  "null_words": [
+    "n/a",
+    "na",
+    "null",
+    "none",
+    "-",
+    "--",
+    "#n/a",
+    "#ref!",
+    "#value!",
+    "#div/0!"
+  ],
+  "columns": {
+    "order_id": {
+      "missing": "reject",
+      "id_format": {
+        "prefix": "ORD-",
+        "digits": 6
+      },
+      "invalid": "review",
+      "compare": "exact"
+    },
+    "order_date": {
+      "type": "date",
+      "standardise": true,
+      "keep_time": true,
+      "excel_dates": true,
+      "date_formats": [
+        "%d/%m/%Y",
+        "%m-%d-%Y",
+        "%d-%b-%y",
+        "%Y/%m/%d",
+        "%Y%m%d",
+        "%b %d, %Y",
+        "%d %b %Y"
+      ],
+      "missing": "review",
+      "invalid": "review"
+    },
+    "channel": {
+      "replace": {
+        "web": "Website",
+        "WEBSITE": "Website",
+        "website": "Website",
+        "Web Site": "Website",
+        "facebook": "Facebook",
+        "FB": "Facebook",
+        "Facebook Page": "Facebook",
+        "FACEBOOK": "Facebook",
+        "Insta": "Instagram",
+        "instagram": "Instagram",
+        "INSTAGRAM": "Instagram",
+        "Whatsapp": "WhatsApp",
+        "whatsapp": "WhatsApp",
+        "WHATSAPP": "WhatsApp",
+        "daraz.com.bd": "Daraz",
+        "DARAZ": "Daraz",
+        "daraz": "Daraz"
+      },
+      "allowed": [
+        "Website",
+        "Facebook",
+        "Instagram",
+        "WhatsApp",
+        "Daraz"
+      ],
+      "missing": "review",
+      "invalid": "review"
+    },
+    "order_status": {
+      "replace": {
+        "delivered": "Delivered",
+        "DELIVERED": "Delivered",
+        "Completed": "Delivered",
+        "Complete": "Delivered",
+        "Canceled": "Cancelled",
+        "canceled": "Cancelled",
+        "CANCELLED": "Cancelled",
+        "cancelled": "Cancelled",
+        "Return": "Returned",
+        "returned": "Returned",
+        "RETURNED": "Returned",
+        "In Process": "Processing",
+        "processing": "Processing",
+        "PROCESSING": "Processing"
+      },
+      "allowed": [
+        "Delivered",
+        "Cancelled",
+        "Returned",
+        "Processing"
+      ],
+      "missing": "review",
+      "invalid": "review"
+    },
+    "sales_rep": {},
+    "customer_name": {
+      "case": "title",
+      "missing": "review",
+      "pattern": "[^ ]+( [^ ]+)+(?<!\\.)",
+      "invalid": "review"
+    },
+    "phone": {
+      "phone": "bd",
+      "missing": "review",
+      "invalid": "review"
+    },
+    "email": {
+      "type": "email",
+      "case": "lower",
+      "invalid": "review",
+      "email_domains": [
+        "gmail.com",
+        "yahoo.com",
+        "outlook.com",
+        "hotmail.com"
+      ]
+    },
+    "city": {
+      "replace": {
+        "dhaka": "Dhaka",
+        "DHAKA": "Dhaka",
+        "Dacca": "Dhaka",
+        "Dhaka City": "Dhaka",
+        "Chittagong": "Chattogram",
+        "Ctg": "Chattogram",
+        "Chattagram": "Chattogram",
+        "chattogram": "Chattogram",
+        "CHATTOGRAM": "Chattogram",
+        "Sylet": "Sylhet",
+        "sylhet": "Sylhet",
+        "SYLHET": "Sylhet",
+        "Rajshani": "Rajshahi",
+        "rajshahi": "Rajshahi",
+        "khulna": "Khulna",
+        "KHULNA": "Khulna",
+        "Barisal": "Barishal",
+        "barishal": "Barishal",
+        "rangpur": "Rangpur",
+        "RANGPUR": "Rangpur",
+        "Mymensing": "Mymensingh",
+        "mymensingh": "Mymensingh",
+        "Comilla": "Cumilla",
+        "cumilla": "Cumilla",
+        "Gajipur": "Gazipur",
+        "gazipur": "Gazipur",
+        "Narayangonj": "Narayanganj",
+        "Narayangang": "Narayanganj",
+        "narayanganj": "Narayanganj",
+        "Bogra": "Bogura",
+        "bogura": "Bogura"
+      },
+      "allowed": [
+        "Dhaka",
+        "Chattogram",
+        "Sylhet",
+        "Rajshahi",
+        "Khulna",
+        "Barishal",
+        "Rangpur",
+        "Mymensingh",
+        "Cumilla",
+        "Gazipur",
+        "Narayanganj",
+        "Bogura"
+      ],
+      "missing": "review",
+      "invalid": "review"
+    },
+    "address": {},
+    "product_sku": {
+      "case": "upper",
+      "id_format": {
+        "prefix": "SKU-",
+        "digits": 4
+      },
+      "invalid": "review"
+    },
+    "product_name": {},
+    "category": {},
+    "quantity": {
+      "type": "whole_number",
+      "units": [
+        "pc",
+        "pcs"
+      ],
+      "words": true,
+      "missing": "review",
+      "invalid": "review",
+      "negative": "review",
+      "positive": true,
+      "max": 50
+    },
+    "unit_price": {
+      "type": "number",
+      "words": true,
+      "integer_if_whole": true,
+      "invalid": "review",
+      "negative": "review",
+      "missing": "review",
+      "positive": true
+    },
+    "discount": {
+      "type": "number",
+      "words": true,
+      "integer_if_whole": true,
+      "invalid": "review",
+      "negative": "review",
+      "default": "0",
+      "null_words": [
+        "nil"
+      ],
+      "percent_of": {
+        "columns": [
+          "quantity",
+          "unit_price"
+        ],
+        "fractions": true,
+        "round_to": 0
+      }
+    },
+    "coupon_code": {
+      "case": "upper",
+      "replace": {
+        "welcome10": "WELCOME10",
+        "WELCOME 10": "WELCOME10",
+        "Welcome-10": "WELCOME10",
+        "save5": "SAVE5",
+        "Save 5": "SAVE5",
+        "Eid15": "EID15",
+        "eid 15": "EID15",
+        "flash 20": "FLASH20",
+        "Flash20": "FLASH20",
+        "taka100": "TAKA100",
+        "Taka 100": "TAKA100",
+        "free ship": "FREESHIP",
+        "FREE-SHIP": "FREESHIP",
+        "freeship": "FREESHIP"
+      }
+    },
+    "shipping_fee": {
+      "type": "number",
+      "words": true,
+      "integer_if_whole": true,
+      "invalid": "review",
+      "negative": "review",
+      "default": "0"
+    },
+    "line_total": {
+      "type": "number",
+      "words": true,
+      "integer_if_whole": true,
+      "invalid": "review",
+      "negative": "review",
+      "missing": "review"
+    },
+    "payment_method": {
+      "replace": {
+        "cod": "COD",
+        "C.O.D": "COD",
+        "Cash on Delivery": "COD",
+        "CASH ON DELIVERY": "COD",
+        "bkash": "bKash",
+        "BKASH": "bKash",
+        "Bikash": "bKash",
+        "NAGAD": "Nagad",
+        "nagad": "Nagad",
+        "Credit Card": "Card",
+        "Debit/Credit Card": "Card",
+        "card": "Card",
+        "CARD": "Card"
+      },
+      "allowed": [
+        "COD",
+        "bKash",
+        "Nagad",
+        "Card"
+      ],
+      "missing": "review",
+      "invalid": "review"
+    },
+    "payment_status": {
+      "replace": {
+        "paid": "Paid",
+        "PAID": "Paid",
+        "Payment Received": "Paid",
+        "pending": "Pending",
+        "PENDING": "Pending",
+        "Refund": "Refunded",
+        "refunded": "Refunded"
+      },
+      "allowed": [
+        "Paid",
+        "Pending",
+        "Refunded"
+      ],
+      "missing": "review",
+      "invalid": "review"
+    },
+    "courier": {
+      "replace": {
+        "pathao": "Pathao",
+        "Pathao Courier": "Pathao",
+        "PATHAO": "Pathao",
+        "Steadfast Courier": "Steadfast",
+        "steadfast": "Steadfast",
+        "STEADFAST": "Steadfast",
+        "Red X": "RedX",
+        "redx": "RedX",
+        "REDX": "RedX",
+        "Daraz Ex": "Daraz Express",
+        "daraz express": "Daraz Express",
+        "DARAZ EXPRESS": "Daraz Express"
+      },
+      "allowed": [
+        "Pathao",
+        "Steadfast",
+        "RedX",
+        "Daraz Express"
+      ],
+      "invalid": "review"
+    },
+    "delivered_date": {
+      "type": "date",
+      "standardise": true,
+      "strip_time": true,
+      "excel_dates": true,
+      "date_formats": [
+        "%d/%m/%Y",
+        "%m-%d-%Y",
+        "%d-%b-%y",
+        "%Y/%m/%d",
+        "%Y%m%d",
+        "%b %d, %Y",
+        "%d %b %Y"
+      ],
+      "invalid": "review"
+    },
+    "remarks": {}
+  },
+  "reference": {
+    "file": "price_list.csv",
+    "key": "product_sku",
+    "columns": {
+      "product_name": "product_name",
+      "category": "category",
+      "unit_price": "list_price"
+    },
+    "fill_key_from": "product_name",
+    "check": {
+      "unit_price": "review",
+      "product_name": "review"
+    },
+    "unknown_key": "review"
+  },
+  "checks": [
+    {
+      "type": "calc",
+      "target": "line_total",
+      "formulas": [
+        "quantity * unit_price - discount + shipping_fee"
+      ],
+      "reason": "Total does not match"
+    },
+    {
+      "type": "date_order",
+      "first": "order_date",
+      "then": "delivered_date",
+      "reason": "Delivered before it was ordered"
+    },
+    {
+      "type": "date_range",
+      "column": "order_date",
+      "max": "2026-01-05",
+      "reason": "Order date is in the future"
+    },
+    {
+      "type": "conditional",
+      "if": {
+        "order_status": "Delivered"
+      },
+      "then": {
+        "delivered_date": "filled",
+        "courier": "filled",
+        "payment_status": [
+          "Paid"
+        ]
+      },
+      "reason": "Delivered order is incomplete"
+    },
+    {
+      "type": "conditional",
+      "if": {
+        "order_status": "Returned",
+        "payment_method": [
+          "bKash",
+          "Nagad",
+          "Card"
+        ]
+      },
+      "then": {
+        "delivered_date": "filled",
+        "courier": "filled",
+        "payment_status": [
+          "Refunded"
+        ]
+      },
+      "reason": "Returned order does not fit"
+    },
+    {
+      "type": "conditional",
+      "if": {
+        "order_status": "Returned",
+        "payment_method": [
+          "COD"
+        ]
+      },
+      "then": {
+        "delivered_date": "filled",
+        "courier": "filled",
+        "payment_status": [
+          "Pending"
+        ]
+      },
+      "reason": "Returned order does not fit"
+    },
+    {
+      "type": "conditional",
+      "if": {
+        "order_status": "Cancelled",
+        "payment_method": [
+          "bKash",
+          "Nagad",
+          "Card"
+        ]
+      },
+      "then": {
+        "delivered_date": "empty",
+        "courier": "empty",
+        "payment_status": [
+          "Refunded"
+        ]
+      },
+      "reason": "Cancelled order does not fit"
+    },
+    {
+      "type": "conditional",
+      "if": {
+        "order_status": "Cancelled",
+        "payment_method": [
+          "COD"
+        ]
+      },
+      "then": {
+        "delivered_date": "empty",
+        "courier": "empty",
+        "payment_status": [
+          "Pending"
+        ]
+      },
+      "reason": "Cancelled order does not fit"
+    },
+    {
+      "type": "conditional",
+      "if": {
+        "order_status": "Processing",
+        "payment_method": [
+          "bKash",
+          "Nagad",
+          "Card"
+        ]
+      },
+      "then": {
+        "delivered_date": "empty",
+        "courier": "empty",
+        "payment_status": [
+          "Paid"
+        ]
+      },
+      "reason": "Processing order does not fit"
+    },
+    {
+      "type": "conditional",
+      "if": {
+        "order_status": "Processing",
+        "payment_method": [
+          "COD"
+        ]
+      },
+      "then": {
+        "delivered_date": "empty",
+        "courier": "empty",
+        "payment_status": [
+          "Pending"
+        ]
+      },
+      "reason": "Processing order does not fit"
+    },
+    {
+      "type": "conditional",
+      "if": {
+        "order_status": "Delivered"
+      },
+      "then": {
+        "remarks": {
+          "not_contains": [
+            "returned the product",
+            "cancelled by customer"
+          ]
+        }
+      },
+      "reason": "Remark contradicts the status"
+    },
+    {
+      "type": "group_same",
+      "key": "order_id",
+      "columns": [
+        "customer_name",
+        "phone",
+        "city",
+        "channel",
+        "order_date",
+        "order_status"
+      ],
+      "reason": "Lines of one order disagree"
+    },
+    {
+      "type": "group_same",
+      "key": "order_id",
+      "all_rows": true,
+      "columns": [
+        "phone"
+      ],
+      "reason": "Order id used by different customers"
+    },
+    {
+      "type": "group_same",
+      "key": "phone",
+      "columns": [
+        "city"
+      ],
+      "reason": "Same phone, different city"
+    },
+    {
+      "type": "group_same",
+      "key": "phone",
+      "columns": [
+        "customer_name"
+      ],
+      "action": "review",
+      "reason": "Same phone, different name"
+    },
+    {
+      "type": "match",
+      "any": {
+        "customer_name": [
+          "test",
+          "test user",
+          "demo customer"
+        ],
+        "email": [
+          "test@test.com"
+        ],
+        "order_id": {
+          "starts_with": [
+            "TEST-"
+          ]
+        }
+      },
+      "action": "reject",
+      "reason": "Test order"
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "columns": [
+        "order_id",
+        "product_sku",
+        "quantity"
+      ],
+      "action": "reject"
+    }
+  ],
+  "summary": "orders",
+  "orders": {
+    "status": "order_status",
+    "quantity": "quantity",
+    "price": "unit_price",
+    "discount": "discount",
+    "line_total": "line_total",
+    "order_id": "order_id",
+    "date": "order_date",
+    "channel": "channel",
+    "category": "category",
+    "city": "city",
+    "product": "product_name",
+    "customer": "phone",
+    "coupon": "coupon_code",
+    "sold_when": [
+      "Delivered"
+    ],
+    "returned": [
+      "Returned"
+    ],
+    "cancelled": [
+      "Cancelled"
+    ]
+  }
+}

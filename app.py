@@ -133,8 +133,13 @@ for header in df.columns:
             spec["negative_note"] = right.text_input("Reason to write for a negative value (optional)",
                                                      value=spec.get("negative_note", ""), key=key + "note") or None
         if spec["type"] == "text":
-            spec["phone"] = st.checkbox("This is a phone number: remove spaces, dashes, dots and brackets",
-                                        value=spec.get("phone", False), key=key + "phone")
+            bd_phone = st.checkbox("Bangladeshi mobile number: +88 / 88 / missing 0 / .0 / Bangla digits become 01XXXXXXXXX",
+                                   value=spec.get("phone") == "bd", key=key + "phonebd")
+            if bd_phone:
+                spec["phone"] = "bd"
+            else:
+                spec["phone"] = st.checkbox("This is a phone number: remove spaces, dashes, dots and brackets",
+                                            value=spec.get("phone") is True, key=key + "phone")
         if spec["type"] in ("text", "email"):
             spec["case"] = pick("Capital letters", CASE_LABELS, spec.get("case", "keep"), key + "case")
         if spec["type"] == "text":
@@ -285,6 +290,10 @@ if st.checkbox("This client needs an inventory report (stock per product)",
 
 settings = {"columns": columns,
             "null_words": [w.strip() for w in null_text.split(",") if w.strip()]}
+# Settings the screen has no controls for are kept exactly as saved (edit them in the client's JSON file).
+for extra_key in ("reference", "checks", "orders"):
+    if saved.get(extra_key):
+        settings[extra_key] = saved[extra_key]
 if inventory is not None:
     settings["inventory"] = inventory
 if file_prefix.strip():
@@ -293,7 +302,9 @@ new_groups = [{"columns": group_columns, "action": group_action}] if group_colum
 new_groups += groups[1:]
 if new_groups:
     settings["duplicate_groups"] = new_groups
-if sales:
+if saved.get("summary") == "orders" and not sales:
+    settings["summary"] = "orders"
+elif sales:
     settings["summary"] = "sales"
     for needed in ("quantity", "price"):
         if columns[needed].get("type") not in cc.NUMBER_TYPES:
@@ -359,10 +370,21 @@ if result and (result["source"] == prefix or choice == NEW):
             z.metric("Products to restock", int(summary["Products To Restock"]))
         else:
             z.metric("Below reorder level (not verified)", int(summary["Products Below Reorder Level (Recorded Entries)"]))
+    if result.get("sales_report"):
+        for table_name, table in result["sales_report"].items():
+            titles.append(table_name)
+            names.append(("sales_report", table_name))
+        if "Net Sales" in summary:
+            p, q, r, t = st.columns(4)
+            p.metric("Net sales", f"{summary['Net Sales']:,.0f}")
+            q.metric("Average order value", f"{summary['Average Order Value']:,.2f}")
+            r.metric("Return rate", f"{summary['Return Rate']:.1%}")
+            t.metric("Cancellation rate", f"{summary['Cancellation Rate']:.1%}")
     tabs = st.tabs(titles)
     for tab, name in zip(tabs, names):
         with tab:
-            st.dataframe(result[name].astype(str), hide_index=True)
+            table = result["sales_report"][name[1]] if isinstance(name, tuple) else result[name]
+            st.dataframe(table.astype(str), hide_index=True)
     st.download_button("Download all reports (.zip)", result["zip"],
                        file_name=f"{result['label']}_reports.zip", type="primary")
     st.caption(f"A copy is also saved on your computer in: {result['folder']}")

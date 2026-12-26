@@ -61,6 +61,28 @@ A practical exercise involving an inventory dataset containing 120 records.
 
 Every automatic change is written to the change log, one line per cell.
 
+### 3. Sales Order Cleaning
+
+A 10,000-line e-commerce order export (24 columns, Bangladeshi context) with dates in many styles, phone variants, discount percentages, Excel errors, wrong totals, contradicting statuses, re-exported orders and test orders.
+
+**Settings for order files** (all optional; a full example is in `samples/client_settings_sales.json`):
+
+| Where | Setting | What it does |
+|---|---|---|
+| a column | `"phone": "bd"` | `+8801712345678`, `8801...`, `1712345678`, `.0`, Bangla digits become `01712345678`; anything that is not a Bangladeshi mobile goes to review |
+| a column | `"id_format": {"prefix": "ORD-", "digits": 6}` | `ord 123`, `101116` become `ORD-000123`, `ORD-101116` |
+| a column | `"pattern": "regex"` | the whole value must match, otherwise it is invalid |
+| a column | `"keep_time": true` | the time of day is kept (`2025-03-15 14:30:00`); 12-hour `02:30 PM` is understood |
+| a date column | `"excel_dates": true` | Excel serial numbers (`45672`) become dates |
+| a number column | `"integer_if_whole": true` | `1500.0` is written `1500` |
+| a number column | `"percent_of": {"columns": ["quantity", "unit_price"], "fractions": true}` | a discount written `10%`, `10 percent` or `0.1` becomes the amount |
+| a number column | `"default": "0"`, `"null_words": ["nil"]` | an empty cell or its own empty-words get a default value |
+| a number column | `"words": true`, `1.25k` | `two` and `1.25k` are read as numbers |
+| an email column | `"email_domains": ["gmail.com"]` | `gmial.com` becomes `gmail.com` |
+| top level | `"reference": {...}` | a price list: fills a missing SKU from the product name, fills empty cells, checks price and name against the list, flags unknown SKUs; its names also become the canonical spellings |
+| top level | `"checks": [...]` | row rules: `calc` (line total = quantity x price ...), `date_order`, `date_range`, `conditional` (if status is Delivered then courier and delivery date must be filled), `group_same` (lines of one order or one phone must agree; `"all_rows": true` flags every line), `match` (test orders) |
+| top level | `"summary": "orders"` + `"orders": {...}` | adds Sales KPIs, Sales by month / channel / category, Top cities, Top products and Orders by status, from cleaned rows only |
+
 ## Data Cleaning Workflow
 
 The general processing workflow includes:
@@ -82,12 +104,13 @@ The general processing workflow includes:
 
 ## Project Results
 
-The project currently includes two dataset-processing exercises.
+The project currently includes three dataset-processing exercises.
 
 | Dataset | Original Records | Processing Focus |
 |---|---:|---|
 | Customer Data | 200 | Customer data cleaning and validation |
 | Inventory Data | 120 | Inventory data cleaning and validation |
+| Sales Orders | 10,295 | Order cleaning, total and status checks, sales report |
 
 Detailed processing statistics and before-and-after examples will be provided with the corresponding project reports.
 
