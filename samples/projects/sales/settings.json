@@ -1,5 +1,4 @@
 {
-  "_help": "Example client settings for an order export. Keep price_list.csv in the same folder as this file, or in clients/. See README section 3 for every key.",
   "null_words": [
     "n/a",
     "na",

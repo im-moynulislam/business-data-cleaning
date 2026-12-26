@@ -1,0 +1,58 @@
+﻿Product ID,Product,Category,Records counted,Quantity,Units without a price,Units valued,Weighted average price,Estimated stock value,Valuation status,Reorder level,Reorder level as of,Status
+SKU1001,Notebook A5,Stationery,6,1600,300,1300,72.19,93850.0,Incomplete,50,2024-09-25,Not below reorder level — stock not verified
+SKU1002,USB-C Cable,Electronics,1,225,0,225,99.0,22275.0,Complete,25,2024-09-18,Not below reorder level — stock not verified
+SKU1003,Wireless Mouse,Electronics,3,55,0,55,521.82,28700.0,Complete,20,2024-09-23,Not below reorder level — stock not verified
+SKU1004,Ballpoint Pen,Stationery,7,1737,0,1737,60.4,104910.0,Complete,100,2024-09-10,Not below reorder level — stock not verified
+SKU1005,Water Bottle,Home,4,275,0,275,233.73,64275.0,Complete,30,2024-08-19,Not below reorder level — stock not verified
+SKU1007,Phone Stand,Accessories,2,132,0,132,208.91,27576.0,Complete,30,2024-09-26,Not below reorder level — stock not verified
+SKU1008,Laptop Sleeve,Accessories,5,239,0,239,395.29,94475.0,Complete,15,2024-08-22,Not below reorder level — stock not verified
+SKU1009,Micro USB Cable,Electronics,10,2226,0,2226,68.41,152285.0,Complete,25,2024-10-09,Not below reorder level — stock not verified
+SKU1010,Lightning Cable,Electronics,6,778,0,778,181.41,141135.0,Complete,20,2024-10-10,Not below reorder level — stock not verified
+SKU1011,Wired Keyboard,Electronics,4,97,0,97,1733.51,168150.0,Complete,15,2024-10-05,Not below reorder level — stock not verified
+SKU1012,Bluetooth Earbuds,Electronics,4,252,90,162,695.43,112660.0,Incomplete,20,2024-09-16,Not below reorder level — stock not verified
+SKU1013,Wired Earphones,Electronics,4,900,0,900,136.17,122550.0,Complete,50,2024-09-07,Not below reorder level — stock not verified
+SKU1014,Power Bank 10000mAh,Electronics,7,285,0,285,1177.02,335450.0,Complete,5,2024-10-03,Not below reorder level — stock not verified
+SKU1016,Phone Charger 20W,Electronics,4,490,0,490,382.96,187650.0,Complete,30,2024-09-29,Not below reorder level — stock not verified
+SKU1017,Car Charger,Electronics,4,335,0,335,235.01,78730.0,Complete,10,2024-10-05,Not below reorder level — stock not verified
+SKU1018,LED Bulb 9W,Electronics,2,525,0,525,89.93,47215.0,Complete,50,2024-10-07,Not below reorder level — stock not verified
+SKU1019,Extension Board 4-Socket,Electronics,7,315,0,315,386.98,121900.0,Complete,15,2024-10-06,Not below reorder level — stock not verified
+SKU1021,USB Flash Drive 32GB,Electronics,15,1113,0,1113,428.49,476910.0,Complete,20,2024-10-03,Not below reorder level — stock not verified
+SKU1022,Memory Card 64GB,Electronics,10,562,0,562,533.26,299694.0,Complete,20,2024-10-06,Not below reorder level — stock not verified
+SKU1023,HDMI Cable 1.5m,Electronics,4,216,0,216,195.04,42128.0,Complete,10,2024-08-31,Not below reorder level — stock not verified
+SKU1024,Bluetooth Speaker,Electronics,7,220,0,220,1219.59,268310.0,Complete,8,2024-10-05,Not below reorder level — stock not verified
+SKU1027,Laptop Stand,Accessories,6,192,55,137,639.34,87590.0,Incomplete,5,2024-08-17,Not below reorder level — stock not verified
+SKU1028,Mouse Pad,Accessories,4,459,0,459,103.18,47361.0,Complete,40,2024-09-29,Not below reorder level — stock not verified
+SKU1029,Screen Protector,Accessories,6,2831,0,2831,44.54,126087.2,Complete,100,2024-09-21,Not below reorder level — stock not verified
+SKU1030,Phone Stand,Accessories,1,120,0,120,187.0,22440.0,Complete,30,2024-07-15,Not below reorder level — stock not verified
+SKU1031,Cable Organizer,Accessories,7,1237,0,1237,59.68,73819.0,Complete,25,2024-10-09,Not below reorder level — stock not verified
+SKU1032,Backpack 25L,Accessories,4,117,0,117,794.74,92985.0,Complete,10,2024-10-08,Not below reorder level — stock not verified
+SKU1033,Wallet Leather,Accessories,3,110,0,110,411.82,45300.0,Complete,5,2024-08-29,Not below reorder level — stock not verified
+SKU1035,Umbrella Folding,Accessories,7,546,0,546,273.86,149530.0,Complete,20,2024-09-02,Not below reorder level — stock not verified
+SKU1036,Wall Clock,Home,4,190,0,190,339.82,64565.0,Complete,5,2024-09-15,Not below reorder level — stock not verified
+SKU1037,Storage Box 20L,Home,4,173,0,173,329.31,56970.0,Complete,10,2024-09-12,Not below reorder level — stock not verified
+SKU1038,Bed Sheet Double,Home,5,144,0,144,732.92,105540.0,Complete,10,2024-10-07,Not below reorder level — stock not verified
+SKU1039,Pillow Cover,Home,3,527,0,527,98.43,51874.0,Complete,40,2024-10-09,Not below reorder level — stock not verified
+SKU1040,Door Mat,Home,5,434,0,434,158.35,68724.0,Complete,10,2024-09-25,Not below reorder level — stock not verified
+SKU1042,Table Fan 12in,Home,3,81,0,81,1417.28,114800.0,Complete,5,2024-09-01,Not below reorder level — stock not verified
+SKU1043,Emergency Light,Home,4,82,0,82,636.04,52155.0,Complete,5,2024-10-12,Not below reorder level — stock not verified
+SKU1044,Hanger Set 12pc,Home,9,800,0,800,145.56,116450.4,Complete,30,2024-10-02,Not below reorder level — stock not verified
+SKU1046,Non-stick Pan 24cm,Kitchen,3,115,0,115,743.7,85525.0,Complete,10,2024-10-15,Not below reorder level — stock not verified
+SKU1047,Water Jug 2L,Kitchen,3,200,0,200,215.25,43050.0,Complete,10,2024-09-01,Not below reorder level — stock not verified
+SKU1048,lunch box,Kitchen,1,40,0,40,179.0,7160.0,Complete,30,2024-07-15,Not below reorder level — stock not verified
+SKU1049,Knife Set 5pc,Kitchen,10,276,0,276,449.66,124105.0,Complete,5,2024-10-08,Not below reorder level — stock not verified
+SKU1050,Cutting Board,Kitchen,6,405,0,405,244.47,99010.0,Complete,20,2024-09-28,Not below reorder level — stock not verified
+SKU1052,Rice Cooker 1.8L,Kitchen,2,35,0,35,2349.57,82235.0,Complete,3,2024-10-09,Not below reorder level — stock not verified
+SKU1053,Electric Kettle 1.5L,Kitchen,4,47,0,47,1240.0,58280.0,Complete,5,2024-09-01,Not below reorder level — stock not verified
+SKU1055,Glass Set 6pc,Kitchen,6,410,0,410,279.82,114725.0,Complete,20,2024-10-01,Not below reorder level — stock not verified
+SKU1056,Notebook A4,Stationery,5,1345,0,1345,112.43,151215.0,Complete,80,2024-09-01,Not below reorder level — stock not verified
+SKU1057,Gel Pen Pack 5pc,Stationery,8,1690,0,1690,81.46,137675.2,Complete,60,2024-09-21,Not below reorder level — stock not verified
+SKU1058,Marker Set 12,Stationery,8,1020,0,1020,189.06,192844.8,Complete,30,2024-09-26,Not below reorder level — stock not verified
+SKU1059,Stapler,Stationery,7,532,150,382,93.26,35626.2,Incomplete,30,2024-09-11,Not below reorder level — stock not verified
+SKU1060,Sticky Notes,Stationery,5,2023,0,2023,39.65,80208.0,Complete,50,2024-10-06,Not below reorder level — stock not verified
+SKU1061,Highlighter Set,Stationery,5,623,0,623,130.05,81023.0,Complete,30,2024-09-21,Not below reorder level — stock not verified
+SKU1062,File Folder,Stationery,3,1724,0,1724,37.2,64138.0,Complete,100,2024-09-22,Not below reorder level — stock not verified
+SKU1063,Scissors,Stationery,1,57,0,57,53.0,3021.0,Complete,50,2024-07-18,Not below reorder level — stock not verified
+SKU1066,Calculator Scientific,Stationery,6,233,0,233,594.16,138440.0,Complete,5,2024-10-06,Not below reorder level — stock not verified
+SKU1067,Hand Sanitizer 250ml,Personal Care,4,687,0,687,109.16,74996.0,Complete,25,2024-08-10,Not below reorder level — stock not verified
+SKU1068,Face Mask Box 50pc,Personal Care,1,180,0,180,137.0,24660.0,Complete,60,2024-08-29,Not below reorder level — stock not verified
+SKU1071,Toothbrush Pack 4pc,Personal Care,9,967,0,967,98.23,94983.6,Complete,50,2024-10-05,Not below reorder level — stock not verified

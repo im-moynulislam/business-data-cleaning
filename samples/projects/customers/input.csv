@@ -1,0 +1,301 @@
+﻿customer_id,customer_name,email,phone,city,order_amount,signup_date
+C10002,Bithi Chowdhury,bithi44@gmail.com,01303549556,Dhaka,4140,2/4/2023
+C10003,Md. Shanto Chowdhury,shanto.chowdhury@gmail.com,01728251749,dhaka,2640,2/4/2023
+C10004,Sumi Ferdous Tithi,sumi.tithi@gmail.com,01736779763,Mymensingh,619,2023-04-03
+C10035,Adnan Rahman,@gmail.com,01999833604,Cumilla,2609,11/04/2023
+C10006,Sagor Hasan,sagorhasan@gmail.com,01754411449,Chittagong,710,4/4/2023
+C10007,Aklima Khatun,aklima.khatun97@gmail.com,01712964709,dhaka,3493,05/04/2023
+C10008,Mohammad Aminul Kabir,aminulkabir@icloud.com,01771168410,Khulna,519,05/04/2023
+C10009,AYESHA RAHMAN,AYESHA90@HOTMAIL.COM,01396036640,Dhaka,510,
+,Mina Eva, mina.eva@gmail.com,01988331377,Tangail,2360,2023-04-06 23:43:10
+C10011,Arif Uddin,ARIFUDDIN@GMAIL.COM,01993959529,Dhaka ,2040,
+C10012,Emon Bhuiyan, emonbhuiyan1996@icloud.com,01784321277,  Dhaka ,859,06/04/2023
+C10013,Jannatul Chowdhury,  chowdhury.jannatul@gmail.com ,01394894353,Dhaka,858,06-Apr-2023
+C10014,Biplob Chowdhury,biplob86@gmail.com,+880-1921-464648,Chattogram,519,2023-04-06 21:10:29
+C10015,Tamanna Tabassum Jahan,tamannajahan@gmail.com,01751359764,Chittagong,6470,2023-04-07
+C10016,Rumana Afrin Shila,RUMANASHILA@YAHOO.COM, 01889003942,Comilla,3387,07/04/2023
+C10017,Md. Ripon Ahmed,ripon.ahmed63@gmail.com,01772 450808,Dhaka,18850,08/04/2023
+C10018, Nazma Ahmed,nazma_ahmed@gmail.com,01403323774,narayanganj,2900,2023-04-08
+C10019,Munni Akter,munni75@gmail.com,01624124426,Dhaka,8488,2023-04-08
+C10029,Rakib Miah,rakibmiah@yahoo.com,01556-658921,Madaripur,469,10/04/2023
+C10021,Ayesha,ayesha30@gmail.com,01711259614,Dhaka,5239.50,2023-04-09
+C10022,Adnan Hossain,adnan.hossain@gmail.com,01707114344,Dhaka,1750,10/04/2023
+C10023,Tasnia,tasnia_bd@gmail.com,01736 959326,Rangpur,1110,10-Apr-2023
+C10037,Shapla,SHAPLA90@GMAIL.COM,01354460731,Feni,1857.45,11/04/2023
+C10025,Ahsan Chowdhury,ahsan94@gmail.com,01754917064,Mymensingh,570,10/04/2023
+C10026,তানিয়া আক্তার,,01719214624,Rangpur,4980,10/04/2023
+C10028,Rabeya Akter,RABEYAAKTER1985@GMAIL.COM,01736914170,Chittagong,2932.65,2023-04-10
+C10020,নুসরাত জাহান,user35403@gmail.com,01302574673,Dhaka,14970,08-Apr-2023
+C10030,Mohammad Khairul Hasan,khairul751@gmail.com,01487935576,Gazipur,3680,11-Apr-2023
+C10031,,shamol.paul@gmail.com,01943 087178,Dhaka,1050,2023-04-11
+C10032,Aklima Begum,aklima.begum4@dhakatrade.com.bd,8801599705055,Dhaka,3480,11/04/2023
+C10061,AKLIMA BEGUM,aklima.begum75@yahoo.com,01744 046717,Sylhet,619,2023-04-15
+C10034,MOHAMMAD HASIBUL RAHMAN,hasibulrahman@gmail.com,01697163746,Dhaka,2349,11-Apr-2023
+C10005,ARAFAT SHEIKH JIBON,arafat.jibon@gmail.com,01613 538700,  Chattogram ,770,03/04/2023
+C10036,Jesmin Akter,jesmin.akter@gmail.com,01609113413,Rajshahi,964.95,2023-04-11
+C10024,Anika Ahmed,anika_ahmed@gmail.com,,Mymensingh,3591,10/04/2023
+C10038,Belal Islam,,+880-1786-456112,SYLHET,2458,12-Apr-2023
+C10039,Rubina Sultana Eva,rubinaeva1988@gmail.com,01703260927,khulna,2410,04-12-2023
+C10040,Priya Sultana Mitu,PRIYA1@YAHOO.COM,01886-615824,   Dhaka   ,7040,2023-04-12
+C10075,Aklima Eva,aklima.eva29@gmail.com,01633419930,Dhaka,9980,04-20-2023
+C10042,Rafiq Rahman,RAFIQ867@GMAIL.COM,01811983151,Dhaka,610,12/04/2023
+C10043,Rima Sultana,SULTANA.RIMA@GMAIL.COM,01362819531,Dhaka,7960,12/04/2023
+C10080,Habiba Akter,,01709001709,Narayanganj,1069,04-22-2023
+C10045,SANJIDA BEGUM,sanjida86@hotmail.com,01882427215,Dhaka,459,2023-04-12
+C10046,Anika Islam,anika_islam@gmail.com,01877941284,Narayanganj,unknown,13/04/2023
+C10047,Rima Nodi,none,01760315312,DHAKA,1350,2023-04-13
+C10048,Abdullah Chowdhury,abdullah.chowdhury29@yahoo.com,01467261397,Rangpur,619,13/04/2023
+C10049,md. zahid khan,zahid79@gmail.com,,Savar,859,13-Apr-2023
+C10050,Mohammad Khairul Hossain,KHAIRULHOSSAIN@GMAIL.COM,01723813646,Dhaka,1750,13/04/2023
+C10051,Abdullah Rahman Rubel,person@,01739362601,Narayanganj,455.70,13-Apr-2023
+C10052,Sazzad Sikder,ssikder@nexusbd.com,01524551423,Dhaka,1050,14-Apr-2023
+C10053,Sanjida Begum,sanjida.begum27@gmail.com,01946073062,Cox's Bazar,4819,2023-04-14
+C10099,Riya Khatun,riya.khatun@gmail.com,01657097218,Dhaka,4879,2023-04-28
+C10055,Adnan Sikder,adnan443@gmail.com,01892236003,Chittagong,2019,14-Apr-2023
+C10056,Jerin Eva,jerin.eva70@gmail.com,01308638077,Narayanganj,519,2023-04-14
+C10057,Farzana Sheikh,parvin98@outlook.com,01316663967,Khulna,770,2023-04-14
+C10058,Farhana Popy,farhana.popy51@gmail.com,+8801986776004,Sylhet,2610,15/04/2023
+C10059,Afsana Begum,,01887972782,COMILLA,"3,380",15-Apr-2023
+C10060,Habiba,habiba738@gmail.com,01956439256,Dhaka,999,15-Apr-2023
+C10033,rafi alam,ralam@gmail.com,01795397884,Dhaka,1257,2023-04-11
+C10062,SANJIDA RAHMAN,sanjida.rahman@hotmail.com,8801318747308,Dhaka,481.95,16/04/2023
+C10063,BITHI AKTER TULI,bithi884@gmail.com,01825855191,Dhaka,1150,2023-04-16
+C10064,ABDUL MAJUMDER,ABDULMAJUMDER@GMAIL.COM,01727856390,Rajshahi,1709,2023-04-16
+C10065, NADIA RIMI,nadia.rimi@outlook.com,01827771284,Dhaka,858,17/04/2023
+C10066,Afsana Rimi,afsana_rimi@gmail.com,  01812510294  ,Dhaka,1550,17-Apr-2023
+C10067,Md. Nasir Bhuiyan,nasirbhuiyan2000@outlook.com,01710 741409,Chattogram ,1820,17/04/2023
+C10068,ANAMIKA AKTER,anamika99@gmail.com,,Dhaka,1761,2023-04-18
+C10069,Joya, joya8@protonmail.com,01340419792,Dhaka,2440,04-18-2023
+C10070,Rifat,rifat68@gmail.com,0177-244-8084,Chattogram,919,19/04/2023
+C10071,Laila Ahmed,ahmed.laila@gmail.com,+880 1713-153840,Gazipur,1050,19/04/2023
+C10072,Abdul Alam,abdul22@gmail.com,01345196460,Sylhet,2610,19/04/2023
+C10074,Abdullah Khan,abdullahkhan@yahoo.com,01972970890,Dhaka,"৳19,593",04-19-2023
+C10041,Shafiq Hossain,shafiq88@gmail.com ,01745661431,RAJSHAHI,"2,110",12/04/2023
+C10076, Anamika Sheikh ,anamikasheikh@gmail.com,01801264187,Dhaka,409,20-Apr-2023
+C10077,Tasnia Jahan,tasnia_jahan@gmail.com,,Pabna,17460,21/4/2023
+C10078,Tasnim Begum,begum.tasnim@gmail.com,01748939913,Chattogram,2060,21/4/2023
+C10079,Moni Ritu,N/A,01969271778,dhaka,5679,22/4/2023
+C10044,  Naima Sultana ,naimasultana@gmail.com,01592539413,Narsingdi,1610,2023-04-12
+C10081,Nusrat Sarker,nusrat.sarker81@gmail.com,,Narayanganj,2067,22/04/2023
+C10082,Rezaul Ahmed Chowdhury,rezaul39@outlook.com,01642476674,Dhaka,2350,
+C10084,Fatema Ferdous Jahan,fatema_jahan@gmail.com,01907480505,Dhaka,745.50,24-Apr-2023
+C10085,Anamika Akter,anamika90@gmail.com,013-2806-8470,Dhaka,758,25/04/2023
+C10087,  ATIK ISLAM ,name.example.com,01790927455,,3100,25/04/2023
+C10088,Rabeya Afrin Jui,rabeya.jui46@icloud.com,01573066297,Tangail,9110,25/04/2023
+C10090,Anwar Islam,anwar.islam@gmail.com,01358654703,Dhaka,1658,25/04/2023
+C10091,Rifat Rahman,rifat.rahman@gmail.com,01851435107,Dhaka,2349,2023-04-25
+C10092,Sazzad Islam Hossain,sazzad.hossain89@icloud.com,,Dhaka,1050,26/4/2023
+C10093,DOLLY MONDAL,dolly.mondal12@icloud.com,01894654367,Chittagong ,3980,2023-04-26
+C10094,Abdul Ali,abdulali@gmail.com,01635380250,dhaka,510,31/02/2023
+C10096,Farhan Hossain Rahman,farhan_rahman@gmail.com,01887595210,Khulna,919,2023-04-26 16:27:22
+C10097,Ismail,   ,01372209220,Dhaka,2050,27-Apr-2023
+C10098,Jashim Islam Alam,jashim.alam@outlook.com,01830567007,Dhaka,859,27/04/2023
+C10054,Mahmuda Rahman,,018-4297-3429,Rangpur,839,2023-04-14
+C10100,RAFI MIA MAMUN,rafi.mamun@gmail.com,01478474415,Narayanganj,2495,04-28-2023
+C10101,Shohag Khan,shohagkhan@gmail,01762243292,NARAYANGANJ,2110,2023-04-28
+C10102,Abdullah Hossain,ABDULLAH19@PROTONMAIL.COM,01704973327,Narayanganj,3990,2023-04-28
+C10103,Aklima Tabassum Sultana,aklima.sultana@outlook.com,01606472790,CHATTOGRAM,1218,28/04/2023
+C10104,Karim Khan,karim.ctg@gmail.com,8801731110785,DHAKA,3579,2023-04-29
+C10105, Mohammad Jahirul Haque,jahirul40@gmail.com,01787 773682,Khulna,1718,29-Apr-2023
+C10106,Mohammad Ashraful Kabir,zahidulkabir@protonmail.com,01713854403,Gazipur,2540,30/04/2023
+C10107,Shafiq Bhuiyan,shafiq_bhuiyan@nexusbd.com,01845649490,Chittagong,1101,30/04/2023
+C10108,Shabnam Sheikh,   shabnam.sheikh23@gmail.com   ,,CHATTAGRAM,-2009.00,01/05/2023
+C10109,belal miah,belal242@gmail.com,01773932133,DHAKA,910,02/05/2023
+C10110,Abu Rahman,abu.rahman86@gmail.com,8801744687923,Jashore,2408,05-03-2023
+C10111,Nabila Nahar Popy ,   ,01926349512,Dhaka,5229, 
+C10113,Ritu Hossain,,1632911140,Dhaka,859,06/05/2023
+C10114,Md. Adnan Ahmed,adnan94@gmail.com,01798575387,Gazipur,957,07/05/2023
+C10115,Habibur Mondal Mamun,habibur_official@yahoo.com,0160-217-8270,Dhaka,376.95,07/05/2023
+C10116,Rumana Sultana,rumana93@gmail.com,01719284409,Barisal,2530.50,07-May-2023
+C10117,Sraboni Rahman,sraboni.rahman@sylhetgroup.com,01951807919,Dhaka,4980,7/5/2023
+C10118,Faruk Uddin,farukuddin@gmail.com,01854296564,Chattogram,619,08/05/2023
+C10119,Subrata Mondal,smondal@gmail.com,01723984432,Rajshahi,770,8/5/2023
+C10120,Liton Uddin,liton.uddin@hotmail.com,01768801653,Chittagong,768,2023-05-09
+C10121,Anwar Uddin,auddin@gmail.com,01904597290,Dhaka,1417.50,10/05/2023
+C10122,FARZANA UDDIN,farzana_official@gmail.com,01993130106,Dhaka,2207,11-May-2023
+C10123,Kamrul Howlader,kamrul.howlader@yahoo.com,01738155411,Dhaka,1243.20,05-11-2023
+C10124,Mostafa Hossain,mhossain@gmail.com,01553016562,Dhaka,910,11/05/2023
+C10137,Babul Sarker,babul.sarker@gmail.com,01903851925,Dhaka,3040,19-May-2023
+C10126,Shuvo Hasan Bhuiyan ,shuvo_bhuiyan@gmail.com,01340846390,Dhaka,859,12/05/2023
+C10127,Ramim Talukder,shanto812@gmail.com,01626280782,  Rajshahi ,"1,911/-",13/05/2023
+C10128,Tuli Nahar ,tnahar@gmail.com,01706173638,Dhaka,free,14-May-2023
+C10129,Mim Sheikh,mimsheikh@yahoo.com,01847754965,Feni,1610,14/5/2023
+C10130,Atik Rahman Shuvo,atik.shuvo@gmail.com,8801556480597,Dhaka,1350,14/05/2023
+C10131,MOU AKTER,mouakter@gmail.com,01641241837,Rajshahi,12470,2023-05-15
+C10132,  Kakoli Sultana Rimi  ,faruk99@gmail.com,01693436073,Feni,1110,16/05/2023
+C10133,Md. Delwar Hossain,delwar34@gmail.com,01764263200,Comilla,-,16/05/2023
+C10134,Ayesha Khatun,ayeshakhatun@gmail.com,01671303935,Narsingdi,4086,2023-05-17
+C10135,,rabeya_sultana@gmail.com,01925961858,Rajshahi,2409,18-May-2023
+C10136,Rabeya Sultana Mou,rabeya947@gmail.com,  01935686557 ,Dinajpur,964.95,19-May-2023
+C10125,ABU HOWLADER TUHIN,ABU580@GMAIL.COM,01994091934,Dhaka,"4,284",11/05/2023
+C10138,Jesmin Khatun,jesmin.khatun@gmail.com,01703954964,Dhaka,409,2023-05-20
+C10139,Emon Munshi,emon. munshi@gmail.com,01755840908,Dhaka,4188,20/05/2023
+   C10140   ,Rubina Jahan Nodi,RUBINA.NODI@YAHOO.COM,01853192890,Dhaka,5970,20/05/2023
+C10141,Sraboni Akter,sraboni.ctg@gmail.com,,Comilla,1418,20/05/2023
+C10142,Noman Rahman,noman_rahman@yahoo.com, 01926791429 ,Dhaka,419,21/05/2023
+C10143,Farhana Afrin Eva,,0177912393,Dhaka,1634.85,21/05/2023
+C10144,Mominul Ali Hasan,mominul536@gmail.com,01999303739,Narayanganj,3987,22-May-2023
+C10145,Mahi,mahi01@gmail.com,01784844478,Mirpur,3390,05-24-2023
+  C10146 ,Farhan Ahmed Mia,farhan.mia@gmail.com,01688516828,DHAKA,610,24/05/2023
+C10147,Liton Hossain Mamun,mamun.liton@sylhetgroup.com,01700044825,Narayanganj,598.50,24/5/2023
+C10148,KARIM ALAM TUHIN,ktuhin@gmail.com,01328438217,Comilla,2509,24/05/2023
+C10149, Shikha Biswas ,shikhabiswas@gmail.com,,Chattogram,2850,2023-05-25 18:15:03
+C10150,xxxx,user70281@gmail.com,016 1781 7661,Dhaka,1941.45,25/05/2023
+C10151,,farhankhan2006@gmail.com,01667835286,Jashore,1509,26/05/2023
+C10152,ফারজানা আক্তার,user70130@gmail.com,01780507322,Mymensingh,1420,26/05/2023
+C10153,Kabir Ahmed,kabir.ahmed@gmail.com,01863586295,Mymensingh,7090,2023-05-28 20:02:07
+C10154,   ,khadija_khatun@gmail.com,8801705650445,Chittagong,919,2023-05-29 17:59:58
+C10155,   Shamim Hossain Hridoy   ,hridoy70@gmail.com,01908514241,Dhaka,2649,29/05/2023
+C10156,Joya  Begum,,01315782223,Banani ,2550,29/05/2023
+C10157,Mahbub Siddique,mahbub53@gmail.com,01840279937,Dhaka,650,29/05/2023
+C10158,Kakoli Ferdous Popy,kakoli.popy72@gmail.com,,Rajshahi,389,2023-05-29 17:32:33
+C10159,Tasnim Akter,tasnim74@protonmail.com,01646658179,Sylhet,519,2023-05-30
+C10160,Mizan Islam Sumon,mizan.sumon33@gmail.com,01860411732,Sylhet,1803.90,2023-05-31 23:27:10
+C10161,Ayesha Begum,mr.ayesha@gmail.com,01933595476,Sylhet,1416,31/05/2023
+C10162,Afsana Tabassum Hossain,AFSANA91@GMAIL.COM,01523787062,Chittagong,7860,31/05/2023
+C10163,মেহেদী হাসান,,,DHAKA,1417.50,31/05/2023
+C10164,Md. Imtiaz Uddin,imtiazuddin@icloud.com,01688371767,Mymensingh,619,01/06/2023
+C10165,Mim Haque,mim.haque@gmail.com,01817778048,Sylhet,5970,01/06/2023
+C10166,KHALID RAHMAN,khalid.rahman43@dhakatrade.com.bd,+880 1893-931610,NARAYANGANJ,1460,01-Jun-2023
+C10167,Masud Alam Jibon,masud.jibon@gmail.com,01869360737,Tangail,519,01-Jun-2023
+C10168,ADNAN REZA,areza@gmail.com,01730842343,DHAKA,3980,2023-06-03
+C10169,FARHAN UDDIN HAQUE,,01672029313,Narayanganj,1641,06-03-2023
+C10170,Mina Rahman,mina409@gmail.com,01343680996,Cumilla,2009,2023-06-03
+C10171, Priya Akter,priya.akter@gmail.com,01366211295,Dhaka,2040,04/06/2023
+C10172,Farhana Jui,farhana66@gmail.com,01978114042,Barishal,1410,2023-06-05
+C10173,Parvin Akter Mitu,parvin5@yahoo.com,01716-207586,Dhaka,1050,05/06/2023
+C10174,Zinia Ritu,zinia.ritu95@gmail.com,01970526700,Dhaka,559,06-06-2023
+C10175,Jahid Rahman, jahid.ctg@gmail.com,01814440303,Dhaka,2160,7/6/2023
+C10176,Jamal Hossain Sohag,JAMAL.SOHAG@GMAIL.COM,01807715263,Narayanganj,868,08-Jun-2023
+C10177,Rubel Mia Shuvo,rubel.shuvo81@gmail.com,01844686881,Rangpur,N/A,9/6/2023
+C10179,Afsana Begum,afsana.begum@yahoo.com,01321922922,Mymensingh,2610,09-Jun-2023
+C10180,  Sadman Chowdhury ,chowdhury32@gmail.com,01700899999,Dhaka,1050,10/06/2023
+C10181,Gopal Das,GOPALDAS@GMAIL.COM,01724380307,Dhaka,1050,10/06/2023
+C10182,   ,helal90@gmail.com,017 3690 2949,Chattogram,419,06-11-2023
+C10183,Bithi Hossain,bithihossain@gmail.com,01551220376,Dhaka,,11/06/2023
+C10184,Bithi,bithi77@gmail.com,+880 1785-876985,Savar,3558.45,12/6/2023
+C10185,Rehana,REHANA254@GMAIL.COM,01964239392,Bogra,1709,13/6/2023
+C10187,Rina Sarkar,rina.sarkar@gmail.com,,RANGPUR,20890,14/06/2023
+C10188,Abdullah Ali,abdullah.ali97@gmail.com,01954726680,CHATTOGRAM,2110,14/06/2023
+C10189,Anamika Akter,anamika.ctg@dhakatrade.com.bd,01777669012,Dhaka,4090,15-Jun-2023
+,Sagor Islam Nabil,,01611214776,Rajshahi,1210,15/06/2023
+C10191,Mohammad Aminul Karim,aminulkarim@gmail.com,01971365711,Dhaka,6550,16/6/2023
+C10192,Siam Hasan,siam.hasan62@gmail.con,01878293875, BARISHAL ,"৳3,610",2023-06-16
+C10193, Mohammad Zahidul Hasan,zhasan@icloud.com,01652101583,Dhaka,3990,18/6/2023
+C10194,MD. TUHIN RAHMAN,tuhin_rahman@protonmail.com,01727418546,Dhaka,3490,20/06/2023
+C10195,Afsana,AFSANA_BD@GMAIL.COM,01576798986,Dhaka,859,21/06/2023
+C10196,Lubna Ara,lubna86@gmail.com,01853892621,Dhaka,4730,21/6/2023
+C10197,Md. Belal Ahmed,belal.ahmed@gmail.com,01977781915,Rajshahi,1165.50,2023-06-21
+C10198,Hasan Haque,hasan04@gmail.com,01569-886753,Cox's Bazar,4586,2023-06-22
+C10199,  Asif Ali Islam  ,asif_official@gmail.com,01923470209,Comilla,1281,22/6/2023
+C10200,Rakib Islam Ahmed,ahmed.rakib@gmail.com,,Chittagong,2100,22/06/2023
+C10201,Azizul Ahmed,azizul_ahmed@gmail.com ,01617062750,Dhaka,1740,22-Jun-2023
+C10202,Priya Nodi,priyanodi@gmail.com,01581241977,CHATTAGRAM,1610,23-Jun-2023
+C10203,Kakoli Ferdous Tithi,tithi36@mail.com,01933104655,Dhaka,"Tk 9,310",23/06/2023
+C10204,Marufa Haque,marufa.haque@gmail.com,01650506809,Dhaka,4050,23/6/2023
+C10205,সাব্বির রহমান,user37314@gmail.com,01761403183,Sylhet,3110,23/06/2023
+C10206,Munni Sultana Jui,munni.jui@gmail.com,01880645608,Rangpur,1056,24/6/2023
+C10207,Rafi Ahmed Talukder,,01734288802,Dhaka,1050,24/6/2023
+C10208,Mohammad Shamsul Hasan,shamsul.hasan80@gmail.com,01880890856,DHAKA,4040,24/6/2023
+C10209,Fatema,fatema_bd@gmail.com,01895 995872,Chattogram,4440,2023-06-25
+C10210,  Abu Islam ,,,Rangpur,5400,25/06/2023
+C10211,  Jui Nahar ,jui_nahar@gmail.com,01747815541,Chattagram,2300,26/06/2023
+C10212,MOHAMMAD SHAMSUL HAQUE,nipa.haque@gmail.com,01749809951,Dhaka,559,2023-06-26
+C10213,Nayeem Uddin Hridoy,NAYEEM91@GMAIL.COM,01846442022,  Feni ,5000,26/06/2023
+  C10214  ,TITHI SULTANA,tithi.sultana66@gmail.com,01779546177,Chattogram,1210,26/6/2023
+C10241,Abdul Islam,abdul.islam@gmail.com,01815881514,Dhaka,374,2023-07-12
+C10216,Sadia Khan,sadiakhan@sylhetgroup.com,01798547009,Chattogram,"5,570",26/06/2023
+C10217,Farzana Tuli,ftuli@yahoo.com,01789539146,Savar,"1,050 Tk",27/6/2023
+C10218,Nadia Islam,   ,01661894908,Rajshahi,1210,27-Jun-2023
+C10219,Poulomi Sarkar,poulomi723@gmail.com,01721167350,Gazipur,8421,2023-06-27
+C10220,Zarin Rahman,zarin.rahman@gmail.com,0198-032-6620,Dhaka,6990,06-28-2023
+C10221,Jubayer Majumder,,01591195109,Dhaka,9810,06-28-2023
+C10222,Mina Mou,MINAMOU@GMAIL.COM,01774419067,Chattogram,519,28-Jun-2023
+C10223,Asif Rahman,asifrahman1985@gmail.com,01746409599,Gazipur,1750,28/06/2023
+C10224,Rabeya Parvin,rabeya68@gmail.com,   01822521053   ,Chittagong,1165.50,29/06/2023
+C10225,Zubair Islam,zubair.islam81@gmail.com,01881840386, Jessore ,2110,29-Jun-2023
+C10227,Ruma Yasmin,ryasmin@gmail.com,01891 040356,Sylhet,2300,2023-06-30
+C10228,Redwan Hasan,redwan95@gmail.com,,Dhaka,409,06-30-2023
+C10229,Priya Islam,priya.islam62@gmail.com,01873793695,Dhaka,859,2023-06-30
+C10230,Ritu,ritu21@icloud.com,01727620192,Dhaka,,01-Jul-2023
+C10231,Arif Reza,arif.reza71@gmail.com,01773084949,Mymensingh,569,02-Jul-2023
+C10232,Lipi Barua,lipi.barua88@gmail.com,01712388827,Sylhet,1610,02/07/2023
+C10233,MD. RUBEL SHEIKH,rubel_sheikh@gmail.com,017-8225-0320,Dhaka,859,02/07/2023
+C10234,Shirin Sultana,shirin.sultana@gmail.com,01930340405,Narsingdi,619,2023-07-03
+C10235,POPY RAHMAN,PRAHMAN@GMAIL.COM,+880 1349-083327,Tangail,2410,04-Jul-2023
+C10236,Nasrin Nahar Mim,nasrin619@gmail.com,01719571221,Sylhet,4789,7/7/2023
+C10237,Md. Adnan Mia,adnan85@yahoo.com,01728564840,RANGPUR,770,08/07/2023
+C10238,Mohammad Shariful Karim,,0196-069-6831,dhaka,1699,8/7/2023
+C10239,MAHFUZ AHMED,mahfuz93@gmail.com,8801981281686,Sylhet,4937,10/7/2023
+C10240,Abdul Mondal,mondal_bd@gmail.com,01922-354626,Dhaka,3990,2023-07-12
+C10215,MOHAMMAD NAZMUL HOSSAIN,nazmul.hossain94@gmail.com,01910572561 ,Khulna,770,26-Jun-2023
+C10242,Shapla Ruma,shaplaruma2000@gmail.com,,Narayanganj,919,07-13-2023
+C10243,FARZANA BEGUM,farzanabegum@gmail.com,01772003816,Sylhet,3110,2023-07-13
+C10244,তাসনিম জাহান,none,018-3678-5562,Gazipur,2049,2023-07-14
+C10245,Jewel Uddin Shuvo,jewel.shuvo89@gmail.com,01957449707,savar,3670,07-14-2023
+C10246,Md. Faruk Ahmed,faruk88@gmail.com,01833454128,Chattogram,919,15/07/2023
+C10247,Arafat Khan,null,01715027608,Cumilla,770,15/07/2023
+C10248,Ayesha Sheikh,ayesha.sheikh55@nexusbd.com,01565656429,Chittagong,5430,2023-07-15
+C10249,Joydeb Sen,jsen@gmail.com,01882909708,Dhaka,955.50,16/07/2023
+C10250,Mohammad Hasibul Alam,hasibul23@dhakatrade.com.bd,01714055689,Chattogram,6629,2023-07-16
+C10251,Mim Ferdous Mahi,mimmahi1987@yahoo.com,01801350088,Sylhet,8870,2023-07-16
+C10252,Anila Eva,anilaeva@yahoo.com,01759087467,Sylhet,710,17/07/2023
+C10253,Afsana Nahar Rimi,arimi@yahoo.com,01721255174,Chattogram,919,17-Jul-2023
+C10254,Sathi Dey,sathi.ctg@gmail.co,01672043155,Khulna,7080,07-17-2023
+C10255,Sanjida Ferdous Rimi,SANJIDA.RIMI16@GMAIL.COM,01895473354,Chattogram,"৳ 7,509",17-Jul-2023
+C10256,Mohammad Mizanur Kabir,mizanur15@gmail.com,01691702050,Narsingdi,619,17/07/2023
+C10257,Mukul Haque Sumon,msumon@gmail.com,01603811051,Cox's Bazar,519,17/07/2023
+C10258,Tasnim Begum,begum.tasnim@gmail.com,01748939913,  Chattogram  ,469,17-Jul-2023
+C10259,Poulomi Das,poulomidas1993@gmail.com,01551200760,Dhaka,3840,17/07/2023
+C10260,Lipi Roy,,01909013634,DHAKA,30870,2023-07-18
+C10261,Riya Khatun,riyakhatun2003@gmail.com,01946142995,KHULNA,1909,18/7/2023
+C10262,Farhan Majumder,farhan_majumder@gmail.com,01737431697,Dhaka,28380,2023-07-18
+C10263,Farhana Hossain,farhana463@gmail.com,01837531356,Rangpur,7909,2023-07-19
+C10264,Kheya Das,,01384667745,Cox's Bazar,5229,2023-07-20
+C10265,Eva Rahman,erahman@icloud.com,1864351761,Rajshahi,2361,21-Jul-2023
+C10266,LIZA NAHAR MITU,liza794@gmail.com,01716660983,Dhaka,3490,22-Jul-2023
+C10267,Tanvir Haque,tanvir465@outlok.com,01876931225,Rangpur,2110,22/07/2023
+C10268,Rabeya Islam,RABEYA.ISLAM@GMAIL.COM,01977-912552, dhaka ,5980,2023-07-22
+C10270,Lubna Begum,null,01903783393,Dhaka,409,22/07/2023
+C10271,Liza Jahan Begum,liza.begum84@gmail.com,,Dhaka,2550,23/07/2023
+C10272,Abu Islam Shanto,shanto_bd@gmail.com,013 8279 9095,Chattogram,570,07-23-2023
+C10273,Abu Rahman,abu.rahman@mail.com,01712-973298,Barisal,1610,25/07/2023
+C10274,HALIMA RUMA,HALIMA.RUMA@GMAIL.COM,,Narayanganj,"1,281",07-25-2023
+C10275,DELWAR KHAN,delwar_khan@gmail.com,01620021754,Narayanganj,710,2023-07-25
+C10276,Abdullah Alam Nabil,abdullah9@gmail.com,,Gazipur,5050,2023-07-25
+C10277,Fatema Nahar Akter,fatema74@gmail.com,+880-1768-331950,chittagong,419,25-Jul-2023
+C10278,Anamika Rahman,anamika_rahman@gmail.com,01714368617,Mymensingh,1118,26/7/2023
+C10279,Hafiz Alam,hafiz.alam@gmail.com,01998509022,Bogura,2400,2023-07-27
+C10280,Nusrat Khatun,nusrat.khatun@gmail.com,01835613030,Dhaka,5070,28/07/2023
+C10281,Bithi Uddin, bithi422@gmail.com,01737155278,Dhaka,1750,29/07/2023
+C10282,Joy Ahmed Emon,joy02@gmail.com,01753937201,Khulna,1110,29-Jul-2023
+C10283,Imran Rahman,imranrahman@gmail.com,01659406625,  DHAKA ,409,2023-07-30
+C10284,SHARIF SIDDIQUE,sharif141@gmail.com,01384734906,Khulna,3490,2023-07-30
+C10304,Mithila Ruma,   ,01897751645,Dhaka,2350,2023-08-07
+C10286,Abdul Karim,abdul.karim@gmail.com,01793333619,Gazipur,409,30/07/2023
+C10287,Adnan Siddique,adnan.ctg@gmail.com,01718666902,DHAKA,559,07-31-2023
+C10288,Zarin Khan,zarin41@gmail.com,01347592698,Mymensingh,4540,01-Aug-2023
+C10289,Farhana Afrin Islam,farhana.islam@gmail.com,01650260890,Khulna,5230,2023-08-02
+C10290,Mithila Yasmin,MITHILA524@GMAIL.COM,01322555803,Rajshahi,1168,03/08/2023
+C10291,Mohammad Ashraful Rahman,ashraful529@gmail.com,01950068085,Dhaka,1950,03/08/2023
+C10292,Mominul Sheikh,mominul.sheikh@gmail.com,01673273895, Sylhet ,,"Aug 3, 2023"
+C10293,Liton Rahman,rahman.liton@nexusbd.com,0179 / 158 / 2468,Dhaka,5270,not-a-date
+C10294, Rakib Karim ,rakib.karim@gmail.com,,Kushtia,670,03/08/2023
+C10295,ABDULLAH HASAN KHAN,abdullah.khan52@gmail.com,01880294281,rajshahi,3830,3/8/2023
+C10296,Farzana,farzana94@gmail.com,01784 285270,Narayanganj,1610,2023-08-04
+C10297,Anjali Ghosh,anjali73@gmail.com,01563 011159,Dhaka,-4450,04/08/2023
+C10298,Jannatul Mitu,jannatul.mitu42@gmail.com,01856398789,Mymensingh,770,05-Aug-2023
+C10299,  Mukta Chowdhury ,mukta.chowdhury42@gmail.com,,DHAKA,1050,05-Aug-2023
+C10300,Ayesha Banu,ayesha.banu@gmail.com,01858097312,Dhaka,1950,05/08/2023
+C10301,Faisal Alam,faisal_alam@gmail.com,01761417130,Dhaka,610,2023-08-06
+C10302,Rupali Mondal,rupali.mondal@yahoo.com,01517719803,Chattagram,2100,06-Aug-2023
+C10344,urmi mitu,urmimitu@gmail.com,01808793482,Rangpur,9640,2023-08-29
+C10285,Shabnam,shabnam_bd@gmail.com,01890390843,Rangpur,unknown,07-30-2023
+C10305,ABDULLAH GAZI SUMON,ABDULLAH.SUMON@HOTMAIL.COM,01362413693,Rajshahi,2010,07-Aug-2023
+C10306,Ashik Hossain Joy,ashik.joy@gmail.com,01926812963,Cox's Bazar,544.95,7/8/2023
+C10307,Mahmuda Ahmed,MAHMED@GMAIL.COM,01797677098,Narsingdi,839,2023-08-08
+C10308,Fatema Jahan Popy,fatema72@gmail.com,01449524717,DHAKA,1854,08-08-2023
+C10309,Adnan Rahman Mamun,adnan137@@gmail.com,01915101796,Dhaka,1350,09/08/2023
+C10310,Nusrat Yasmin,NUSRAT150@GMAIL.COM,,Dhaka,,9/8/2023
+C10311,Halima Nahar Tuli,htuli@gmail.com,01678054362,Chittagong,619,11-Aug-2023
+C10312,Anila Begum,mr.anila@gmail.com,01978712995,Barishal,1220,12/08/2023

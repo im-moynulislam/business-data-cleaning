@@ -7,3 +7,6 @@ venv/
 clients/*.json
 !clients/example_*.json
 .pytest-tmp/
+*.egg-info/
+build/
+dist/

@@ -1,0 +1,447 @@
+﻿source_row,record_id,column,old_value,new_value,action,applied_to
+2,C10002,signup_date,2/4/2023,2023-04-02,date written as YYYY-MM-DD,Cleaned file
+3,C10003,city,dhaka,Dhaka,standardised capitalisation / spaces,Cleaned file
+3,C10003,signup_date,2/4/2023,2023-04-02,date written as YYYY-MM-DD,Cleaned file
+5,C10035,signup_date,11/04/2023,2023-04-11,date written as YYYY-MM-DD,Review file
+6,C10006,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+6,C10006,signup_date,4/4/2023,2023-04-04,date written as YYYY-MM-DD,Cleaned file
+7,C10007,city,dhaka,Dhaka,standardised capitalisation / spaces,Cleaned file
+7,C10007,signup_date,05/04/2023,2023-04-05,date written as YYYY-MM-DD,Cleaned file
+8,C10008,signup_date,05/04/2023,2023-04-05,date written as YYYY-MM-DD,Cleaned file
+9,C10009,customer_name,AYESHA RAHMAN,Ayesha Rahman,standardised capitalisation / spaces,Review file
+9,C10009,email,AYESHA90@HOTMAIL.COM,ayesha90@hotmail.com,converted to lowercase,Review file
+10,,email, mina.eva@gmail.com,mina.eva@gmail.com,trimmed spaces,Review file
+11,C10011,email,ARIFUDDIN@GMAIL.COM,arifuddin@gmail.com,converted to lowercase,Review file
+11,C10011,city,Dhaka ,Dhaka,trimmed spaces,Review file
+12,C10012,email, emonbhuiyan1996@icloud.com,emonbhuiyan1996@icloud.com,trimmed spaces,Cleaned file
+12,C10012,city,  Dhaka ,Dhaka,trimmed spaces,Cleaned file
+12,C10012,signup_date,06/04/2023,2023-04-06,date written as YYYY-MM-DD,Cleaned file
+13,C10013,email,  chowdhury.jannatul@gmail.com ,chowdhury.jannatul@gmail.com,trimmed spaces,Cleaned file
+13,C10013,signup_date,06-Apr-2023,2023-04-06,date written as YYYY-MM-DD,Cleaned file
+14,C10014,phone,+880-1921-464648,+8801921464648,removed phone separators,Review file
+15,C10015,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+16,C10016,email,RUMANASHILA@YAHOO.COM,rumanashila@yahoo.com,converted to lowercase,Cleaned file
+16,C10016,phone, 01889003942,01889003942,trimmed spaces,Cleaned file
+16,C10016,city,Comilla,Cumilla,replaced using client's rule: Comilla -> Cumilla,Cleaned file
+16,C10016,signup_date,07/04/2023,2023-04-07,date written as YYYY-MM-DD,Cleaned file
+17,C10017,phone,01772 450808,01772450808,removed phone separators,Cleaned file
+17,C10017,signup_date,08/04/2023,2023-04-08,date written as YYYY-MM-DD,Cleaned file
+18,C10018,customer_name, Nazma Ahmed,Nazma Ahmed,trimmed spaces,Cleaned file
+18,C10018,city,narayanganj,Narayanganj,standardised capitalisation / spaces,Cleaned file
+20,C10029,phone,01556-658921,01556658921,removed phone separators,Cleaned file
+20,C10029,signup_date,10/04/2023,2023-04-10,date written as YYYY-MM-DD,Cleaned file
+22,C10022,signup_date,10/04/2023,2023-04-10,date written as YYYY-MM-DD,Cleaned file
+23,C10023,phone,01736 959326,01736959326,removed phone separators,Cleaned file
+23,C10023,signup_date,10-Apr-2023,2023-04-10,date written as YYYY-MM-DD,Cleaned file
+24,C10037,email,SHAPLA90@GMAIL.COM,shapla90@gmail.com,converted to lowercase,Cleaned file
+24,C10037,signup_date,11/04/2023,2023-04-11,date written as YYYY-MM-DD,Cleaned file
+25,C10025,signup_date,10/04/2023,2023-04-10,date written as YYYY-MM-DD,Cleaned file
+26,C10026,signup_date,10/04/2023,2023-04-10,date written as YYYY-MM-DD,Review file
+27,C10028,email,RABEYAAKTER1985@GMAIL.COM,rabeyaakter1985@gmail.com,converted to lowercase,Cleaned file
+27,C10028,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+28,C10020,signup_date,08-Apr-2023,2023-04-08,date written as YYYY-MM-DD,Cleaned file
+29,C10030,signup_date,11-Apr-2023,2023-04-11,date written as YYYY-MM-DD,Cleaned file
+31,C10032,signup_date,11/04/2023,2023-04-11,date written as YYYY-MM-DD,Cleaned file
+32,C10061,customer_name,AKLIMA BEGUM,Aklima Begum,standardised capitalisation / spaces,Cleaned file
+32,C10061,phone,01744 046717,01744046717,removed phone separators,Cleaned file
+33,C10034,customer_name,MOHAMMAD HASIBUL RAHMAN,Mohammad Hasibul Rahman,standardised capitalisation / spaces,Cleaned file
+33,C10034,signup_date,11-Apr-2023,2023-04-11,date written as YYYY-MM-DD,Cleaned file
+34,C10005,customer_name,ARAFAT SHEIKH JIBON,Arafat Sheikh Jibon,standardised capitalisation / spaces,Cleaned file
+34,C10005,phone,01613 538700,01613538700,removed phone separators,Cleaned file
+34,C10005,city,  Chattogram ,Chattogram,trimmed spaces,Cleaned file
+34,C10005,signup_date,03/04/2023,2023-04-03,date written as YYYY-MM-DD,Cleaned file
+36,C10024,signup_date,10/04/2023,2023-04-10,date written as YYYY-MM-DD,Cleaned file
+37,C10038,phone,+880-1786-456112,+8801786456112,removed phone separators,Review file
+37,C10038,city,SYLHET,Sylhet,standardised capitalisation / spaces,Review file
+37,C10038,signup_date,12-Apr-2023,2023-04-12,date written as YYYY-MM-DD,Review file
+38,C10039,city,khulna,Khulna,standardised capitalisation / spaces,Cleaned file
+38,C10039,signup_date,04-12-2023,2023-04-12,date written as YYYY-MM-DD,Cleaned file
+39,C10040,email,PRIYA1@YAHOO.COM,priya1@yahoo.com,converted to lowercase,Cleaned file
+39,C10040,phone,01886-615824,01886615824,removed phone separators,Cleaned file
+39,C10040,city,   Dhaka   ,Dhaka,trimmed spaces,Cleaned file
+40,C10075,signup_date,04-20-2023,2023-04-20,date written as YYYY-MM-DD,Cleaned file
+41,C10042,email,RAFIQ867@GMAIL.COM,rafiq867@gmail.com,converted to lowercase,Cleaned file
+41,C10042,signup_date,12/04/2023,2023-04-12,date written as YYYY-MM-DD,Cleaned file
+42,C10043,email,SULTANA.RIMA@GMAIL.COM,sultana.rima@gmail.com,converted to lowercase,Cleaned file
+42,C10043,signup_date,12/04/2023,2023-04-12,date written as YYYY-MM-DD,Cleaned file
+43,C10080,signup_date,04-22-2023,2023-04-22,date written as YYYY-MM-DD,Review file
+44,C10045,customer_name,SANJIDA BEGUM,Sanjida Begum,standardised capitalisation / spaces,Cleaned file
+45,C10046,signup_date,13/04/2023,2023-04-13,date written as YYYY-MM-DD,Review file
+46,C10047,email,none,,null-like value set to blank,Review file
+46,C10047,city,DHAKA,Dhaka,standardised capitalisation / spaces,Review file
+47,C10048,signup_date,13/04/2023,2023-04-13,date written as YYYY-MM-DD,Cleaned file
+48,C10049,customer_name,md. zahid khan,Md. Zahid Khan,standardised capitalisation / spaces,Cleaned file
+48,C10049,signup_date,13-Apr-2023,2023-04-13,date written as YYYY-MM-DD,Cleaned file
+49,C10050,email,KHAIRULHOSSAIN@GMAIL.COM,khairulhossain@gmail.com,converted to lowercase,Cleaned file
+49,C10050,signup_date,13/04/2023,2023-04-13,date written as YYYY-MM-DD,Cleaned file
+50,C10051,signup_date,13-Apr-2023,2023-04-13,date written as YYYY-MM-DD,Review file
+51,C10052,signup_date,14-Apr-2023,2023-04-14,date written as YYYY-MM-DD,Cleaned file
+54,C10055,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+54,C10055,signup_date,14-Apr-2023,2023-04-14,date written as YYYY-MM-DD,Cleaned file
+57,C10058,signup_date,15/04/2023,2023-04-15,date written as YYYY-MM-DD,Cleaned file
+58,C10059,city,COMILLA,Cumilla,standardised capitalisation / spaces; replaced using client's rule: Comilla -> Cumilla,Review file
+58,C10059,order_amount,"3,380",3380,removed commas / currency symbol,Review file
+58,C10059,signup_date,15-Apr-2023,2023-04-15,date written as YYYY-MM-DD,Review file
+59,C10060,signup_date,15-Apr-2023,2023-04-15,date written as YYYY-MM-DD,Cleaned file
+60,C10033,customer_name,rafi alam,Rafi Alam,standardised capitalisation / spaces,Cleaned file
+61,C10062,customer_name,SANJIDA RAHMAN,Sanjida Rahman,standardised capitalisation / spaces,Cleaned file
+61,C10062,signup_date,16/04/2023,2023-04-16,date written as YYYY-MM-DD,Cleaned file
+62,C10063,customer_name,BITHI AKTER TULI,Bithi Akter Tuli,standardised capitalisation / spaces,Cleaned file
+63,C10064,customer_name,ABDUL MAJUMDER,Abdul Majumder,standardised capitalisation / spaces,Cleaned file
+63,C10064,email,ABDULMAJUMDER@GMAIL.COM,abdulmajumder@gmail.com,converted to lowercase,Cleaned file
+64,C10065,customer_name, NADIA RIMI,Nadia Rimi,standardised capitalisation / spaces,Cleaned file
+64,C10065,signup_date,17/04/2023,2023-04-17,date written as YYYY-MM-DD,Cleaned file
+65,C10066,phone,  01812510294  ,01812510294,trimmed spaces,Cleaned file
+65,C10066,signup_date,17-Apr-2023,2023-04-17,date written as YYYY-MM-DD,Cleaned file
+66,C10067,phone,01710 741409,01710741409,removed phone separators,Cleaned file
+66,C10067,city,Chattogram ,Chattogram,trimmed spaces,Cleaned file
+66,C10067,signup_date,17/04/2023,2023-04-17,date written as YYYY-MM-DD,Cleaned file
+67,C10068,customer_name,ANAMIKA AKTER,Anamika Akter,standardised capitalisation / spaces,Cleaned file
+68,C10069,email, joya8@protonmail.com,joya8@protonmail.com,trimmed spaces,Cleaned file
+68,C10069,signup_date,04-18-2023,2023-04-18,date written as YYYY-MM-DD,Cleaned file
+69,C10070,phone,0177-244-8084,01772448084,removed phone separators,Cleaned file
+69,C10070,signup_date,19/04/2023,2023-04-19,date written as YYYY-MM-DD,Cleaned file
+70,C10071,phone,+880 1713-153840,+8801713153840,removed phone separators,Cleaned file
+70,C10071,signup_date,19/04/2023,2023-04-19,date written as YYYY-MM-DD,Cleaned file
+71,C10072,signup_date,19/04/2023,2023-04-19,date written as YYYY-MM-DD,Cleaned file
+72,C10074,order_amount,"৳19,593",19593,removed commas / currency symbol,Cleaned file
+72,C10074,signup_date,04-19-2023,2023-04-19,date written as YYYY-MM-DD,Cleaned file
+73,C10041,email,shafiq88@gmail.com ,shafiq88@gmail.com,trimmed spaces,Cleaned file
+73,C10041,city,RAJSHAHI,Rajshahi,standardised capitalisation / spaces,Cleaned file
+73,C10041,order_amount,"2,110",2110,removed commas / currency symbol,Cleaned file
+73,C10041,signup_date,12/04/2023,2023-04-12,date written as YYYY-MM-DD,Cleaned file
+74,C10076,customer_name, Anamika Sheikh ,Anamika Sheikh,trimmed spaces,Cleaned file
+74,C10076,signup_date,20-Apr-2023,2023-04-20,date written as YYYY-MM-DD,Cleaned file
+75,C10077,signup_date,21/4/2023,2023-04-21,date written as YYYY-MM-DD,Cleaned file
+76,C10078,signup_date,21/4/2023,2023-04-21,date written as YYYY-MM-DD,Review file
+77,C10079,email,N/A,,null-like value set to blank,Review file
+77,C10079,city,dhaka,Dhaka,standardised capitalisation / spaces,Review file
+77,C10079,signup_date,22/4/2023,2023-04-22,date written as YYYY-MM-DD,Review file
+78,C10044,customer_name,  Naima Sultana ,Naima Sultana,trimmed spaces,Cleaned file
+79,C10081,signup_date,22/04/2023,2023-04-22,date written as YYYY-MM-DD,Cleaned file
+81,C10084,signup_date,24-Apr-2023,2023-04-24,date written as YYYY-MM-DD,Cleaned file
+82,C10085,phone,013-2806-8470,01328068470,removed phone separators,Cleaned file
+82,C10085,signup_date,25/04/2023,2023-04-25,date written as YYYY-MM-DD,Cleaned file
+83,C10087,customer_name,  ATIK ISLAM ,Atik Islam,standardised capitalisation / spaces,Review file
+83,C10087,signup_date,25/04/2023,2023-04-25,date written as YYYY-MM-DD,Review file
+84,C10088,signup_date,25/04/2023,2023-04-25,date written as YYYY-MM-DD,Cleaned file
+85,C10090,signup_date,25/04/2023,2023-04-25,date written as YYYY-MM-DD,Cleaned file
+87,C10092,signup_date,26/4/2023,2023-04-26,date written as YYYY-MM-DD,Cleaned file
+88,C10093,customer_name,DOLLY MONDAL,Dolly Mondal,standardised capitalisation / spaces,Cleaned file
+88,C10093,city,Chittagong ,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+89,C10094,city,dhaka,Dhaka,standardised capitalisation / spaces,Review file
+91,C10097,email,   ,,trimmed spaces,Review file
+91,C10097,signup_date,27-Apr-2023,2023-04-27,date written as YYYY-MM-DD,Review file
+92,C10098,signup_date,27/04/2023,2023-04-27,date written as YYYY-MM-DD,Cleaned file
+93,C10054,phone,018-4297-3429,01842973429,removed phone separators,Review file
+94,C10100,customer_name,RAFI MIA MAMUN,Rafi Mia Mamun,standardised capitalisation / spaces,Cleaned file
+94,C10100,signup_date,04-28-2023,2023-04-28,date written as YYYY-MM-DD,Cleaned file
+95,C10101,city,NARAYANGANJ,Narayanganj,standardised capitalisation / spaces,Review file
+96,C10102,email,ABDULLAH19@PROTONMAIL.COM,abdullah19@protonmail.com,converted to lowercase,Cleaned file
+97,C10103,city,CHATTOGRAM,Chattogram,standardised capitalisation / spaces,Cleaned file
+97,C10103,signup_date,28/04/2023,2023-04-28,date written as YYYY-MM-DD,Cleaned file
+98,C10104,city,DHAKA,Dhaka,standardised capitalisation / spaces,Cleaned file
+99,C10105,customer_name, Mohammad Jahirul Haque,Mohammad Jahirul Haque,trimmed spaces,Cleaned file
+99,C10105,phone,01787 773682,01787773682,removed phone separators,Cleaned file
+99,C10105,signup_date,29-Apr-2023,2023-04-29,date written as YYYY-MM-DD,Cleaned file
+100,C10106,signup_date,30/04/2023,2023-04-30,date written as YYYY-MM-DD,Cleaned file
+101,C10107,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+101,C10107,signup_date,30/04/2023,2023-04-30,date written as YYYY-MM-DD,Cleaned file
+102,C10108,email,   shabnam.sheikh23@gmail.com   ,shabnam.sheikh23@gmail.com,trimmed spaces,Review file
+102,C10108,city,CHATTAGRAM,Chattogram,standardised capitalisation / spaces; replaced using client's rule: Chattagram -> Chattogram,Review file
+102,C10108,signup_date,01/05/2023,2023-05-01,date written as YYYY-MM-DD,Review file
+103,C10109,customer_name,belal miah,Belal Miah,standardised capitalisation / spaces,Cleaned file
+103,C10109,city,DHAKA,Dhaka,standardised capitalisation / spaces,Cleaned file
+103,C10109,signup_date,02/05/2023,2023-05-02,date written as YYYY-MM-DD,Cleaned file
+104,C10110,signup_date,05-03-2023,2023-05-03,date written as YYYY-MM-DD,Cleaned file
+105,C10111,customer_name,Nabila Nahar Popy ,Nabila Nahar Popy,trimmed spaces,Review file
+105,C10111,email,   ,,trimmed spaces,Review file
+105,C10111,signup_date, ,,trimmed spaces,Review file
+106,C10113,signup_date,06/05/2023,2023-05-06,date written as YYYY-MM-DD,Review file
+107,C10114,signup_date,07/05/2023,2023-05-07,date written as YYYY-MM-DD,Cleaned file
+108,C10115,phone,0160-217-8270,01602178270,removed phone separators,Cleaned file
+108,C10115,signup_date,07/05/2023,2023-05-07,date written as YYYY-MM-DD,Cleaned file
+109,C10116,city,Barisal,Barishal,replaced using client's rule: Barisal -> Barishal,Cleaned file
+109,C10116,signup_date,07-May-2023,2023-05-07,date written as YYYY-MM-DD,Cleaned file
+110,C10117,signup_date,7/5/2023,2023-05-07,date written as YYYY-MM-DD,Cleaned file
+111,C10118,signup_date,08/05/2023,2023-05-08,date written as YYYY-MM-DD,Cleaned file
+112,C10119,signup_date,8/5/2023,2023-05-08,date written as YYYY-MM-DD,Cleaned file
+113,C10120,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+114,C10121,signup_date,10/05/2023,2023-05-10,date written as YYYY-MM-DD,Cleaned file
+115,C10122,customer_name,FARZANA UDDIN,Farzana Uddin,standardised capitalisation / spaces,Cleaned file
+115,C10122,signup_date,11-May-2023,2023-05-11,date written as YYYY-MM-DD,Cleaned file
+116,C10123,signup_date,05-11-2023,2023-05-11,date written as YYYY-MM-DD,Cleaned file
+117,C10124,signup_date,11/05/2023,2023-05-11,date written as YYYY-MM-DD,Cleaned file
+118,C10137,signup_date,19-May-2023,2023-05-19,date written as YYYY-MM-DD,Cleaned file
+119,C10126,customer_name,Shuvo Hasan Bhuiyan ,Shuvo Hasan Bhuiyan,trimmed spaces,Cleaned file
+119,C10126,signup_date,12/05/2023,2023-05-12,date written as YYYY-MM-DD,Cleaned file
+120,C10127,city,  Rajshahi ,Rajshahi,trimmed spaces,Cleaned file
+120,C10127,order_amount,"1,911/-",1911,removed commas / currency symbol,Cleaned file
+120,C10127,signup_date,13/05/2023,2023-05-13,date written as YYYY-MM-DD,Cleaned file
+121,C10128,customer_name,Tuli Nahar ,Tuli Nahar,trimmed spaces,Review file
+121,C10128,signup_date,14-May-2023,2023-05-14,date written as YYYY-MM-DD,Review file
+122,C10129,signup_date,14/5/2023,2023-05-14,date written as YYYY-MM-DD,Cleaned file
+123,C10130,signup_date,14/05/2023,2023-05-14,date written as YYYY-MM-DD,Cleaned file
+124,C10131,customer_name,MOU AKTER,Mou Akter,standardised capitalisation / spaces,Cleaned file
+125,C10132,customer_name,  Kakoli Sultana Rimi  ,Kakoli Sultana Rimi,trimmed spaces,Cleaned file
+125,C10132,signup_date,16/05/2023,2023-05-16,date written as YYYY-MM-DD,Cleaned file
+126,C10133,city,Comilla,Cumilla,replaced using client's rule: Comilla -> Cumilla,Review file
+126,C10133,order_amount,-,,null-like value set to blank,Review file
+126,C10133,signup_date,16/05/2023,2023-05-16,date written as YYYY-MM-DD,Review file
+129,C10136,phone,  01935686557 ,01935686557,trimmed spaces,Cleaned file
+129,C10136,signup_date,19-May-2023,2023-05-19,date written as YYYY-MM-DD,Cleaned file
+130,C10125,customer_name,ABU HOWLADER TUHIN,Abu Howlader Tuhin,standardised capitalisation / spaces,Cleaned file
+130,C10125,email,ABU580@GMAIL.COM,abu580@gmail.com,converted to lowercase,Cleaned file
+130,C10125,order_amount,"4,284",4284,removed commas / currency symbol,Cleaned file
+130,C10125,signup_date,11/05/2023,2023-05-11,date written as YYYY-MM-DD,Cleaned file
+132,C10139,signup_date,20/05/2023,2023-05-20,date written as YYYY-MM-DD,Review file
+133,C10140,customer_id,   C10140   ,C10140,trimmed spaces,Cleaned file
+133,C10140,email,RUBINA.NODI@YAHOO.COM,rubina.nodi@yahoo.com,converted to lowercase,Cleaned file
+133,C10140,signup_date,20/05/2023,2023-05-20,date written as YYYY-MM-DD,Cleaned file
+134,C10141,city,Comilla,Cumilla,replaced using client's rule: Comilla -> Cumilla,Cleaned file
+134,C10141,signup_date,20/05/2023,2023-05-20,date written as YYYY-MM-DD,Cleaned file
+135,C10142,phone, 01926791429 ,01926791429,trimmed spaces,Cleaned file
+135,C10142,signup_date,21/05/2023,2023-05-21,date written as YYYY-MM-DD,Cleaned file
+136,C10143,signup_date,21/05/2023,2023-05-21,date written as YYYY-MM-DD,Review file
+137,C10144,signup_date,22-May-2023,2023-05-22,date written as YYYY-MM-DD,Cleaned file
+138,C10145,signup_date,05-24-2023,2023-05-24,date written as YYYY-MM-DD,Cleaned file
+139,C10146,customer_id,  C10146 ,C10146,trimmed spaces,Cleaned file
+139,C10146,city,DHAKA,Dhaka,standardised capitalisation / spaces,Cleaned file
+139,C10146,signup_date,24/05/2023,2023-05-24,date written as YYYY-MM-DD,Cleaned file
+140,C10147,signup_date,24/5/2023,2023-05-24,date written as YYYY-MM-DD,Cleaned file
+141,C10148,customer_name,KARIM ALAM TUHIN,Karim Alam Tuhin,standardised capitalisation / spaces,Cleaned file
+141,C10148,city,Comilla,Cumilla,replaced using client's rule: Comilla -> Cumilla,Cleaned file
+141,C10148,signup_date,24/05/2023,2023-05-24,date written as YYYY-MM-DD,Cleaned file
+142,C10149,customer_name, Shikha Biswas ,Shikha Biswas,trimmed spaces,Review file
+143,C10150,customer_name,xxxx,Xxxx,standardised capitalisation / spaces,Cleaned file
+143,C10150,phone,016 1781 7661,01617817661,removed phone separators,Cleaned file
+143,C10150,signup_date,25/05/2023,2023-05-25,date written as YYYY-MM-DD,Cleaned file
+145,C10152,signup_date,26/05/2023,2023-05-26,date written as YYYY-MM-DD,Cleaned file
+148,C10155,customer_name,   Shamim Hossain Hridoy   ,Shamim Hossain Hridoy,trimmed spaces,Cleaned file
+148,C10155,signup_date,29/05/2023,2023-05-29,date written as YYYY-MM-DD,Cleaned file
+149,C10156,customer_name,Joya  Begum,Joya Begum,standardised capitalisation / spaces,Review file
+149,C10156,city,Banani ,Banani,trimmed spaces,Review file
+149,C10156,signup_date,29/05/2023,2023-05-29,date written as YYYY-MM-DD,Review file
+150,C10157,signup_date,29/05/2023,2023-05-29,date written as YYYY-MM-DD,Cleaned file
+154,C10161,signup_date,31/05/2023,2023-05-31,date written as YYYY-MM-DD,Cleaned file
+155,C10162,email,AFSANA91@GMAIL.COM,afsana91@gmail.com,converted to lowercase,Cleaned file
+155,C10162,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+155,C10162,signup_date,31/05/2023,2023-05-31,date written as YYYY-MM-DD,Cleaned file
+156,C10163,city,DHAKA,Dhaka,standardised capitalisation / spaces,Review file
+156,C10163,signup_date,31/05/2023,2023-05-31,date written as YYYY-MM-DD,Review file
+157,C10164,signup_date,01/06/2023,2023-06-01,date written as YYYY-MM-DD,Cleaned file
+158,C10165,signup_date,01/06/2023,2023-06-01,date written as YYYY-MM-DD,Cleaned file
+159,C10166,customer_name,KHALID RAHMAN,Khalid Rahman,standardised capitalisation / spaces,Cleaned file
+159,C10166,phone,+880 1893-931610,+8801893931610,removed phone separators,Cleaned file
+159,C10166,city,NARAYANGANJ,Narayanganj,standardised capitalisation / spaces,Cleaned file
+159,C10166,signup_date,01-Jun-2023,2023-06-01,date written as YYYY-MM-DD,Cleaned file
+160,C10167,signup_date,01-Jun-2023,2023-06-01,date written as YYYY-MM-DD,Cleaned file
+161,C10168,customer_name,ADNAN REZA,Adnan Reza,standardised capitalisation / spaces,Cleaned file
+161,C10168,city,DHAKA,Dhaka,standardised capitalisation / spaces,Cleaned file
+162,C10169,customer_name,FARHAN UDDIN HAQUE,Farhan Uddin Haque,standardised capitalisation / spaces,Review file
+162,C10169,signup_date,06-03-2023,2023-06-03,date written as YYYY-MM-DD,Review file
+164,C10171,customer_name, Priya Akter,Priya Akter,trimmed spaces,Cleaned file
+164,C10171,signup_date,04/06/2023,2023-06-04,date written as YYYY-MM-DD,Cleaned file
+166,C10173,phone,01716-207586,01716207586,removed phone separators,Cleaned file
+166,C10173,signup_date,05/06/2023,2023-06-05,date written as YYYY-MM-DD,Cleaned file
+167,C10174,signup_date,06-06-2023,2023-06-06,date written as YYYY-MM-DD,Cleaned file
+168,C10175,email, jahid.ctg@gmail.com,jahid.ctg@gmail.com,trimmed spaces,Cleaned file
+168,C10175,signup_date,7/6/2023,2023-06-07,date written as YYYY-MM-DD,Cleaned file
+169,C10176,email,JAMAL.SOHAG@GMAIL.COM,jamal.sohag@gmail.com,converted to lowercase,Cleaned file
+169,C10176,signup_date,08-Jun-2023,2023-06-08,date written as YYYY-MM-DD,Cleaned file
+170,C10177,order_amount,N/A,,null-like value set to blank,Review file
+170,C10177,signup_date,9/6/2023,2023-06-09,date written as YYYY-MM-DD,Review file
+171,C10179,signup_date,09-Jun-2023,2023-06-09,date written as YYYY-MM-DD,Cleaned file
+172,C10180,customer_name,  Sadman Chowdhury ,Sadman Chowdhury,trimmed spaces,Cleaned file
+172,C10180,signup_date,10/06/2023,2023-06-10,date written as YYYY-MM-DD,Cleaned file
+173,C10181,email,GOPALDAS@GMAIL.COM,gopaldas@gmail.com,converted to lowercase,Cleaned file
+173,C10181,signup_date,10/06/2023,2023-06-10,date written as YYYY-MM-DD,Cleaned file
+175,C10183,signup_date,11/06/2023,2023-06-11,date written as YYYY-MM-DD,Review file
+176,C10184,phone,+880 1785-876985,+8801785876985,removed phone separators,Cleaned file
+176,C10184,signup_date,12/6/2023,2023-06-12,date written as YYYY-MM-DD,Cleaned file
+177,C10185,email,REHANA254@GMAIL.COM,rehana254@gmail.com,converted to lowercase,Cleaned file
+177,C10185,city,Bogra,Bogura,replaced using client's rule: Bogra -> Bogura,Cleaned file
+177,C10185,signup_date,13/6/2023,2023-06-13,date written as YYYY-MM-DD,Cleaned file
+178,C10187,city,RANGPUR,Rangpur,standardised capitalisation / spaces,Cleaned file
+178,C10187,signup_date,14/06/2023,2023-06-14,date written as YYYY-MM-DD,Cleaned file
+179,C10188,city,CHATTOGRAM,Chattogram,standardised capitalisation / spaces,Cleaned file
+179,C10188,signup_date,14/06/2023,2023-06-14,date written as YYYY-MM-DD,Cleaned file
+180,C10189,signup_date,15-Jun-2023,2023-06-15,date written as YYYY-MM-DD,Cleaned file
+181,,signup_date,15/06/2023,2023-06-15,date written as YYYY-MM-DD,Review file
+182,C10191,signup_date,16/6/2023,2023-06-16,date written as YYYY-MM-DD,Cleaned file
+183,C10192,city, BARISHAL ,Barishal,standardised capitalisation / spaces,Cleaned file
+183,C10192,order_amount,"৳3,610",3610,removed commas / currency symbol,Cleaned file
+184,C10193,customer_name, Mohammad Zahidul Hasan,Mohammad Zahidul Hasan,trimmed spaces,Cleaned file
+184,C10193,signup_date,18/6/2023,2023-06-18,date written as YYYY-MM-DD,Cleaned file
+185,C10194,customer_name,MD. TUHIN RAHMAN,Md. Tuhin Rahman,standardised capitalisation / spaces,Cleaned file
+185,C10194,signup_date,20/06/2023,2023-06-20,date written as YYYY-MM-DD,Cleaned file
+186,C10195,email,AFSANA_BD@GMAIL.COM,afsana_bd@gmail.com,converted to lowercase,Cleaned file
+186,C10195,signup_date,21/06/2023,2023-06-21,date written as YYYY-MM-DD,Cleaned file
+187,C10196,signup_date,21/6/2023,2023-06-21,date written as YYYY-MM-DD,Cleaned file
+189,C10198,phone,01569-886753,01569886753,removed phone separators,Cleaned file
+190,C10199,customer_name,  Asif Ali Islam  ,Asif Ali Islam,trimmed spaces,Cleaned file
+190,C10199,city,Comilla,Cumilla,replaced using client's rule: Comilla -> Cumilla,Cleaned file
+190,C10199,signup_date,22/6/2023,2023-06-22,date written as YYYY-MM-DD,Cleaned file
+191,C10200,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+191,C10200,signup_date,22/06/2023,2023-06-22,date written as YYYY-MM-DD,Cleaned file
+192,C10201,email,azizul_ahmed@gmail.com ,azizul_ahmed@gmail.com,trimmed spaces,Cleaned file
+192,C10201,signup_date,22-Jun-2023,2023-06-22,date written as YYYY-MM-DD,Cleaned file
+193,C10202,city,CHATTAGRAM,Chattogram,standardised capitalisation / spaces; replaced using client's rule: Chattagram -> Chattogram,Cleaned file
+193,C10202,signup_date,23-Jun-2023,2023-06-23,date written as YYYY-MM-DD,Cleaned file
+194,C10203,order_amount,"Tk 9,310",9310,removed commas / currency symbol,Cleaned file
+194,C10203,signup_date,23/06/2023,2023-06-23,date written as YYYY-MM-DD,Cleaned file
+195,C10204,signup_date,23/6/2023,2023-06-23,date written as YYYY-MM-DD,Cleaned file
+196,C10205,signup_date,23/06/2023,2023-06-23,date written as YYYY-MM-DD,Cleaned file
+197,C10206,signup_date,24/6/2023,2023-06-24,date written as YYYY-MM-DD,Cleaned file
+198,C10207,signup_date,24/6/2023,2023-06-24,date written as YYYY-MM-DD,Review file
+199,C10208,city,DHAKA,Dhaka,standardised capitalisation / spaces,Cleaned file
+199,C10208,signup_date,24/6/2023,2023-06-24,date written as YYYY-MM-DD,Cleaned file
+200,C10209,phone,01895 995872,01895995872,removed phone separators,Cleaned file
+201,C10210,customer_name,  Abu Islam ,Abu Islam,trimmed spaces,Review file
+201,C10210,signup_date,25/06/2023,2023-06-25,date written as YYYY-MM-DD,Review file
+202,C10211,customer_name,  Jui Nahar ,Jui Nahar,trimmed spaces,Cleaned file
+202,C10211,city,Chattagram,Chattogram,replaced using client's rule: Chattagram -> Chattogram,Cleaned file
+202,C10211,signup_date,26/06/2023,2023-06-26,date written as YYYY-MM-DD,Cleaned file
+203,C10212,customer_name,MOHAMMAD SHAMSUL HAQUE,Mohammad Shamsul Haque,standardised capitalisation / spaces,Cleaned file
+204,C10213,email,NAYEEM91@GMAIL.COM,nayeem91@gmail.com,converted to lowercase,Cleaned file
+204,C10213,city,  Feni ,Feni,trimmed spaces,Cleaned file
+204,C10213,signup_date,26/06/2023,2023-06-26,date written as YYYY-MM-DD,Cleaned file
+205,C10214,customer_id,  C10214  ,C10214,trimmed spaces,Cleaned file
+205,C10214,customer_name,TITHI SULTANA,Tithi Sultana,standardised capitalisation / spaces,Cleaned file
+205,C10214,signup_date,26/6/2023,2023-06-26,date written as YYYY-MM-DD,Cleaned file
+207,C10216,order_amount,"5,570",5570,removed commas / currency symbol,Cleaned file
+207,C10216,signup_date,26/06/2023,2023-06-26,date written as YYYY-MM-DD,Cleaned file
+208,C10217,order_amount,"1,050 Tk",1050,removed commas / currency symbol,Cleaned file
+208,C10217,signup_date,27/6/2023,2023-06-27,date written as YYYY-MM-DD,Cleaned file
+209,C10218,email,   ,,trimmed spaces,Review file
+209,C10218,signup_date,27-Jun-2023,2023-06-27,date written as YYYY-MM-DD,Review file
+211,C10220,phone,0198-032-6620,01980326620,removed phone separators,Cleaned file
+211,C10220,signup_date,06-28-2023,2023-06-28,date written as YYYY-MM-DD,Cleaned file
+212,C10221,signup_date,06-28-2023,2023-06-28,date written as YYYY-MM-DD,Review file
+213,C10222,email,MINAMOU@GMAIL.COM,minamou@gmail.com,converted to lowercase,Cleaned file
+213,C10222,signup_date,28-Jun-2023,2023-06-28,date written as YYYY-MM-DD,Cleaned file
+214,C10223,signup_date,28/06/2023,2023-06-28,date written as YYYY-MM-DD,Cleaned file
+215,C10224,phone,   01822521053   ,01822521053,trimmed spaces,Cleaned file
+215,C10224,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+215,C10224,signup_date,29/06/2023,2023-06-29,date written as YYYY-MM-DD,Cleaned file
+216,C10225,city, Jessore ,Jashore,replaced using client's rule: Jessore -> Jashore,Cleaned file
+216,C10225,signup_date,29-Jun-2023,2023-06-29,date written as YYYY-MM-DD,Cleaned file
+217,C10227,phone,01891 040356,01891040356,removed phone separators,Cleaned file
+218,C10228,signup_date,06-30-2023,2023-06-30,date written as YYYY-MM-DD,Cleaned file
+220,C10230,signup_date,01-Jul-2023,2023-07-01,date written as YYYY-MM-DD,Review file
+221,C10231,signup_date,02-Jul-2023,2023-07-02,date written as YYYY-MM-DD,Cleaned file
+222,C10232,signup_date,02/07/2023,2023-07-02,date written as YYYY-MM-DD,Cleaned file
+223,C10233,customer_name,MD. RUBEL SHEIKH,Md. Rubel Sheikh,standardised capitalisation / spaces,Cleaned file
+223,C10233,phone,017-8225-0320,01782250320,removed phone separators,Cleaned file
+223,C10233,signup_date,02/07/2023,2023-07-02,date written as YYYY-MM-DD,Cleaned file
+225,C10235,customer_name,POPY RAHMAN,Popy Rahman,standardised capitalisation / spaces,Cleaned file
+225,C10235,email,PRAHMAN@GMAIL.COM,prahman@gmail.com,converted to lowercase,Cleaned file
+225,C10235,phone,+880 1349-083327,+8801349083327,removed phone separators,Cleaned file
+225,C10235,signup_date,04-Jul-2023,2023-07-04,date written as YYYY-MM-DD,Cleaned file
+226,C10236,signup_date,7/7/2023,2023-07-07,date written as YYYY-MM-DD,Cleaned file
+227,C10237,city,RANGPUR,Rangpur,standardised capitalisation / spaces,Cleaned file
+227,C10237,signup_date,08/07/2023,2023-07-08,date written as YYYY-MM-DD,Cleaned file
+228,C10238,phone,0196-069-6831,01960696831,removed phone separators,Review file
+228,C10238,city,dhaka,Dhaka,standardised capitalisation / spaces,Review file
+228,C10238,signup_date,8/7/2023,2023-07-08,date written as YYYY-MM-DD,Review file
+229,C10239,customer_name,MAHFUZ AHMED,Mahfuz Ahmed,standardised capitalisation / spaces,Cleaned file
+229,C10239,signup_date,10/7/2023,2023-07-10,date written as YYYY-MM-DD,Cleaned file
+230,C10240,phone,01922-354626,01922354626,removed phone separators,Cleaned file
+231,C10215,customer_name,MOHAMMAD NAZMUL HOSSAIN,Mohammad Nazmul Hossain,standardised capitalisation / spaces,Cleaned file
+231,C10215,phone,01910572561 ,01910572561,trimmed spaces,Cleaned file
+231,C10215,signup_date,26-Jun-2023,2023-06-26,date written as YYYY-MM-DD,Cleaned file
+232,C10242,signup_date,07-13-2023,2023-07-13,date written as YYYY-MM-DD,Cleaned file
+233,C10243,customer_name,FARZANA BEGUM,Farzana Begum,standardised capitalisation / spaces,Cleaned file
+234,C10244,email,none,,null-like value set to blank,Review file
+234,C10244,phone,018-3678-5562,01836785562,removed phone separators,Review file
+235,C10245,city,savar,Savar,standardised capitalisation / spaces,Cleaned file
+235,C10245,signup_date,07-14-2023,2023-07-14,date written as YYYY-MM-DD,Cleaned file
+236,C10246,signup_date,15/07/2023,2023-07-15,date written as YYYY-MM-DD,Cleaned file
+237,C10247,email,null,,null-like value set to blank,Review file
+237,C10247,signup_date,15/07/2023,2023-07-15,date written as YYYY-MM-DD,Review file
+238,C10248,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+239,C10249,signup_date,16/07/2023,2023-07-16,date written as YYYY-MM-DD,Cleaned file
+242,C10252,signup_date,17/07/2023,2023-07-17,date written as YYYY-MM-DD,Cleaned file
+243,C10253,signup_date,17-Jul-2023,2023-07-17,date written as YYYY-MM-DD,Cleaned file
+244,C10254,signup_date,07-17-2023,2023-07-17,date written as YYYY-MM-DD,Cleaned file
+245,C10255,email,SANJIDA.RIMI16@GMAIL.COM,sanjida.rimi16@gmail.com,converted to lowercase,Cleaned file
+245,C10255,order_amount,"৳ 7,509",7509,removed commas / currency symbol,Cleaned file
+245,C10255,signup_date,17-Jul-2023,2023-07-17,date written as YYYY-MM-DD,Cleaned file
+246,C10256,signup_date,17/07/2023,2023-07-17,date written as YYYY-MM-DD,Cleaned file
+247,C10257,signup_date,17/07/2023,2023-07-17,date written as YYYY-MM-DD,Cleaned file
+248,C10258,city,  Chattogram  ,Chattogram,trimmed spaces,Review file
+248,C10258,signup_date,17-Jul-2023,2023-07-17,date written as YYYY-MM-DD,Review file
+249,C10259,signup_date,17/07/2023,2023-07-17,date written as YYYY-MM-DD,Cleaned file
+250,C10260,city,DHAKA,Dhaka,standardised capitalisation / spaces,Review file
+251,C10261,city,KHULNA,Khulna,standardised capitalisation / spaces,Cleaned file
+251,C10261,signup_date,18/7/2023,2023-07-18,date written as YYYY-MM-DD,Cleaned file
+255,C10265,signup_date,21-Jul-2023,2023-07-21,date written as YYYY-MM-DD,Cleaned file
+256,C10266,customer_name,LIZA NAHAR MITU,Liza Nahar Mitu,standardised capitalisation / spaces,Cleaned file
+256,C10266,signup_date,22-Jul-2023,2023-07-22,date written as YYYY-MM-DD,Cleaned file
+257,C10267,signup_date,22/07/2023,2023-07-22,date written as YYYY-MM-DD,Cleaned file
+258,C10268,email,RABEYA.ISLAM@GMAIL.COM,rabeya.islam@gmail.com,converted to lowercase,Cleaned file
+258,C10268,phone,01977-912552,01977912552,removed phone separators,Cleaned file
+258,C10268,city, dhaka ,Dhaka,standardised capitalisation / spaces,Cleaned file
+259,C10270,email,null,,null-like value set to blank,Review file
+259,C10270,signup_date,22/07/2023,2023-07-22,date written as YYYY-MM-DD,Review file
+260,C10271,signup_date,23/07/2023,2023-07-23,date written as YYYY-MM-DD,Cleaned file
+261,C10272,phone,013 8279 9095,01382799095,removed phone separators,Cleaned file
+261,C10272,signup_date,07-23-2023,2023-07-23,date written as YYYY-MM-DD,Cleaned file
+262,C10273,phone,01712-973298,01712973298,removed phone separators,Cleaned file
+262,C10273,city,Barisal,Barishal,replaced using client's rule: Barisal -> Barishal,Cleaned file
+262,C10273,signup_date,25/07/2023,2023-07-25,date written as YYYY-MM-DD,Cleaned file
+263,C10274,customer_name,HALIMA RUMA,Halima Ruma,standardised capitalisation / spaces,Cleaned file
+263,C10274,email,HALIMA.RUMA@GMAIL.COM,halima.ruma@gmail.com,converted to lowercase,Cleaned file
+263,C10274,order_amount,"1,281",1281,removed commas / currency symbol,Cleaned file
+263,C10274,signup_date,07-25-2023,2023-07-25,date written as YYYY-MM-DD,Cleaned file
+264,C10275,customer_name,DELWAR KHAN,Delwar Khan,standardised capitalisation / spaces,Cleaned file
+266,C10277,phone,+880-1768-331950,+8801768331950,removed phone separators,Cleaned file
+266,C10277,city,chittagong,Chattogram,standardised capitalisation / spaces; replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+266,C10277,signup_date,25-Jul-2023,2023-07-25,date written as YYYY-MM-DD,Cleaned file
+267,C10278,signup_date,26/7/2023,2023-07-26,date written as YYYY-MM-DD,Cleaned file
+269,C10280,signup_date,28/07/2023,2023-07-28,date written as YYYY-MM-DD,Cleaned file
+270,C10281,email, bithi422@gmail.com,bithi422@gmail.com,trimmed spaces,Cleaned file
+270,C10281,signup_date,29/07/2023,2023-07-29,date written as YYYY-MM-DD,Cleaned file
+271,C10282,signup_date,29-Jul-2023,2023-07-29,date written as YYYY-MM-DD,Cleaned file
+272,C10283,city,  DHAKA ,Dhaka,standardised capitalisation / spaces,Cleaned file
+273,C10284,customer_name,SHARIF SIDDIQUE,Sharif Siddique,standardised capitalisation / spaces,Cleaned file
+274,C10304,email,   ,,trimmed spaces,Review file
+275,C10286,signup_date,30/07/2023,2023-07-30,date written as YYYY-MM-DD,Cleaned file
+276,C10287,city,DHAKA,Dhaka,standardised capitalisation / spaces,Cleaned file
+276,C10287,signup_date,07-31-2023,2023-07-31,date written as YYYY-MM-DD,Cleaned file
+277,C10288,signup_date,01-Aug-2023,2023-08-01,date written as YYYY-MM-DD,Cleaned file
+279,C10290,email,MITHILA524@GMAIL.COM,mithila524@gmail.com,converted to lowercase,Cleaned file
+279,C10290,signup_date,03/08/2023,2023-08-03,date written as YYYY-MM-DD,Cleaned file
+280,C10291,signup_date,03/08/2023,2023-08-03,date written as YYYY-MM-DD,Cleaned file
+281,C10292,city, Sylhet ,Sylhet,trimmed spaces,Review file
+282,C10293,phone,0179 / 158 / 2468,01791582468,removed phone separators,Review file
+283,C10294,customer_name, Rakib Karim ,Rakib Karim,trimmed spaces,Cleaned file
+283,C10294,signup_date,03/08/2023,2023-08-03,date written as YYYY-MM-DD,Cleaned file
+284,C10295,customer_name,ABDULLAH HASAN KHAN,Abdullah Hasan Khan,standardised capitalisation / spaces,Cleaned file
+284,C10295,city,rajshahi,Rajshahi,standardised capitalisation / spaces,Cleaned file
+284,C10295,signup_date,3/8/2023,2023-08-03,date written as YYYY-MM-DD,Cleaned file
+285,C10296,phone,01784 285270,01784285270,removed phone separators,Cleaned file
+286,C10297,phone,01563 011159,01563011159,removed phone separators,Review file
+286,C10297,signup_date,04/08/2023,2023-08-04,date written as YYYY-MM-DD,Review file
+287,C10298,signup_date,05-Aug-2023,2023-08-05,date written as YYYY-MM-DD,Cleaned file
+288,C10299,customer_name,  Mukta Chowdhury ,Mukta Chowdhury,trimmed spaces,Cleaned file
+288,C10299,city,DHAKA,Dhaka,standardised capitalisation / spaces,Cleaned file
+288,C10299,signup_date,05-Aug-2023,2023-08-05,date written as YYYY-MM-DD,Cleaned file
+289,C10300,signup_date,05/08/2023,2023-08-05,date written as YYYY-MM-DD,Cleaned file
+291,C10302,city,Chattagram,Chattogram,replaced using client's rule: Chattagram -> Chattogram,Cleaned file
+291,C10302,signup_date,06-Aug-2023,2023-08-06,date written as YYYY-MM-DD,Cleaned file
+292,C10344,customer_name,urmi mitu,Urmi Mitu,standardised capitalisation / spaces,Cleaned file
+293,C10285,signup_date,07-30-2023,2023-07-30,date written as YYYY-MM-DD,Review file
+294,C10305,customer_name,ABDULLAH GAZI SUMON,Abdullah Gazi Sumon,standardised capitalisation / spaces,Cleaned file
+294,C10305,email,ABDULLAH.SUMON@HOTMAIL.COM,abdullah.sumon@hotmail.com,converted to lowercase,Cleaned file
+294,C10305,signup_date,07-Aug-2023,2023-08-07,date written as YYYY-MM-DD,Cleaned file
+295,C10306,signup_date,7/8/2023,2023-08-07,date written as YYYY-MM-DD,Cleaned file
+296,C10307,email,MAHMED@GMAIL.COM,mahmed@gmail.com,converted to lowercase,Cleaned file
+297,C10308,city,DHAKA,Dhaka,standardised capitalisation / spaces,Cleaned file
+297,C10308,signup_date,08-08-2023,2023-08-08,date written as YYYY-MM-DD,Cleaned file
+298,C10309,signup_date,09/08/2023,2023-08-09,date written as YYYY-MM-DD,Review file
+299,C10310,email,NUSRAT150@GMAIL.COM,nusrat150@gmail.com,converted to lowercase,Review file
+299,C10310,signup_date,9/8/2023,2023-08-09,date written as YYYY-MM-DD,Review file
+300,C10311,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+300,C10311,signup_date,11-Aug-2023,2023-08-11,date written as YYYY-MM-DD,Cleaned file
+301,C10312,signup_date,12/08/2023,2023-08-12,date written as YYYY-MM-DD,Cleaned file

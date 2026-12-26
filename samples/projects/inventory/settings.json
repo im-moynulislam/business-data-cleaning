@@ -1,0 +1,103 @@
+{
+  "null_words": [
+    "n/a",
+    "na",
+    "null",
+    "none",
+    "nan",
+    "-",
+    "#n/a",
+    "<na>",
+    "not recorded"
+  ],
+  "columns": {
+    "product_sku": {
+      "case": "upper",
+      "missing": "review"
+    },
+    "product_name": {
+      "missing": "review"
+    },
+    "category": {
+      "case": "title",
+      "canonical": "auto"
+    },
+    "quantity_in_stock": {
+      "type": "whole_number",
+      "missing": "review",
+      "invalid": "review",
+      "negative": "review",
+      "negative_note": "Negative quantity",
+      "units": [
+        "pc",
+        "pcs",
+        "piece",
+        "pieces",
+        "nos",
+        "unit",
+        "units"
+      ]
+    },
+    "unit_price_bdt": {
+      "type": "number",
+      "missing": "review",
+      "invalid": "review",
+      "negative": "review"
+    },
+    "reorder_level": {
+      "type": "whole_number",
+      "invalid": "review"
+    },
+    "supplier": {
+      "missing": "flag",
+      "canonical": "auto"
+    },
+    "last_received_date": {
+      "type": "date",
+      "standardise": true,
+      "invalid": "review",
+      "date_formats": [
+        "%d/%m/%Y",
+        "%m-%d-%Y",
+        "%d-%b-%Y",
+        "%b %d, %Y",
+        "%d.%m.%Y"
+      ],
+      "strip_time": true
+    }
+  },
+  "duplicate_groups": [
+    {
+      "columns": [
+        "product_sku",
+        "last_received_date",
+        "quantity_in_stock",
+        "unit_price_bdt"
+      ],
+      "action": "review"
+    }
+  ],
+  "inventory": {
+    "sku": "product_sku",
+    "name": "product_name",
+    "category": "category",
+    "quantity": "quantity_in_stock",
+    "price": "unit_price_bdt",
+    "reorder": "reorder_level",
+    "date": "last_received_date",
+    "rows_are": "entries",
+    "negative": "exclude",
+    "valuation": "weighted",
+    "missing_price": "not_valued",
+    "fill_sku": true,
+    "count_review": true,
+    "reorder_rule": "latest",
+    "low_when": "below",
+    "note": "Practice data. Entries are stock received; this is not a physical count.",
+    "standardise_names": true,
+    "fill_sku_majority": true,
+    "sku_name_check": "review",
+    "outlier_ratio": 4,
+    "duplicate_entries": "count_once"
+  }
+}

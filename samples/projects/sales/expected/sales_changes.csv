@@ -1,0 +1,1657 @@
+﻿source_row,record_id,column,old_value,new_value,action,applied_to
+2,ORD-100001,order_date,01-01-2025 11:43:58 AM,2025-01-01 11:43:58,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+2,ORD-100001,city,Ctg,Chattogram,replaced using client's rule: Ctg -> Chattogram,Cleaned file
+3,ORD-100002,order_date,20250101,2025-01-01,date written as YYYY-MM-DD HH:MM:SS,Review file
+3,ORD-100002,phone,০১৯৮৮৯৭৮৪৬৮,01988978468,Bangla digits written as 0-9,Review file
+3,ORD-100002,coupon_code,null,,null-like value set to blank,Review file
+3,ORD-100002,category,Kitchen ware,Kitchenware,changed to the usual spelling: Kitchen ware -> Kitchenware,Review file
+4,ORD-100002,order_date,01-01-2025 11:46:34 AM,2025-01-01 11:46:34,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+4,ORD-100002,phone,01988978468.0,01988978468,phone number written as 01XXXXXXXXX,Cleaned file
+4,ORD-100002,city,RANGPUR,Rangpur,replaced using client's rule: rangpur -> Rangpur,Cleaned file
+6,ORD-100003,order_date,"1 Jan 2025, 11:53:36 AM",2025-01-01 11:53:36,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+6,ORD-100003,city,Dhaka ,Dhaka,trimmed spaces,Cleaned file
+6,ORD-100003,unit_price,"1,850",1850,removed commas / currency symbol,Cleaned file
+6,ORD-100003,coupon_code,none,,null-like value set to blank,Cleaned file
+7,100003,order_id,100003,ORD-100003,ID written in the usual form,Cleaned file
+7,100003,city,DHAKA,Dhaka,replaced using client's rule: dhaka -> Dhaka,Cleaned file
+7,100003,discount,-,0,empty value replaced by the default (0),Cleaned file
+7,100003,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+7,100003,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+8,ORD-100003,order_date,"1 Jan 2025, 11:53:36 AM",2025-01-01 11:53:36,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+8,ORD-100003,unit_price,1990/-,1990,removed commas / currency symbol,Cleaned file
+8,ORD-100003,delivered_date,02-Jan-25,2025-01-02,date written as YYYY-MM-DD,Cleaned file
+9,ORD-100004,order_date,"Jan 1, 2025 12:20:56",2025-01-01 12:20:56,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+9,ORD-100004,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+10,ORD-100004,order_date,01/01/2025 12:20:56,2025-01-01 12:20:56,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+10,ORD-100004,coupon_code,WELCOME 10,WELCOME10,replaced using client's rule: WELCOME 10 -> WELCOME10,Cleaned file
+10,ORD-100004,line_total,"BDT 8,955",8955,removed commas / currency symbol,Cleaned file
+10,ORD-100004,delivered_date,20250103,2025-01-03,date written as YYYY-MM-DD,Cleaned file
+11,ORD-100004,customer_name, Amin Molla ,Amin Molla,trimmed spaces,Review file
+11,ORD-100004,phone,016 7548 7761,01675487761,phone number written as 01XXXXXXXXX,Review file
+11,ORD-100004,email,null,,null-like value set to blank,Review file
+11,ORD-100004,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+11,ORD-100004,delivered_date,20250103,2025-01-03,date written as YYYY-MM-DD,Review file
+11,ORD-100004,product_name,Ceramic Dnner Set,Ceramic Dinner Set,changed to the usual spelling: Ceramic Dnner Set -> Ceramic Dinner Set,Review file
+12,ORD-100004,channel,FACEBOOK,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+12,ORD-100004,order_status,Complete,Delivered,replaced using client's rule: Complete -> Delivered,Cleaned file
+12,ORD-100004,customer_name,AMIN MOLLA,Amin Molla,standardised capitalisation / spaces,Cleaned file
+12,ORD-100004,email,none,,null-like value set to blank,Cleaned file
+12,ORD-100004,unit_price,১১০০,1100,Bangla digits written as 0-9,Cleaned file
+12,ORD-100004,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+12,ORD-100004,discount,10 percent,220,percent turned into an amount: 10 percent of 2200 = 220,Cleaned file
+13,#100005,order_id,#100005,ORD-100005,ID written in the usual form,Cleaned file
+13,#100005,phone,01997371994.0,01997371994,phone number written as 01XXXXXXXXX,Cleaned file
+13,#100005,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+13,#100005,delivered_date,45662,2025-01-05,Excel date number written as a date,Cleaned file
+14,ORD-100006,order_date,"Jan 1, 2025 15:46:43",2025-01-01 15:46:43,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+14,ORD-100006,shipping_fee,Tk. 120.00,120.00,removed commas / currency symbol,Cleaned file
+15,ORD-100007,order_date,01-Jan-25,2025-01-01,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+15,ORD-100007,remarks,NA,,null-like value set to blank,Cleaned file
+15,ORD-100007,category,women wear,Women's Wear,changed to the usual spelling: women wear -> Women's Wear,Cleaned file
+16,ORD-100008,phone,০১৮০৫১৩৬২৬৪,01805136264,Bangla digits written as 0-9,Review file
+16,ORD-100008,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+16,ORD-100008,courier,STEADFAST,Steadfast,replaced using client's rule: steadfast -> Steadfast,Review file
+17,ORD-100009,channel,FACEBOOK,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+17,ORD-100009,order_status,Delivered ,Delivered,trimmed spaces,Cleaned file
+17,ORD-100009,customer_name,MAHBUB HAWLADER,Mahbub Hawlader,standardised capitalisation / spaces,Cleaned file
+17,ORD-100009,city,Rajshani,Rajshahi,replaced using client's rule: Rajshani -> Rajshahi,Cleaned file
+17,ORD-100009,unit_price,2740/-,2740,removed commas / currency symbol,Cleaned file
+17,ORD-100009,payment_status,Paid  ,Paid,trimmed spaces,Cleaned file
+17,ORD-100009,category,home decor,Home Decor,changed to the usual spelling: home decor -> Home Decor,Cleaned file
+18,ORD-100010,order_date,20250101,2025-01-01,date written as YYYY-MM-DD HH:MM:SS,Review file
+18,ORD-100010,channel,  Website  ,Website,trimmed spaces,Review file
+18,ORD-100010,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Review file
+18,ORD-100010,courier,steadfast,Steadfast,replaced using client's rule: steadfast -> Steadfast,Review file
+19,ORD-100011,unit_price,3.05k,3050,1.5k written as 1500,Cleaned file
+19,ORD-100011,coupon_code,none,,null-like value set to blank,Cleaned file
+19,ORD-100011,payment_status, Paid,Paid,trimmed spaces,Cleaned file
+20,ORD-100011,order_date,01-Jan-25,2025-01-01,date written as YYYY-MM-DD HH:MM:SS,Review file
+20,ORD-100011,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Review file
+20,ORD-100011,coupon_code,-,,null-like value set to blank,Review file
+20,ORD-100011,remarks,N/A,,null-like value set to blank,Review file
+21,ORD-100011,customer_name,SABRINA AKTER,Sabrina Akter,standardised capitalisation / spaces,Cleaned file
+21,ORD-100011,city,gazipur,Gazipur,replaced using client's rule: gazipur -> Gazipur,Cleaned file
+21,ORD-100011,coupon_code,NA,,null-like value set to blank,Cleaned file
+21,ORD-100011,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+21,ORD-100011,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+21,ORD-100011,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Cleaned file
+21,ORD-100011,delivered_date,20250104,2025-01-04,date written as YYYY-MM-DD,Cleaned file
+21,ORD-100011,remarks,N/A,,null-like value set to blank,Cleaned file
+21,ORD-100011,category,Womens Wear,Women's Wear,changed to the usual spelling: Womens Wear -> Women's Wear,Cleaned file
+22,ORD-100011,channel,FB,Facebook,replaced using client's rule: FB -> Facebook,Cleaned file
+22,ORD-100011,email,N/A,,null-like value set to blank,Cleaned file
+22,ORD-100011,city,gazipur,Gazipur,replaced using client's rule: gazipur -> Gazipur,Cleaned file
+22,ORD-100011,product_sku, SKU-0042,SKU-0042,trimmed spaces,Cleaned file
+23,ORD-100012,customer_name,SHORNA AZAD  ,Shorna Azad,standardised capitalisation / spaces,Cleaned file
+23,ORD-100012,phone,+8801718753066,01718753066,phone number written as 01XXXXXXXXX,Cleaned file
+24,ORD-100013,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+24,ORD-100013,email,  dola.huq869@hotmail.com ,dola.huq869@hotmail.com,trimmed spaces,Cleaned file
+24,ORD-100013,address,"House 107, Road 3, Malibagh ","House 107, Road 3, Malibagh",trimmed spaces,Cleaned file
+24,ORD-100013,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+24,ORD-100013,remarks,--,,null-like value set to blank,Cleaned file
+24,ORD-100013,product_name,Slim  Fit Chinos,Slim Fit Chinos,changed to the usual spelling: Slim  Fit Chinos -> Slim Fit Chinos,Cleaned file
+25,ORD-100013,sales_rep,null,,null-like value set to blank,Cleaned file
+25,ORD-100013,customer_name,dola huq,Dola Huq,standardised capitalisation / spaces,Cleaned file
+25,ORD-100013,phone,০১৮৩৮৩০০৭৫৫,01838300755,Bangla digits written as 0-9,Cleaned file
+25,ORD-100013,line_total,1.64k,1640,1.5k written as 1500,Cleaned file
+25,ORD-100013,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+26,ORD-100013,order_status,Complete,Delivered,replaced using client's rule: Complete -> Delivered,Cleaned file
+26,ORD-100013,city,  dhaka,Dhaka,replaced using client's rule: dhaka -> Dhaka,Cleaned file
+26,ORD-100013,address,"House 107, Road 3, Malibagh  ","House 107, Road 3, Malibagh",trimmed spaces,Cleaned file
+26,ORD-100013,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Cleaned file
+26,ORD-100013,delivered_date,20250104,2025-01-04,date written as YYYY-MM-DD,Cleaned file
+26,ORD-100013,category,footwear,Footwear,changed to the usual spelling: footwear -> Footwear,Cleaned file
+27,ORD-100014,order_status,Completed,Delivered,replaced using client's rule: Completed -> Delivered,Cleaned file
+27,ORD-100014,email,N/A,,null-like value set to blank,Cleaned file
+27,ORD-100014,city,KHULNA,Khulna,replaced using client's rule: khulna -> Khulna,Cleaned file
+27,ORD-100014,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+27,ORD-100014,remarks,none,,null-like value set to blank,Cleaned file
+27,ORD-100014,category,Kitchen ware,Kitchenware,changed to the usual spelling: Kitchen ware -> Kitchenware,Cleaned file
+28,ORD-100014,phone,01330-518706,01330518706,phone number written as 01XXXXXXXXX,Cleaned file
+28,ORD-100014,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+28,ORD-100014,line_total,"Tk. 1,750.00",1750.00,removed commas / currency symbol,Cleaned file
+28,ORD-100014,delivered_date,04-Jan-25,2025-01-04,date written as YYYY-MM-DD,Cleaned file
+29,100014,order_id,100014,ORD-100014,ID written in the usual form,Cleaned file
+29,100014,discount,,0,empty value replaced by the default (0),Cleaned file
+29,100014,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+29,100014,delivered_date,20250104,2025-01-04,date written as YYYY-MM-DD,Cleaned file
+30,ORD-100015,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+30,ORD-100015,sales_rep,N/A,,null-like value set to blank,Cleaned file
+30,ORD-100015,line_total,"BDT 2,460",2460,removed commas / currency symbol,Cleaned file
+30,ORD-100015,product_name,Smart Watch Band.,Smart Watch Band,changed to the usual spelling: Smart Watch Band. -> Smart Watch Band,Cleaned file
+31,ORD-100016,order_date,01-Jan-25,2025-01-01,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+31,ORD-100016,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+32,#100017,order_id,#100017,ORD-100017,ID written in the usual form,Cleaned file
+32,#100017,channel,  WEBSITE  ,Website,replaced using client's rule: WEBSITE -> Website,Cleaned file
+32,#100017,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+32,#100017,discount,৳0,0,removed commas / currency symbol,Cleaned file
+32,#100017,delivered_date,2025/01/02,2025-01-02,date written as YYYY-MM-DD,Cleaned file
+32,#100017,category,Beauty and Personal Care,Beauty & Personal Care,changed to the usual spelling: Beauty and Personal Care -> Beauty & Personal Care,Cleaned file
+33,ORD-100017,order_date,"1 Jan 2025, 10:22:05 PM",2025-01-01 22:22:05,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+33,ORD-100017,product_name,Winter Hoodie Fleece  ,Winter Hoodie Fleece,trimmed spaces,Cleaned file
+33,ORD-100017,unit_price,১৮৪০,1840,Bangla digits written as 0-9,Cleaned file
+33,ORD-100017,delivered_date,02/01/2025,2025-01-02,date written as YYYY-MM-DD,Cleaned file
+34,ORD-100018,channel,whatsapp,WhatsApp,replaced using client's rule: Whatsapp -> WhatsApp,Cleaned file
+34,ORD-100018,shipping_fee,120/-,120,removed commas / currency symbol,Cleaned file
+34,ORD-100018,delivered_date,2025/01/07,2025-01-07,date written as YYYY-MM-DD,Cleaned file
+35,ORD-100018,customer_name,masud tripura,Masud Tripura,standardised capitalisation / spaces,Review file
+35,ORD-100018,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Review file
+35,ORD-100018,delivered_date,01-07-2025,2025-01-07,date written as YYYY-MM-DD,Review file
+36,ORD-100019,order_date,"Jan 1, 2025 23:21:25",2025-01-01 23:21:25,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+36,ORD-100019,coupon_code,--,,null-like value set to blank,Cleaned file
+36,ORD-100019,delivered_date,06/01/2025,2025-01-06,date written as YYYY-MM-DD,Cleaned file
+36,ORD-100019,category,Men Wear,Men's Wear,changed to the usual spelling: Men Wear -> Men's Wear,Cleaned file
+37,ORD-100019,order_date,01-01-2025 11:21:25 PM,2025-01-01 23:21:25,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+37,ORD-100019,customer_name, Mithun Talukder,Mithun Talukder,trimmed spaces,Cleaned file
+37,ORD-100019,phone,017 3303 0202,01733030202,phone number written as 01XXXXXXXXX,Cleaned file
+37,ORD-100019,discount,-,0,empty value replaced by the default (0),Cleaned file
+37,ORD-100019,line_total,১৯৯০,1990,Bangla digits written as 0-9,Cleaned file
+37,ORD-100019,courier,  Pathao  ,Pathao,trimmed spaces,Cleaned file
+38,ORD-100020,order_date,20250101,2025-01-01,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+38,ORD-100020,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+38,ORD-100020,product_sku,sku-0040,SKU-0040,ID written in the usual form,Cleaned file
+38,ORD-100020,quantity,1.0,1,removed .0,Cleaned file
+39,ORD-100021,channel,DARAZ,Daraz,replaced using client's rule: DARAZ -> Daraz,Cleaned file
+39,ORD-100021,coupon_code,null,,null-like value set to blank,Cleaned file
+39,ORD-100021,delivered_date,n/a,,null-like value set to blank,Cleaned file
+40,ORD-100021,phone,01515-956356,01515956356,phone number written as 01XXXXXXXXX,Cleaned file
+40,ORD-100021,coupon_code,-,,null-like value set to blank,Cleaned file
+40,ORD-100021,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+40,ORD-100021,line_total,1.62k,1620,1.5k written as 1500,Cleaned file
+40,ORD-100021,courier,null,,null-like value set to blank,Cleaned file
+40,ORD-100021,delivered_date,none,,null-like value set to blank,Cleaned file
+41,ORD-100022,channel,WEBSITE,Website,replaced using client's rule: WEBSITE -> Website,Cleaned file
+41,ORD-100022,address," Flat 5C, Sunrise Tower, Mahiganj","Flat 5C, Sunrise Tower, Mahiganj",trimmed spaces,Cleaned file
+41,ORD-100022,quantity,three,3,number written in words,Cleaned file
+41,ORD-100022,payment_method,bKash ,bKash,trimmed spaces,Cleaned file
+41,ORD-100022,remarks,NULL,,null-like value set to blank,Cleaned file
+42,ORD-100023,phone,01758-824133,01758824133,phone number written as 01XXXXXXXXX,Cleaned file
+42,ORD-100023,product_name,Tea  Cup Set Porcelain ,Tea Cup Set Porcelain,trimmed spaces; changed to the usual spelling: Tea  Cup Set Porcelain -> Tea Cup Set Porcelain,Cleaned file
+42,ORD-100023,delivered_date,20250105,2025-01-05,date written as YYYY-MM-DD,Cleaned file
+42,ORD-100023,remarks,NA,,null-like value set to blank,Cleaned file
+43,ORD-100024,order_date,"2 Jan 2025, 4:33:42 PM",2025-01-02 16:33:42,date written as YYYY-MM-DD HH:MM:SS,Review file
+43,ORD-100024,channel,FB,Facebook,replaced using client's rule: FB -> Facebook,Review file
+43,ORD-100024,email,NA,,null-like value set to blank,Review file
+43,ORD-100024,discount,৳0,0,removed commas / currency symbol,Review file
+43,ORD-100024,delivered_date,01-04-2025,2025-01-04,date written as YYYY-MM-DD,Review file
+44,ORD-100024,order_date,45659.690069,2025-01-02 16:33:42,Excel date number written as a date,Review file
+44,ORD-100024,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Review file
+45,ORD-100024,order_status,Completed,Delivered,replaced using client's rule: Completed -> Delivered,Review file
+45,ORD-100024,unit_price,BDT 800,800,removed commas / currency symbol,Review file
+46,ORD-100025,order_date,"Jan 2, 2025 18:43:20",2025-01-02 18:43:20,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+46,ORD-100025,channel,Website  ,Website,trimmed spaces,Cleaned file
+46,ORD-100025,sales_rep,none,,null-like value set to blank,Cleaned file
+46,ORD-100025,city,sylhet,Sylhet,replaced using client's rule: sylhet -> Sylhet,Cleaned file
+46,ORD-100025,product_sku,SKU 0062,SKU-0062,ID written in the usual form,Cleaned file
+46,ORD-100025,category,Home Decor ,Home Decor,trimmed spaces,Cleaned file
+46,ORD-100025,shipping_fee,Tk120,120,removed commas / currency symbol,Cleaned file
+46,ORD-100025,payment_status,Refund,Refunded,replaced using client's rule: Refund -> Refunded,Cleaned file
+47,ORD-100025,order_date,20250102,2025-01-02,date written as YYYY-MM-DD HH:MM:SS,Review file
+47,ORD-100025,channel,website,Website,replaced using client's rule: WEBSITE -> Website,Review file
+47,ORD-100025,discount,nil,0,empty value replaced by the default (0),Review file
+47,ORD-100025,payment_method, Nagad,Nagad,trimmed spaces,Review file
+48,ORD-100025,email,n/a,,null-like value set to blank,Cleaned file
+48,ORD-100025,coupon_code,Taka 100,TAKA100,converted to uppercase; replaced using client's rule: Taka 100 -> TAKA100,Cleaned file
+48,ORD-100025,payment_method,nagad,Nagad,replaced using client's rule: NAGAD -> Nagad,Cleaned file
+48,ORD-100025,category,Home decor,Home Decor,changed to the usual spelling: Home decor -> Home Decor,Cleaned file
+48,ORD-100025,product_sku,,SKU-0067,"code filled in from the product name, using the reference list",Cleaned file
+49,#100026,order_id,#100026,ORD-100026,ID written in the usual form,Cleaned file
+49,#100026,city,KHULNA,Khulna,replaced using client's rule: khulna -> Khulna,Cleaned file
+49,#100026,product_sku, SKU-0062,SKU-0062,trimmed spaces,Cleaned file
+50,ORD-100027,channel,  WhatsApp  ,WhatsApp,trimmed spaces,Cleaned file
+50,ORD-100027,coupon_code,NA,,null-like value set to blank,Cleaned file
+50,ORD-100027,payment_method,card,Card,replaced using client's rule: card -> Card,Cleaned file
+50,ORD-100027,courier,N/A,,null-like value set to blank,Cleaned file
+50,ORD-100027,delivered_date,none,,null-like value set to blank,Cleaned file
+50,ORD-100027,category,Beauty and Personal Care,Beauty & Personal Care,changed to the usual spelling: Beauty and Personal Care -> Beauty & Personal Care,Cleaned file
+51,ORD-100028,channel,WHATSAPP,WhatsApp,replaced using client's rule: Whatsapp -> WhatsApp,Review file
+51,ORD-100028,customer_name, Sharmin   Faruqi ,Sharmin Faruqi,standardised capitalisation / spaces,Review file
+51,ORD-100028,city,Gajipur,Gazipur,replaced using client's rule: Gajipur -> Gazipur,Review file
+51,ORD-100028,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Review file
+52,ORD-100028,order_date,02/01/2025 22:08:28,2025-01-02 22:08:28,date written as YYYY-MM-DD HH:MM:SS,Review file
+52,ORD-100028,product_name, Clay Face Mask,Clay Face Mask,trimmed spaces,Review file
+52,ORD-100028,discount,১২৪,124,Bangla digits written as 0-9,Review file
+52,ORD-100028,courier,Red X,RedX,replaced using client's rule: Red X -> RedX,Review file
+53,ORD-100029,unit_price,১০৫০,1050,Bangla digits written as 0-9,Cleaned file
+53,ORD-100029,discount,৳0,0,removed commas / currency symbol,Cleaned file
+54,ORD-100029,order_date,03/01/2025 11:06:36,2025-01-03 11:06:36,date written as YYYY-MM-DD HH:MM:SS,Review file
+54,ORD-100029,remarks,-,,null-like value set to blank,Review file
+55,ORD-100029,order_status,CANCELLED,Cancelled,replaced using client's rule: CANCELLED -> Cancelled,Cleaned file
+55,ORD-100029,phone,01309944802.0,01309944802,phone number written as 01XXXXXXXXX,Cleaned file
+55,ORD-100029,unit_price,1600/-,1600,removed commas / currency symbol,Cleaned file
+55,ORD-100029,remarks,-,,null-like value set to blank,Cleaned file
+56,ORD-100030,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+56,ORD-100030,sales_rep, Shirin Sultana ,Shirin Sultana,trimmed spaces,Cleaned file
+56,ORD-100030,customer_name,anisha sharif,Anisha Sharif,standardised capitalisation / spaces,Cleaned file
+56,ORD-100030,phone,016 6397 0180,01663970180,phone number written as 01XXXXXXXXX,Cleaned file
+56,ORD-100030,unit_price,1040/-,1040,removed commas / currency symbol,Cleaned file
+56,ORD-100030,coupon_code,-,,null-like value set to blank,Cleaned file
+56,ORD-100030,delivered_date,05/01/2025,2025-01-05,date written as YYYY-MM-DD,Cleaned file
+56,ORD-100030,product_name,Lungi Cotton Checked.,Lungi Cotton Checked,changed to the usual spelling: Lungi Cotton Checked. -> Lungi Cotton Checked,Cleaned file
+56,ORD-100030,category,Men Wear,Men's Wear,changed to the usual spelling: Men Wear -> Men's Wear,Cleaned file
+57,ORD-100031,order_date,"Jan 3, 2025 12:13:14",2025-01-03 12:13:14,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+57,ORD-100031,phone,8801783331168,01783331168,phone number written as 01XXXXXXXXX,Cleaned file
+57,ORD-100031,product_name,  Winter Hoodie Fleece,Winter Hoodie Fleece,trimmed spaces,Cleaned file
+57,ORD-100031,unit_price,Tk1840,1840,removed commas / currency symbol,Cleaned file
+57,ORD-100031,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+57,ORD-100031,courier,Pathao ,Pathao,trimmed spaces,Cleaned file
+58,ORD-100032,order_date,45660.529502,2025-01-03 12:42:29,Excel date number written as a date,Review file
+58,ORD-100032,product_sku,sku-0090,SKU-0090,ID written in the usual form,Review file
+58,ORD-100032,unit_price,2.09k,2090,1.5k written as 1500,Review file
+59,ORD-100033,order_date,45660.549340,2025-01-03 13:11:03,Excel date number written as a date,Review file
+59,ORD-100033,channel,instagram,Instagram,replaced using client's rule: instagram -> Instagram,Review file
+59,ORD-100033,phone,01712584195.0,01712584195,phone number written as 01XXXXXXXXX,Review file
+59,ORD-100033,unit_price,"BDT 1,990",1990,removed commas / currency symbol,Review file
+59,ORD-100033,coupon_code,null,,null-like value set to blank,Review file
+59,ORD-100033,remarks,NA,,null-like value set to blank,Review file
+60,ORD-100034,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Review file
+60,ORD-100034,quantity,1 pcs,1,removed unit text,Review file
+60,ORD-100034,shipping_fee,৳0,0,removed commas / currency symbol,Review file
+60,ORD-100034,delivered_date,07/01/2025,2025-01-07,date written as YYYY-MM-DD,Review file
+60,ORD-100034,remarks,--,,null-like value set to blank,Review file
+61,ORD-100034,order_date,"3 Jan 2025, 1:11:04 PM",2025-01-03 13:11:04,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+61,ORD-100034,city,rajshahi,Rajshahi,replaced using client's rule: rajshahi -> Rajshahi,Cleaned file
+61,ORD-100034,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+61,ORD-100034,courier,DARAZ EXPRESS,Daraz Express,replaced using client's rule: daraz express -> Daraz Express,Cleaned file
+62,ORD-100035,customer_name, Md.  Tawhid Sikder,Md. Tawhid Sikder,standardised capitalisation / spaces,Review file
+62,ORD-100035,city,chattogram,Chattogram,replaced using client's rule: chattogram -> Chattogram,Review file
+62,ORD-100035,coupon_code,null,,null-like value set to blank,Review file
+62,ORD-100035,shipping_fee,Tk. 120.00,120.00,removed commas / currency symbol,Review file
+62,ORD-100035,remarks,n/a,,null-like value set to blank,Review file
+62,ORD-100035,category,Kitchen ware,Kitchenware,changed to the usual spelling: Kitchen ware -> Kitchenware,Review file
+63,ORD-100036,order_date,2025/01/03,2025-01-03,date written as YYYY-MM-DD HH:MM:SS,Review file
+63,ORD-100036,channel,WHATSAPP,WhatsApp,replaced using client's rule: Whatsapp -> WhatsApp,Review file
+63,ORD-100036,category,Women's wear,Women's Wear,changed to the usual spelling: Women's wear -> Women's Wear,Review file
+64,ORD-100036,customer_name,md. iqbal faruqi,Md. Iqbal Faruqi,standardised capitalisation / spaces,Review file
+64,ORD-100036,discount,৳0,0,removed commas / currency symbol,Review file
+64,ORD-100036,courier,  Steadfast,Steadfast,trimmed spaces,Review file
+64,ORD-100036,delivered_date,06/01/2025,2025-01-06,date written as YYYY-MM-DD,Review file
+65,ORD-100037,order_status,Cancelled  ,Cancelled,trimmed spaces,Review file
+65,ORD-100037,discount,nil,0,empty value replaced by the default (0),Review file
+65,ORD-100037,payment_status,PENDING ,Pending,replaced using client's rule: pending -> Pending,Review file
+65,ORD-100037,courier,NULL,,null-like value set to blank,Review file
+65,ORD-100037,category,FOOTWEAR,Footwear,changed to the usual spelling: FOOTWEAR -> Footwear,Review file
+67,ORD-100038,channel,web,Website,replaced using client's rule: web -> Website,Cleaned file
+67,ORD-100038,city,DHAKA,Dhaka,replaced using client's rule: dhaka -> Dhaka,Cleaned file
+67,ORD-100038,shipping_fee,BDT 60,60,removed commas / currency symbol,Cleaned file
+68,ORD-100039,order_date,01-03-2025 07:50:02 PM,2025-01-03 19:50:02,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+68,ORD-100039,channel,WEBSITE,Website,replaced using client's rule: WEBSITE -> Website,Cleaned file
+68,ORD-100039,order_status,Completed,Delivered,replaced using client's rule: Completed -> Delivered,Cleaned file
+68,ORD-100039,customer_name,ruma begum,Ruma Begum,standardised capitalisation / spaces,Cleaned file
+68,ORD-100039,payment_method,Bikash,bKash,replaced using client's rule: Bikash -> bKash,Cleaned file
+69,ORD-100039,line_total,7.08k,7080,1.5k written as 1500,Cleaned file
+70,ORD-100039,channel,Web Site,Website,replaced using client's rule: Web Site -> Website,Cleaned file
+70,ORD-100039,customer_name,  Ruma  Begum ,Ruma Begum,standardised capitalisation / spaces,Cleaned file
+70,ORD-100039,phone,8801345348350,01345348350,phone number written as 01XXXXXXXXX,Cleaned file
+70,ORD-100039,email,-,,null-like value set to blank,Cleaned file
+70,ORD-100039,product_sku, SKU-0022,SKU-0022,trimmed spaces,Cleaned file
+70,ORD-100039,remarks,N/A,,null-like value set to blank,Cleaned file
+71,ORD-100039,order_date,2025/01/03,2025-01-03,date written as YYYY-MM-DD HH:MM:SS,Review file
+71,ORD-100039,address,"  House 24, Road 23, Malibagh  ","House 24, Road 23, Malibagh",trimmed spaces,Review file
+71,ORD-100039,product_name,Winter  Hoodie Fleece ,Winter Hoodie Fleece,trimmed spaces; changed to the usual spelling: Winter  Hoodie Fleece -> Winter Hoodie Fleece,Review file
+71,ORD-100039,discount,-,0,empty value replaced by the default (0),Review file
+71,ORD-100039,courier,Red X,RedX,replaced using client's rule: Red X -> RedX,Review file
+72,ORD-100040,order_date,2025/01/03,2025-01-03,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+72,ORD-100040,channel,daraz.com.bd,Daraz,replaced using client's rule: daraz.com.bd -> Daraz,Cleaned file
+72,ORD-100040,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+72,ORD-100040,delivered_date,07-Jan-25,2025-01-07,date written as YYYY-MM-DD,Cleaned file
+73,ORD-100041,city,Rajshani,Rajshahi,replaced using client's rule: Rajshani -> Rajshahi,Cleaned file
+73,ORD-100041,unit_price,Tk690,690,removed commas / currency symbol,Cleaned file
+73,ORD-100041,shipping_fee,১২০,120,Bangla digits written as 0-9,Cleaned file
+74,ORD-100041,sales_rep, Mahmudul Karim ,Mahmudul Karim,trimmed spaces,Cleaned file
+74,ORD-100041,payment_method,CARD,Card,replaced using client's rule: card -> Card,Cleaned file
+75,ORD-100041,order_date,"3 Jan 2025, 9:40:44 PM",2025-01-03 21:40:44,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+75,ORD-100041,channel,FB,Facebook,replaced using client's rule: FB -> Facebook,Cleaned file
+75,ORD-100041,phone,1604097077,01604097077,phone number written as 01XXXXXXXXX,Cleaned file
+76,ORD-100042,city,gazipur,Gazipur,replaced using client's rule: gazipur -> Gazipur,Review file
+76,ORD-100042,discount,-,0,empty value replaced by the default (0),Review file
+76,ORD-100042,delivered_date,01-09-2025,2025-01-09,date written as YYYY-MM-DD,Review file
+76,ORD-100042,product_name,Winter Hoodie Feece,Winter Hoodie Fleece,changed to the usual spelling: Winter Hoodie Feece -> Winter Hoodie Fleece,Review file
+77,ORD-100042,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+77,ORD-100042,customer_name,Farzana Sikder ,Farzana Sikder,trimmed spaces,Cleaned file
+77,ORD-100042,unit_price,1050/-,1050,removed commas / currency symbol,Cleaned file
+77,ORD-100042,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+78,ORD-100043,order_date,04/01/2025 10:12:00,2025-01-04 10:12:00,date written as YYYY-MM-DD HH:MM:SS,Review file
+78,ORD-100043,channel,INSTAGRAM,Instagram,replaced using client's rule: instagram -> Instagram,Review file
+79,ORD-100043,channel,Insta,Instagram,replaced using client's rule: Insta -> Instagram,Cleaned file
+79,ORD-100043,unit_price,"1,390",1390,removed commas / currency symbol,Cleaned file
+79,ORD-100043,delivered_date,2025/01/09,2025-01-09,date written as YYYY-MM-DD,Cleaned file
+79,ORD-100043,discount,0.1,139,percent turned into an amount: 0.1 of 1390 = 139,Cleaned file
+80,ORD-100044,order_date,"4 Jan 2025, 3:31:07 PM",2025-01-04 15:31:07,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+80,ORD-100044,sales_rep,--,,null-like value set to blank,Cleaned file
+80,ORD-100044,customer_name, Imran  Tripura,Imran Tripura,standardised capitalisation / spaces,Cleaned file
+80,ORD-100044,phone,1696309482,01696309482,phone number written as 01XXXXXXXXX,Cleaned file
+80,ORD-100044,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+80,ORD-100044,delivered_date,05/01/2025,2025-01-05,date written as YYYY-MM-DD,Cleaned file
+81,ORD-100044,channel,website,Website,replaced using client's rule: WEBSITE -> Website,Cleaned file
+81,ORD-100044,discount,,0,empty value replaced by the default (0),Cleaned file
+81,ORD-100044,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+81,ORD-100044,delivered_date,01-05-2025,2025-01-05,date written as YYYY-MM-DD,Cleaned file
+82,ORD-100045,customer_name,hasan pathan,Hasan Pathan,standardised capitalisation / spaces,Cleaned file
+82,ORD-100045,city,CHATTOGRAM,Chattogram,replaced using client's rule: chattogram -> Chattogram,Cleaned file
+82,ORD-100045,unit_price,৩৯০,390,Bangla digits written as 0-9,Cleaned file
+82,ORD-100045,coupon_code,null,,null-like value set to blank,Cleaned file
+82,ORD-100045,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+83,ORD100046,order_id,ORD100046,ORD-100046,ID written in the usual form,Cleaned file
+83,ORD100046,product_name,Decorative Mirror Oval ,Decorative Mirror Oval,trimmed spaces,Cleaned file
+83,ORD100046,shipping_fee,Tk. 120.00,120.00,removed commas / currency symbol,Cleaned file
+84,ORD-100046,email,hafiz.kazi652@hotmail.com  ,hafiz.kazi652@hotmail.com,trimmed spaces,Review file
+84,ORD-100046,delivered_date,2025/01/09,2025-01-09,date written as YYYY-MM-DD,Review file
+85,ORD100047,order_id,ORD100047,ORD-100047,ID written in the usual form,Cleaned file
+85,ORD100047,customer_name, Hasina Akhter ,Hasina Akhter,trimmed spaces,Cleaned file
+85,ORD100047,unit_price,"৳1,990",1990,removed commas / currency symbol,Cleaned file
+86,ORD-100048,customer_name,md. emon khan,Md. Emon Khan,standardised capitalisation / spaces,Cleaned file
+86,ORD-100048,product_sku, SKU-0063,SKU-0063,trimmed spaces,Cleaned file
+86,ORD-100048,product_name,Cushion Cover Set  ,Cushion Cover Set,trimmed spaces,Cleaned file
+87,ORD-100049,order_date,04-Jan-25,2025-01-04,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+87,ORD-100049,city,dhaka,Dhaka,replaced using client's rule: dhaka -> Dhaka,Cleaned file
+87,ORD-100049,coupon_code,-,,null-like value set to blank,Cleaned file
+87,ORD-100049,product_name,Jute  Shopping Bag,Jute Shopping Bag,changed to the usual spelling: Jute  Shopping Bag -> Jute Shopping Bag,Cleaned file
+88,ORD-100050,order_date,04-Jan-25,2025-01-04,date written as YYYY-MM-DD HH:MM:SS,Review file
+88,ORD-100050,product_name, Terracotta Planter,Terracotta Planter,trimmed spaces,Review file
+88,ORD-100050,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Review file
+88,ORD-100050,category,home decor,Home Decor,changed to the usual spelling: home decor -> Home Decor,Review file
+88,ORD-100050,email,rayhan.khan930@gmial.com,rayhan.khan930@gmail.com,email domain corrected: gmial.com -> gmail.com,Review file
+89,ORD-100050,city,chattogram,Chattogram,replaced using client's rule: chattogram -> Chattogram,Review file
+89,ORD-100050,courier, Steadfast ,Steadfast,trimmed spaces,Review file
+89,ORD-100050,remarks,none,,null-like value set to blank,Review file
+90,ord-100051,order_id,ord-100051,ORD-100051,ID written in the usual form,Cleaned file
+90,ord-100051,channel,Facebook ,Facebook,trimmed spaces,Cleaned file
+90,ord-100051,order_status,Return,Returned,replaced using client's rule: Return -> Returned,Cleaned file
+90,ord-100051,phone,01920935140.0,01920935140,phone number written as 01XXXXXXXXX,Cleaned file
+90,ord-100051,coupon_code,welcome10,WELCOME10,converted to uppercase,Cleaned file
+90,ord-100051,payment_method,card,Card,replaced using client's rule: card -> Card,Cleaned file
+90,ord-100051,payment_status,Refund,Refunded,replaced using client's rule: Refund -> Refunded,Cleaned file
+90,ord-100051,delivered_date,2025/01/07,2025-01-07,date written as YYYY-MM-DD,Cleaned file
+90,ord-100051,discount,10 percent,199,percent turned into an amount: 10 percent of 1990 = 199,Cleaned file
+91,ORD-100051,order_id,ORD-100051 ,ORD-100051,trimmed spaces,Review file
+91,ORD-100051,order_date,"Jan 4, 2025 19:58:18",2025-01-04 19:58:18,date written as YYYY-MM-DD HH:MM:SS,Review file
+91,ORD-100051,customer_name,  Mitu  Bhuiyan,Mitu Bhuiyan,standardised capitalisation / spaces,Review file
+92,ORD-100052,unit_price,১৩৯০,1390,Bangla digits written as 0-9,Review file
+92,ORD-100052,coupon_code,-,,null-like value set to blank,Review file
+92,ORD-100052,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Review file
+92,ORD-100052,delivered_date,06-Jan-25,2025-01-06,date written as YYYY-MM-DD,Review file
+93,ORD-100052,order_date,04-Jan-25,2025-01-04,date written as YYYY-MM-DD HH:MM:SS,Review file
+93,ORD-100052,city,CHATTOGRAM,Chattogram,replaced using client's rule: chattogram -> Chattogram,Review file
+94,ORD-100053,customer_name, Anwesha Bhattacharjee,Anwesha Bhattacharjee,trimmed spaces,Cleaned file
+94,ORD-100053,city,Comilla,Cumilla,replaced using client's rule: Comilla -> Cumilla,Cleaned file
+94,ORD-100053,coupon_code,none,,null-like value set to blank,Cleaned file
+94,ORD-100053,delivered_date,2025/01/06,2025-01-06,date written as YYYY-MM-DD,Cleaned file
+95,ORD-100053,category,Womens Wear,Women's Wear,changed to the usual spelling: Womens Wear -> Women's Wear,Cleaned file
+96,ORD-100053,channel,instagram,Instagram,replaced using client's rule: instagram -> Instagram,Cleaned file
+96,ORD-100053,city,Comilla,Cumilla,replaced using client's rule: Comilla -> Cumilla,Cleaned file
+96,ORD-100053,line_total,2.94k,2940,1.5k written as 1500,Cleaned file
+96,ORD-100053,courier, Pathao,Pathao,trimmed spaces,Cleaned file
+96,ORD-100053,delivered_date,06-Jan-25,2025-01-06,date written as YYYY-MM-DD,Cleaned file
+97,ORD-100054,product_sku, SKU-0104,SKU-0104,trimmed spaces,Cleaned file
+97,ORD-100054,unit_price,"1,900",1900,removed commas / currency symbol,Cleaned file
+97,ORD-100054,discount,৳0,0,removed commas / currency symbol,Cleaned file
+97,ORD-100054,delivered_date,20250110,2025-01-10,date written as YYYY-MM-DD,Cleaned file
+98,ORD-100054,order_status,Complete,Delivered,replaced using client's rule: Complete -> Delivered,Cleaned file
+98,ORD-100054,email,ZARIN.AMIN35@GMAIL.COM,zarin.amin35@gmail.com,converted to lowercase,Cleaned file
+98,ORD-100054,city,Chattagram,Chattogram,replaced using client's rule: Chattagram -> Chattogram,Cleaned file
+98,ORD-100054,unit_price,"BDT 3,040",3040,removed commas / currency symbol,Cleaned file
+98,ORD-100054,delivered_date,10-Jan-25,2025-01-10,date written as YYYY-MM-DD,Cleaned file
+98,ORD-100054,category,kitchenware,Kitchenware,changed to the usual spelling: kitchenware -> Kitchenware,Cleaned file
+98,ORD-100054,product_name,,Cutlery Set Steel,empty value filled in from the reference list,Cleaned file
+99,ORD-100055,unit_price,"BDT 1,990",1990,removed commas / currency symbol,Cleaned file
+99,ORD-100055,product_name,Wall Clock Rond,Wall Clock Round,changed to the usual spelling: Wall Clock Rond -> Wall Clock Round,Cleaned file
+100,ORD-100056,order_date,2025/01/04,2025-01-04,date written as YYYY-MM-DD HH:MM:SS,Review file
+101,ORD-100056,order_status,Complete,Delivered,replaced using client's rule: Complete -> Delivered,Review file
+101,ORD-100056,phone,+8801433188158,01433188158,phone number written as 01XXXXXXXXX,Review file
+101,ORD-100056,coupon_code,NULL,,null-like value set to blank,Review file
+101,ORD-100056,line_total,"৳1,390",1390,removed commas / currency symbol,Review file
+101,ORD-100056,delivered_date,2025/01/09,2025-01-09,date written as YYYY-MM-DD,Review file
+102,ORD-100057,order_id,ORD-100057 ,ORD-100057,trimmed spaces,Cleaned file
+102,ORD-100057,phone,01593576481.0,01593576481,phone number written as 01XXXXXXXXX,Cleaned file
+102,ORD-100057,coupon_code,N/A,,null-like value set to blank,Cleaned file
+102,ORD-100057,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+102,ORD-100057,delivered_date,2025/01/07,2025-01-07,date written as YYYY-MM-DD,Cleaned file
+102,ORD-100057,remarks,null,,null-like value set to blank,Cleaned file
+102,ORD-100057,product_sku,,SKU-0003,"code filled in from the product name, using the reference list",Cleaned file
+103,ORD-100058,category,Mens Wear,Men's Wear,changed to the usual spelling: Mens Wear -> Men's Wear,Cleaned file
+104,ORD-100059,sales_rep,NA,,null-like value set to blank,Cleaned file
+104,ORD-100059,category, Women's Wear ,Women's Wear,trimmed spaces,Cleaned file
+104,ORD-100059,coupon_code,--,,null-like value set to blank,Cleaned file
+104,ORD-100059,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+104,ORD-100059,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+104,ORD-100059,courier,daraz express,Daraz Express,replaced using client's rule: daraz express -> Daraz Express,Cleaned file
+105,ORD-100060,order_date,20250105,2025-01-05,date written as YYYY-MM-DD HH:MM:SS,Review file
+105,ORD-100060,phone,01935859042.0,01935859042,phone number written as 01XXXXXXXXX,Review file
+105,ORD-100060,coupon_code,N/A,,null-like value set to blank,Review file
+105,ORD-100060,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+105,ORD-100060,courier,DARAZ EXPRESS,Daraz Express,replaced using client's rule: daraz express -> Daraz Express,Review file
+105,ORD-100060,delivered_date,20250108,2025-01-08,date written as YYYY-MM-DD,Review file
+106,ORD-100060,channel,daraz.com.bd,Daraz,replaced using client's rule: daraz.com.bd -> Daraz,Review file
+106,ORD-100060,order_status,Complete,Delivered,replaced using client's rule: Complete -> Delivered,Review file
+106,ORD-100060,customer_name, Rokeya Molla ,Rokeya Molla,trimmed spaces,Review file
+106,ORD-100060,phone,019 3585 9042,01935859042,phone number written as 01XXXXXXXXX,Review file
+106,ORD-100060,payment_method,Bikash,bKash,replaced using client's rule: Bikash -> bKash,Review file
+106,ORD-100060,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Review file
+106,ORD-100060,delivered_date,01-08-2025,2025-01-08,date written as YYYY-MM-DD,Review file
+107,ORD-100024,order_date,05-Jan-25,2025-01-05,date written as YYYY-MM-DD HH:MM:SS,Review file
+107,ORD-100024,phone,015 3104 5800,01531045800,phone number written as 01XXXXXXXXX,Review file
+107,ORD-100024,category, Home Decor,Home Decor,trimmed spaces,Review file
+107,ORD-100024,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Review file
+107,ORD-100024,product_name,door mat coir,Door Mat Coir,changed to the usual spelling: door mat coir -> Door Mat Coir,Review file
+108,ORD-100024,email,NAZMUL.HAWLADER303@GMAIL.COM,nazmul.hawlader303@gmail.com,converted to lowercase,Review file
+108,ORD-100024,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Review file
+109,ORD-100062,order_date,"5 Jan 2025, 5:21:32 PM",2025-01-05 17:21:32,date written as YYYY-MM-DD HH:MM:SS,Review file
+109,ORD-100062,quantity,1 pcs,1,removed unit text,Review file
+110,ORD-100062,email,  hasina.reza381@hotmail.com,hasina.reza381@hotmail.com,trimmed spaces,Cleaned file
+110,ORD-100062,unit_price,১৩৯০,1390,Bangla digits written as 0-9,Cleaned file
+110,ORD-100062,coupon_code,-,,null-like value set to blank,Cleaned file
+111,ORD-100063,order_date,2025/01/05,2025-01-05,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+111,ORD-100063,city,dhaka,Dhaka,replaced using client's rule: dhaka -> Dhaka,Cleaned file
+111,ORD-100063,product_sku,sku-0059,SKU-0059,ID written in the usual form,Cleaned file
+111,ORD-100063,unit_price,৳600,600,removed commas / currency symbol,Cleaned file
+111,ORD-100063,courier,steadfast,Steadfast,replaced using client's rule: steadfast -> Steadfast,Cleaned file
+111,ORD-100063,delivered_date,20250107,2025-01-07,date written as YYYY-MM-DD,Cleaned file
+112,ORD-100063,order_date,2025/01/05,2025-01-05,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+112,ORD-100063,phone,+8801619552520,01619552520,phone number written as 01XXXXXXXXX,Cleaned file
+112,ORD-100063,unit_price,1290/-,1290,removed commas / currency symbol,Cleaned file
+112,ORD-100063,courier,STEADFAST,Steadfast,replaced using client's rule: steadfast -> Steadfast,Cleaned file
+113,ORD-100064,product_sku,SKU-110,SKU-0110,ID written in the usual form,Cleaned file
+113,ORD-100064,unit_price,3100/-,3100,removed commas / currency symbol,Cleaned file
+113,ORD-100064,payment_method,cod,COD,replaced using client's rule: cod -> COD,Cleaned file
+113,ORD-100064,courier,DARAZ EXPRESS,Daraz Express,replaced using client's rule: daraz express -> Daraz Express,Cleaned file
+114,ORD-100065,order_date,01-05-2025 06:55:59 PM,2025-01-05 18:55:59,date written as YYYY-MM-DD HH:MM:SS,Review file
+114,ORD-100065,customer_name,  Barsha Bose  ,Barsha Bose,trimmed spaces,Review file
+114,ORD-100065,phone,01743-136670,01743136670,phone number written as 01XXXXXXXXX,Review file
+114,ORD-100065,product_sku,SKU0002,SKU-0002,ID written in the usual form,Review file
+114,ORD-100065,shipping_fee,৳0,0,removed commas / currency symbol,Review file
+114,ORD-100065,courier,daraz express,Daraz Express,replaced using client's rule: daraz express -> Daraz Express,Review file
+114,ORD-100065,delivered_date,01-07-2025,2025-01-07,date written as YYYY-MM-DD,Review file
+114,ORD-100065,category,Women's wear,Women's Wear,changed to the usual spelling: Women's wear -> Women's Wear,Review file
+115,ORD-100066,order_date,45662.849896,2025-01-05 20:23:51,Excel date number written as a date,Cleaned file
+115,ORD-100066,customer_name,SOURAV SHARMA,Sourav Sharma,standardised capitalisation / spaces,Cleaned file
+115,ORD-100066,product_sku,SKU-25,SKU-0025,ID written in the usual form,Cleaned file
+115,ORD-100066,product_name,Leather  Belt Brown ,Leather Belt Brown,trimmed spaces; changed to the usual spelling: Leather  Belt Brown -> Leather Belt Brown,Cleaned file
+115,ORD-100066,payment_method,  COD,COD,trimmed spaces,Cleaned file
+115,ORD-100066,delivered_date,07/01/2025,2025-01-07,date written as YYYY-MM-DD,Cleaned file
+115,ORD-100066,category,Mens Wear,Men's Wear,changed to the usual spelling: Mens Wear -> Men's Wear,Cleaned file
+116,ORD-100066,customer_name,SOURAV SHARMA,Sourav Sharma,standardised capitalisation / spaces,Cleaned file
+116,ORD-100066,phone,+8801507816393,01507816393,phone number written as 01XXXXXXXXX,Cleaned file
+116,ORD-100066,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+116,ORD-100066,delivered_date,07/01/2025,2025-01-07,date written as YYYY-MM-DD,Cleaned file
+117,100066,order_id,100066,ORD-100066,ID written in the usual form,Cleaned file
+117,100066,customer_name,SOURAV SHARMA,Sourav Sharma,standardised capitalisation / spaces,Cleaned file
+117,100066,discount,৳0,0,removed commas / currency symbol,Cleaned file
+117,100066,remarks, ডেলিভারির আগে কল দিন ,ডেলিভারির আগে কল দিন,trimmed spaces,Cleaned file
+118,ORD-100067,order_date,"5 Jan 2025, 9:29:12 PM",2025-01-05 21:29:12,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+118,ORD-100067,customer_name,ASHRAF SHARIF,Ashraf Sharif,standardised capitalisation / spaces,Cleaned file
+118,ORD-100067,phone,01484026912.0,01484026912,phone number written as 01XXXXXXXXX,Cleaned file
+118,ORD-100067,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+118,ORD-100067,courier,REDX,RedX,replaced using client's rule: redx -> RedX,Cleaned file
+118,ORD-100067,product_name,Leaher Tote Bag,Leather Tote Bag,changed to the usual spelling: Leaher Tote Bag -> Leather Tote Bag,Cleaned file
+119,ORD-100067,customer_name,ashraf sharif,Ashraf Sharif,standardised capitalisation / spaces,Cleaned file
+119,ORD-100067,city,Dhaka  ,Dhaka,trimmed spaces,Cleaned file
+119,ORD-100067,quantity,3.0,3,removed .0,Cleaned file
+119,ORD-100067,discount,927/-,927,removed commas / currency symbol,Cleaned file
+119,ORD-100067,line_total,"8,343",8343,removed commas / currency symbol,Cleaned file
+119,ORD-100067,delivered_date,20250106,2025-01-06,date written as YYYY-MM-DD,Cleaned file
+120,ORD-100068,order_date,"5 Jan 2025, 10:41:06 PM",2025-01-05 22:41:06,date written as YYYY-MM-DD HH:MM:SS,Review file
+120,ORD-100068,phone,০১৪১৭৪১৬৩৭২,01417416372,Bangla digits written as 0-9,Review file
+120,ORD-100068,product_sku,SKU 0114,SKU-0114,ID written in the usual form,Review file
+120,ORD-100068,coupon_code,null,,null-like value set to blank,Review file
+120,ORD-100068,delivered_date,08/01/2025,2025-01-08,date written as YYYY-MM-DD,Review file
+120,ORD-100068,remarks,NULL,,null-like value set to blank,Review file
+121,ORD-100068,order_date,20250105,2025-01-05,date written as YYYY-MM-DD HH:MM:SS,Review file
+121,ORD-100068,phone,8801417416372,01417416372,phone number written as 01XXXXXXXXX,Review file
+121,ORD-100068,city,DHAKA,Dhaka,replaced using client's rule: dhaka -> Dhaka,Review file
+121,ORD-100068,payment_method,nagad,Nagad,replaced using client's rule: NAGAD -> Nagad,Review file
+121,ORD-100068,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+122,ORD-100069,channel,instagram,Instagram,replaced using client's rule: instagram -> Instagram,Review file
+122,ORD-100069,city,Dhaka City,Dhaka,replaced using client's rule: Dhaka City -> Dhaka,Review file
+122,ORD-100069,line_total,"BDT 6,460",6460,removed commas / currency symbol,Review file
+122,ORD-100069,remarks,NA,,null-like value set to blank,Review file
+122,ORD-100069,product_name,Formal Shirt Oxfrd,Formal Shirt Oxford,changed to the usual spelling: Formal Shirt Oxfrd -> Formal Shirt Oxford,Review file
+123,ORD-100069,phone,01377353831.0,01377353831,phone number written as 01XXXXXXXXX,Review file
+123,ORD-100069,unit_price,BDT 800,800,removed commas / currency symbol,Review file
+123,ORD-100069,coupon_code,N/A,,null-like value set to blank,Review file
+123,ORD-100069,shipping_fee,৳0,0,removed commas / currency symbol,Review file
+123,ORD-100069,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+123,ORD-100069,delivered_date,07-Jan-25,2025-01-07,date written as YYYY-MM-DD,Review file
+124,ORD-100070,order_date,06-Jan-25,2025-01-06,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+124,ORD-100070,product_sku,SKU0118,SKU-0118,ID written in the usual form,Cleaned file
+124,ORD-100070,unit_price,"Tk. 5,390.00",5390.00,removed commas / currency symbol,Cleaned file
+125,#100070,order_id,#100070,ORD-100070,ID written in the usual form,Review file
+125,#100070,order_date,20250106,2025-01-06,date written as YYYY-MM-DD HH:MM:SS,Review file
+125,#100070,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Review file
+125,#100070,delivered_date,01-09-2025,2025-01-09,date written as YYYY-MM-DD,Review file
+126,ORD-100071,order_date,"6 Jan 2025, 1:04:16 PM",2025-01-06 13:04:16,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+126,ORD-100071,customer_name,rahat mazumder,Rahat Mazumder,standardised capitalisation / spaces,Cleaned file
+126,ORD-100071,email,NA,,null-like value set to blank,Cleaned file
+126,ORD-100071,delivered_date,09-Jan-25,2025-01-09,date written as YYYY-MM-DD,Cleaned file
+126,ORD-100071,category,Men Wear,Men's Wear,changed to the usual spelling: Men Wear -> Men's Wear,Cleaned file
+127,ORD-100071,city,Dhaka ,Dhaka,trimmed spaces,Cleaned file
+127,ORD-100071,product_sku,sku-0074,SKU-0074,ID written in the usual form,Cleaned file
+127,ORD-100071,delivered_date,09/01/2025,2025-01-09,date written as YYYY-MM-DD,Cleaned file
+127,ORD-100071,remarks,NA,,null-like value set to blank,Cleaned file
+129,ORD-100072,coupon_code,null,,null-like value set to blank,Review file
+129,ORD-100072,courier,Pathao  ,Pathao,trimmed spaces,Review file
+129,ORD-100072,delivered_date,12/01/2025,2025-01-12,date written as YYYY-MM-DD,Review file
+130,ORD-100072,channel,Web Site,Website,replaced using client's rule: Web Site -> Website,Review file
+130,ORD-100072,unit_price,1k,1000,1.5k written as 1500,Review file
+130,ORD-100072,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Review file
+131,ORD-100073,phone,01821-028464,01821028464,phone number written as 01XXXXXXXXX,Review file
+131,ORD-100073,unit_price,৩২৯০,3290,Bangla digits written as 0-9,Review file
+131,ORD-100073,coupon_code,NA,,null-like value set to blank,Review file
+131,ORD-100073,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Review file
+132,ORD-100073,order_date,06-Jan-25,2025-01-06,date written as YYYY-MM-DD HH:MM:SS,Review file
+132,ORD-100073,phone,+8801821028464,01821028464,phone number written as 01XXXXXXXXX,Review file
+132,ORD-100073,remarks,null,,null-like value set to blank,Review file
+133,ORD-100074,order_date,"6 Jan 2025, 2:27:20 PM",2025-01-06 14:27:20,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+133,ORD-100074,channel,Website  ,Website,trimmed spaces,Cleaned file
+133,ORD-100074,customer_name,  Md.   Belal Uddin,Md. Belal Uddin,standardised capitalisation / spaces,Cleaned file
+133,ORD-100074,product_sku,SKU 0060,SKU-0060,ID written in the usual form,Cleaned file
+133,ORD-100074,payment_method, COD ,COD,trimmed spaces,Cleaned file
+133,ORD-100074,delivered_date,01-09-2025,2025-01-09,date written as YYYY-MM-DD,Cleaned file
+133,ORD-100074,remarks,n/a,,null-like value set to blank,Cleaned file
+133,ORD-100074,product_name,Card Hoder Slim,Card Holder Slim,changed to the usual spelling: Card Hoder Slim -> Card Holder Slim,Cleaned file
+134,ORD100074,order_id,ORD100074,ORD-100074,ID written in the usual form,Cleaned file
+134,ORD100074,sales_rep,NULL,,null-like value set to blank,Cleaned file
+134,ORD100074,customer_name,  Md.  Belal Uddin,Md. Belal Uddin,standardised capitalisation / spaces,Cleaned file
+134,ORD100074,city,khulna,Khulna,replaced using client's rule: khulna -> Khulna,Cleaned file
+134,ORD100074,coupon_code,Welcome-10,WELCOME10,converted to uppercase; replaced using client's rule: Welcome-10 -> WELCOME10,Cleaned file
+134,ORD100074,delivered_date,20250109,2025-01-09,date written as YYYY-MM-DD,Cleaned file
+135,ORD-100075,order_date,01-06-2025 02:42:22 PM,2025-01-06 14:42:22,date written as YYYY-MM-DD HH:MM:SS,Review file
+135,ORD-100075,shipping_fee,৳0,0,removed commas / currency symbol,Review file
+136,ORD-100075,sales_rep,NULL,,null-like value set to blank,Review file
+136,ORD-100075,customer_name,hasina shaikh,Hasina Shaikh,standardised capitalisation / spaces,Review file
+136,ORD-100075,city,sylhet,Sylhet,replaced using client's rule: sylhet -> Sylhet,Review file
+137,ORD-100075,order_date,06/01/2025 14:42:22,2025-01-06 14:42:22,date written as YYYY-MM-DD HH:MM:SS,Review file
+137,ORD-100075,channel,daraz.com.bd,Daraz,replaced using client's rule: daraz.com.bd -> Daraz,Review file
+137,ORD-100075,line_total,"Tk. 2,600.00",2600.00,removed commas / currency symbol,Review file
+137,ORD-100075,product_name,Electric Kettle 1.8L.,Electric Kettle 1.8L,changed to the usual spelling: Electric Kettle 1.8L. -> Electric Kettle 1.8L,Review file
+138,ORD-100076,phone,017 3891 2347,01738912347,phone number written as 01XXXXXXXXX,Review file
+138,ORD-100076,email,none,,null-like value set to blank,Review file
+138,ORD-100076,courier,pathao,Pathao,replaced using client's rule: pathao -> Pathao,Review file
+139,ORD-100077,order_date,01-06-2025 04:13:31 PM,2025-01-06 16:13:31,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+139,ORD-100077,sales_rep,null,,null-like value set to blank,Cleaned file
+139,ORD-100077,category,Bags and Accessories,Bags & Accessories,changed to the usual spelling: Bags and Accessories -> Bags & Accessories,Cleaned file
+140,ORD-100077,order_date,45663.676053,2025-01-06 16:13:31,Excel date number written as a date,Cleaned file
+140,ORD-100077,order_status,canceled,Cancelled,replaced using client's rule: Canceled -> Cancelled,Cleaned file
+140,ORD-100077,sales_rep,N/A,,null-like value set to blank,Cleaned file
+140,ORD-100077,city,  Dhaka  ,Dhaka,trimmed spaces,Cleaned file
+140,ORD-100077,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+141,ORD-100077,customer_name, Mahfuz  Huq ,Mahfuz Huq,standardised capitalisation / spaces,Review file
+141,ORD-100077,product_name,Kids  School Shoes ,Kids School Shoes,trimmed spaces; changed to the usual spelling: Kids  School Shoes -> Kids School Shoes,Review file
+141,ORD-100077,shipping_fee,৳0,0,removed commas / currency symbol,Review file
+141,ORD-100077,line_total,"BDT 2,640",2640,removed commas / currency symbol,Review file
+141,ORD-100077,delivered_date,-,,null-like value set to blank,Review file
+142,ORD-100077,order_date,06-Jan-25,2025-01-06,date written as YYYY-MM-DD HH:MM:SS,Review file
+142,ORD-100077,order_status,canceled,Cancelled,replaced using client's rule: Canceled -> Cancelled,Review file
+142,ORD-100077,phone,8801897285033,01897285033,phone number written as 01XXXXXXXXX,Review file
+142,ORD-100077,shipping_fee,৳0,0,removed commas / currency symbol,Review file
+142,ORD-100077,line_total,#REF!,,null-like value set to blank,Review file
+142,ORD-100077,courier,NA,,null-like value set to blank,Review file
+142,ORD-100077,product_name,Body  Lotion Almond,Body Lotion Almond,changed to the usual spelling: Body  Lotion Almond -> Body Lotion Almond,Review file
+143,ORD-100078,order_date,06-Jan-25,2025-01-06,date written as YYYY-MM-DD HH:MM:SS,Review file
+143,ORD-100078,channel,WEBSITE,Website,replaced using client's rule: WEBSITE -> Website,Review file
+143,ORD-100078,city,khulna,Khulna,replaced using client's rule: khulna -> Khulna,Review file
+143,ORD-100078,line_total,11220/-,11220,removed commas / currency symbol,Review file
+144,ORD-100078,order_date,"Jan 6, 2025 17:21:44",2025-01-06 17:21:44,date written as YYYY-MM-DD HH:MM:SS,Review file
+144,ORD-100078,unit_price,Tk550,550,removed commas / currency symbol,Review file
+144,ORD-100078,payment_method,Bikash,bKash,replaced using client's rule: Bikash -> bKash,Review file
+144,ORD-100078,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Review file
+144,ORD-100078,delivered_date,09-Jan-25,2025-01-09,date written as YYYY-MM-DD,Review file
+144,ORD-100078,category,Bags and Accessories,Bags & Accessories,changed to the usual spelling: Bags and Accessories -> Bags & Accessories,Review file
+145,ORD-100079,order_date,06/01/2025 18:12:18,2025-01-06 18:12:18,date written as YYYY-MM-DD HH:MM:SS,Review file
+145,ORD-100079,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Review file
+145,ORD-100079,category,Women's wear,Women's Wear,changed to the usual spelling: Women's wear -> Women's Wear,Review file
+146,ORD-100079,coupon_code,--,,null-like value set to blank,Review file
+146,ORD-100079,delivered_date,2025/01/09,2025-01-09,date written as YYYY-MM-DD,Review file
+147,ORD-100080,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+147,ORD-100080,delivered_date,10-Jan-25,2025-01-10,date written as YYYY-MM-DD,Cleaned file
+148,ORD-100080,order_date,"Jan 6, 2025 18:37:16",2025-01-06 18:37:16,date written as YYYY-MM-DD HH:MM:SS,Review file
+148,ORD-100080,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Review file
+148,ORD-100080,delivered_date,2025/01/10,2025-01-10,date written as YYYY-MM-DD,Review file
+148,ORD-100080,category,Kitchen ware,Kitchenware,changed to the usual spelling: Kitchen ware -> Kitchenware,Review file
+149,ORD-100081,city,DHAKA,Dhaka,replaced using client's rule: dhaka -> Dhaka,Review file
+149,ORD-100081,payment_method,  COD,COD,trimmed spaces,Review file
+149,ORD-100081,payment_status, pending,Pending,replaced using client's rule: pending -> Pending,Review file
+149,ORD-100081,remarks,null,,null-like value set to blank,Review file
+149,ORD-100081,product_name,Wallet Bifold Lether,Wallet Bifold Leather,changed to the usual spelling: Wallet Bifold Lether -> Wallet Bifold Leather,Review file
+150,ORD-100081,courier,-,,null-like value set to blank,Cleaned file
+150,ORD-100081,delivered_date,n/a,,null-like value set to blank,Cleaned file
+151,ORD-100081,customer_name,  Nasir Khondaker  ,Nasir Khondaker,trimmed spaces,Cleaned file
+151,ORD-100081,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+152,ORD-100081,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+152,ORD-100081,product_sku,,SKU-0012,"code filled in from the product name, using the reference list",Cleaned file
+153,ORD-100082,sales_rep,null,,null-like value set to blank,Cleaned file
+153,ORD-100082,product_sku,SKU0077,SKU-0077,ID written in the usual form,Cleaned file
+153,ORD-100082,delivered_date,01-09-2025,2025-01-09,date written as YYYY-MM-DD,Cleaned file
+154,ORD-100083,order_date,2025/01/06,2025-01-06,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+154,ORD-100083,phone,01421-153555,01421153555,phone number written as 01XXXXXXXXX,Cleaned file
+154,ORD-100083,city,RANGPUR,Rangpur,replaced using client's rule: rangpur -> Rangpur,Cleaned file
+154,ORD-100083,product_name, Power Bank 10000mAh,Power Bank 10000mAh,trimmed spaces,Cleaned file
+154,ORD-100083,discount,২০,20,Bangla digits written as 0-9,Cleaned file
+154,ORD-100083,courier,redx,RedX,replaced using client's rule: redx -> RedX,Cleaned file
+154,ORD-100083,delivered_date,20250112,2025-01-12,date written as YYYY-MM-DD,Cleaned file
+154,ORD-100083,remarks,null,,null-like value set to blank,Cleaned file
+155,ORD-100083,order_id,ORD-100083 ,ORD-100083,trimmed spaces,Review file
+155,ORD-100083,order_date,06/01/2025 20:28:21,2025-01-06 20:28:21,date written as YYYY-MM-DD HH:MM:SS,Review file
+155,ORD-100083,sales_rep,Nusrat Jahan ,Nusrat Jahan,trimmed spaces,Review file
+155,ORD-100083,shipping_fee,৳0,0,removed commas / currency symbol,Review file
+155,ORD-100083,delivered_date,01-12-2025,2025-01-12,date written as YYYY-MM-DD,Review file
+155,ORD-100083,category,footwear,Footwear,changed to the usual spelling: footwear -> Footwear,Review file
+156,ORD-100083,order_date,20250106,2025-01-06,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+156,ORD-100083,city,  Rangpur  ,Rangpur,trimmed spaces,Cleaned file
+156,ORD-100083,remarks,none,,null-like value set to blank,Cleaned file
+156,ORD-100083,discount,5 percent,69,percent turned into an amount: 5 percent of 1380 = 69,Cleaned file
+157,ORD-100084,address," Flat 5D, Pearl Tower, Modern More","Flat 5D, Pearl Tower, Modern More",trimmed spaces,Cleaned file
+157,ORD-100084,discount,,0,empty value replaced by the default (0),Cleaned file
+158,ORD-100085,order_date,"Jan 6, 2025 20:51:37",2025-01-06 20:51:37,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+158,ORD-100085,channel,web,Website,replaced using client's rule: web -> Website,Cleaned file
+158,ORD-100085,order_status,cancelled,Cancelled,replaced using client's rule: CANCELLED -> Cancelled,Cleaned file
+158,ORD-100085,city,Bogra,Bogura,replaced using client's rule: Bogra -> Bogura,Cleaned file
+158,ORD-100085,coupon_code,none,,null-like value set to blank,Cleaned file
+158,ORD-100085,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+158,ORD-100085,remarks,--,,null-like value set to blank,Cleaned file
+159,ORD-100086,order_date,20250106,2025-01-06,date written as YYYY-MM-DD HH:MM:SS,Review file
+159,ORD-100086,channel,FACEBOOK,Facebook,replaced using client's rule: facebook -> Facebook,Review file
+159,ORD-100086,coupon_code,null,,null-like value set to blank,Review file
+160,ORD-100086,order_date,45663.893090,2025-01-06 21:26:03,Excel date number written as a date,Cleaned file
+160,ORD-100086,phone,01557-311740,01557311740,phone number written as 01XXXXXXXXX,Cleaned file
+160,ORD-100086,city,rajshahi,Rajshahi,replaced using client's rule: rajshahi -> Rajshahi,Cleaned file
+160,ORD-100086,payment_method,nagad,Nagad,replaced using client's rule: NAGAD -> Nagad,Cleaned file
+160,ORD-100086,delivered_date,11/01/2025,2025-01-11,date written as YYYY-MM-DD,Cleaned file
+161,ORD-100086,order_date,06/01/2025 21:26:03,2025-01-06 21:26:03,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+161,ORD-100086,customer_name, Rima   Sadiq,Rima Sadiq,standardised capitalisation / spaces,Cleaned file
+161,ORD-100086,courier,Steadfast Courier,Steadfast,replaced using client's rule: Steadfast Courier -> Steadfast,Cleaned file
+162,ORD100086,order_id,ORD100086,ORD-100086,ID written in the usual form,Review file
+162,ORD100086,product_sku, SKU-0070,SKU-0070,trimmed spaces,Review file
+162,ORD100086,courier,Steadfast Courier,Steadfast,replaced using client's rule: Steadfast Courier -> Steadfast,Review file
+163,ORD-100087,city,Sylet,Sylhet,replaced using client's rule: Sylet -> Sylhet,Cleaned file
+164,ORD-100088,discount,৳0,0,removed commas / currency symbol,Cleaned file
+165,ORD-100088,order_date,"7 Jan 2025, 3:50:59 PM",2025-01-07 15:50:59,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+165,ORD-100088,phone,016 5397 3994,01653973994,phone number written as 01XXXXXXXXX,Cleaned file
+165,ORD-100088,email,n/a,,null-like value set to blank,Cleaned file
+165,ORD-100088,unit_price,"৳3,540",3540,removed commas / currency symbol,Cleaned file
+166,ORD-100089,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+166,ORD-100089,address,"Flat 1D, Green Tower, Nasirabad ","Flat 1D, Green Tower, Nasirabad",trimmed spaces,Cleaned file
+166,ORD-100089,unit_price,1.99k,1990,1.5k written as 1500,Cleaned file
+166,ORD-100089,line_total,"BDT 2,110",2110,removed commas / currency symbol,Cleaned file
+167,ORD-100089,order_date,"Jan 7, 2025 17:11:30",2025-01-07 17:11:30,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+167,ORD-100089,sales_rep,NULL,,null-like value set to blank,Cleaned file
+167,ORD-100089,phone,8801807897326,01807897326,phone number written as 01XXXXXXXXX,Cleaned file
+167,ORD-100089,delivered_date,13-Jan-25,2025-01-13,date written as YYYY-MM-DD,Cleaned file
+168,ORD-100090,order_date,20250107,2025-01-07,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+168,ORD-100090,product_name,  Walking Shoes Cushion  ,Walking Shoes Cushion,trimmed spaces,Cleaned file
+168,ORD-100090,shipping_fee,Tk. 120.00,120.00,removed commas / currency symbol,Cleaned file
+168,ORD-100090,line_total,1510/-,1510,removed commas / currency symbol,Cleaned file
+168,ORD-100090,category,FOOTWEAR,Footwear,changed to the usual spelling: FOOTWEAR -> Footwear,Cleaned file
+169,ORD-100090,order_date,07-Jan-25,2025-01-07,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+169,ORD-100090,order_status, Canceled ,Cancelled,replaced using client's rule: Canceled -> Cancelled,Cleaned file
+169,ORD-100090,email,-,,null-like value set to blank,Cleaned file
+169,ORD-100090,product_name,,Webcam HD 1080p,empty value filled in from the reference list,Cleaned file
+170,ORD-100091,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Review file
+170,ORD-100091,phone,+8801308498265,01308498265,phone number written as 01XXXXXXXXX,Review file
+170,ORD-100091,coupon_code,NA,,null-like value set to blank,Review file
+171,ORD-100091,order_date,45665.665023,2025-01-08 15:57:38,Excel date number written as a date,Cleaned file
+171,ORD-100091,sales_rep,none,,null-like value set to blank,Cleaned file
+171,ORD-100091,phone,01308-498265,01308498265,phone number written as 01XXXXXXXXX,Cleaned file
+171,ORD-100091,email,N/A,,null-like value set to blank,Cleaned file
+172,ORD-100092,order_date,08/01/2025 17:14:36,2025-01-08 17:14:36,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+172,ORD-100092,channel,DARAZ,Daraz,replaced using client's rule: DARAZ -> Daraz,Cleaned file
+172,ORD-100092,sales_rep,-,,null-like value set to blank,Cleaned file
+172,ORD-100092,discount,৳0,0,removed commas / currency symbol,Cleaned file
+172,ORD-100092,coupon_code,NULL,,null-like value set to blank,Cleaned file
+172,ORD-100092,category,bags & accessories,Bags & Accessories,changed to the usual spelling: bags & accessories -> Bags & Accessories,Cleaned file
+172,ORD-100092,product_name,,Sunglasses Aviator Style,empty value filled in from the reference list,Cleaned file
+173,ORD-100092,discount,nil,0,empty value replaced by the default (0),Review file
+174,ORD-100092,order_date,08/01/2025 17:14:36,2025-01-08 17:14:36,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+174,ORD-100092,unit_price,"BDT 3,540",3540,removed commas / currency symbol,Cleaned file
+175,ORD-100093,channel, Instagram ,Instagram,trimmed spaces,Cleaned file
+175,ORD-100093,order_status,Complete,Delivered,replaced using client's rule: Complete -> Delivered,Cleaned file
+175,ORD-100093,quantity,1 pcs,1,removed unit text,Cleaned file
+175,ORD-100093,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+176,ORD-100094,product_name,Bluetooth Speaker Mini ,Bluetooth Speaker Mini,trimmed spaces,Cleaned file
+176,ORD-100094,discount,৳0,0,removed commas / currency symbol,Cleaned file
+176,ORD-100094,courier,n/a,,null-like value set to blank,Cleaned file
+176,ORD-100094,remarks,NA,,null-like value set to blank,Cleaned file
+177,ORD-100095,order_date,45665.785822,2025-01-08 18:51:35,Excel date number written as a date,Cleaned file
+177,ORD-100095,phone,+8801569956011,01569956011,phone number written as 01XXXXXXXXX,Cleaned file
+177,ORD-100095,email,zahid.talukder697@gmail.com ,zahid.talukder697@gmail.com,trimmed spaces,Cleaned file
+178,ORD-100095,order_date,"Jan 8, 2025 18:51:35",2025-01-08 18:51:35,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+178,ORD-100095,sales_rep,NA,,null-like value set to blank,Cleaned file
+178,ORD-100095,customer_name, Zahid Talukder ,Zahid Talukder,trimmed spaces,Cleaned file
+178,ORD-100095,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+178,ORD-100095,line_total,"1,600",1600,removed commas / currency symbol,Cleaned file
+178,ORD-100095,delivered_date,45668,2025-01-11,Excel date number written as a date,Cleaned file
+179,ORD-100096,channel,INSTAGRAM,Instagram,replaced using client's rule: instagram -> Instagram,Review file
+179,ORD-100096,city,barishal,Barishal,replaced using client's rule: barishal -> Barishal,Review file
+179,ORD-100096,unit_price,৳700,700,removed commas / currency symbol,Review file
+180,ORD-100096,customer_name,rima sheikh,Rima Sheikh,standardised capitalisation / spaces,Cleaned file
+180,ORD-100096,city,  Barishal  ,Barishal,trimmed spaces,Cleaned file
+180,ORD-100096,delivered_date,01-11-2025,2025-01-11,date written as YYYY-MM-DD,Cleaned file
+181,ORD-100096,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+181,ORD-100096,city,Barisal,Barishal,replaced using client's rule: Barisal -> Barishal,Cleaned file
+181,ORD-100096,line_total,১৮৫০,1850,Bangla digits written as 0-9,Cleaned file
+181,ORD-100096,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+181,ORD-100096,delivered_date,11/01/2025,2025-01-11,date written as YYYY-MM-DD,Cleaned file
+182,ORD-100096,channel,INSTAGRAM,Instagram,replaced using client's rule: instagram -> Instagram,Cleaned file
+182,ORD-100096,city,Barisal,Barishal,replaced using client's rule: Barisal -> Barishal,Cleaned file
+182,ORD-100096,courier,STEADFAST,Steadfast,replaced using client's rule: steadfast -> Steadfast,Cleaned file
+183,ORD-100097,order_date,08-Jan-25,2025-01-08,date written as YYYY-MM-DD HH:MM:SS,Review file
+183,ORD-100097,email,none,,null-like value set to blank,Review file
+183,ORD-100097,city,DHAKA,Dhaka,replaced using client's rule: dhaka -> Dhaka,Review file
+183,ORD-100097,coupon_code,none,,null-like value set to blank,Review file
+183,ORD-100097,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Review file
+183,ORD-100097,delivered_date,01-09-2025,2025-01-09,date written as YYYY-MM-DD,Review file
+184,ORD-100098,order_date,01-08-2025 07:54:45 PM,2025-01-08 19:54:45,date written as YYYY-MM-DD HH:MM:SS,Review file
+184,ORD-100098,city,khulna,Khulna,replaced using client's rule: khulna -> Khulna,Review file
+184,ORD-100098,shipping_fee,Tk120,120,removed commas / currency symbol,Review file
+184,ORD-100098,payment_method,Bikash,bKash,replaced using client's rule: Bikash -> bKash,Review file
+185,ORD-100099,product_sku, SKU-0034,SKU-0034,trimmed spaces,Cleaned file
+185,ORD-100099,remarks,null,,null-like value set to blank,Cleaned file
+185,ORD-100099,category,FOOTWEAR,Footwear,changed to the usual spelling: FOOTWEAR -> Footwear,Cleaned file
+186,ORD-100099,sales_rep,n/a,,null-like value set to blank,Cleaned file
+186,ORD-100099,delivered_date,45671,2025-01-14,Excel date number written as a date,Cleaned file
+186,ORD-100099,category,footwear,Footwear,changed to the usual spelling: footwear -> Footwear,Cleaned file
+187,ORD-100100,phone,+8801964720965,01964720965,phone number written as 01XXXXXXXXX,Cleaned file
+187,ORD-100100,unit_price,"৳3,090",3090,removed commas / currency symbol,Cleaned file
+187,ORD-100100,product_sku,,SKU-0066,"code filled in from the product name, using the reference list",Cleaned file
+188,ORD-100101,email,N/A,,null-like value set to blank,Cleaned file
+188,ORD-100101,unit_price,১৭৪০,1740,Bangla digits written as 0-9,Cleaned file
+188,ORD-100101,line_total,1830/-,1830,removed commas / currency symbol,Cleaned file
+188,ORD-100101,courier,steadfast,Steadfast,replaced using client's rule: steadfast -> Steadfast,Cleaned file
+188,ORD-100101,product_name,Travel Duffel Mdium,Travel Duffel Medium,changed to the usual spelling: Travel Duffel Mdium -> Travel Duffel Medium,Cleaned file
+189,ORD-100102,address," House 101, Road 28, Dhanmondi","House 101, Road 28, Dhanmondi",trimmed spaces,Cleaned file
+189,ORD-100102,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Cleaned file
+189,ORD-100102,product_name,,Everyday Hijab Pack,empty value filled in from the reference list,Cleaned file
+190,ORD-100102,order_date,"Jan 8, 2025 21:55:36",2025-01-08 21:55:36,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+190,ORD-100102,sales_rep,NA,,null-like value set to blank,Cleaned file
+190,ORD-100102,coupon_code,--,,null-like value set to blank,Cleaned file
+190,ORD-100102,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Cleaned file
+190,ORD-100102,delivered_date,20250110,2025-01-10,date written as YYYY-MM-DD,Cleaned file
+190,ORD-100102,category,Mens Wear,Men's Wear,changed to the usual spelling: Mens Wear -> Men's Wear,Cleaned file
+190,ORD-100102,product_sku,,SKU-0020,"code filled in from the product name, using the reference list",Cleaned file
+191,ORD-100103,channel,FACEBOOK,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+191,ORD-100103,courier,none,,null-like value set to blank,Cleaned file
+192,ORD-100103,order_date,08/01/2025 23:50:59,2025-01-08 23:50:59,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+192,ORD-100103,email,NA,,null-like value set to blank,Cleaned file
+192,ORD-100103,city,Gajipur,Gazipur,replaced using client's rule: Gajipur -> Gazipur,Cleaned file
+192,ORD-100103,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+192,ORD-100103,remarks,-,,null-like value set to blank,Cleaned file
+193,ORD-100104,customer_name,priya sen,Priya Sen,standardised capitalisation / spaces,Cleaned file
+194,ORD-100105,order_date,45666.544815,2025-01-09 13:04:32,Excel date number written as a date,Cleaned file
+194,ORD-100105,product_sku,SKU0045,SKU-0045,ID written in the usual form,Cleaned file
+195,ORD-100106,channel,FACEBOOK,Facebook,replaced using client's rule: facebook -> Facebook,Review file
+195,ORD-100106,city,chattogram,Chattogram,replaced using client's rule: chattogram -> Chattogram,Review file
+195,ORD-100106,payment_status, Paid,Paid,trimmed spaces,Review file
+195,ORD-100106,delivered_date,11/01/2025,2025-01-11,date written as YYYY-MM-DD,Review file
+196,ORD-100106,channel,FB,Facebook,replaced using client's rule: FB -> Facebook,Cleaned file
+196,ORD-100106,delivered_date,01-11-2025,2025-01-11,date written as YYYY-MM-DD,Cleaned file
+196,ORD-100106,category,Beauty & Personal care,Beauty & Personal Care,changed to the usual spelling: Beauty & Personal care -> Beauty & Personal Care,Cleaned file
+197,ORD-100107,order_date,09-Jan-25,2025-01-09,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+197,ORD-100107,channel,FB,Facebook,replaced using client's rule: FB -> Facebook,Cleaned file
+197,ORD-100107,phone,+8801663025422,01663025422,phone number written as 01XXXXXXXXX,Cleaned file
+197,ORD-100107,address,"House 110, Road 3, Shibganj ","House 110, Road 3, Shibganj",trimmed spaces,Cleaned file
+197,ORD-100107,coupon_code,-,,null-like value set to blank,Cleaned file
+198,ORD-100108,address,"House 56, Road 15, Motihar ","House 56, Road 15, Motihar",trimmed spaces,Review file
+198,ORD-100108,discount,,0,empty value replaced by the default (0),Review file
+198,ORD-100108,payment_method,bKash ,bKash,trimmed spaces,Review file
+199,ORD-100108,order_date,01-09-2025 07:32:24 PM,2025-01-09 19:32:24,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+199,ORD-100108,customer_name,SABINA NAHAR,Sabina Nahar,standardised capitalisation / spaces,Cleaned file
+199,ORD-100108,phone,+8801348145002,01348145002,phone number written as 01XXXXXXXXX,Cleaned file
+199,ORD-100108,address,"House 56, Road 15, Motihar ","House 56, Road 15, Motihar",trimmed spaces,Cleaned file
+199,ORD-100108,discount,৳0,0,removed commas / currency symbol,Cleaned file
+199,ORD-100108,payment_method,bkash,bKash,replaced using client's rule: bkash -> bKash,Cleaned file
+200,ORD-100109,order_date,20250109,2025-01-09,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+200,ORD-100109,channel,daraz.com.bd,Daraz,replaced using client's rule: daraz.com.bd -> Daraz,Cleaned file
+200,ORD-100109,customer_name,farhan sikder,Farhan Sikder,standardised capitalisation / spaces,Cleaned file
+200,ORD-100109,address," House 92, Road 14, Mohammadpur","House 92, Road 14, Mohammadpur",trimmed spaces,Cleaned file
+200,ORD-100109,unit_price,"৳2,800",2800,removed commas / currency symbol,Cleaned file
+200,ORD-100109,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+200,ORD-100109,courier,daraz express,Daraz Express,replaced using client's rule: daraz express -> Daraz Express,Cleaned file
+200,ORD-100109,delivered_date,10-Jan-25,2025-01-10,date written as YYYY-MM-DD,Cleaned file
+200,ORD-100109,remarks,none,,null-like value set to blank,Cleaned file
+201,ORD-100110,order_date,09-Jan-25,2025-01-09,date written as YYYY-MM-DD HH:MM:SS,Review file
+201,ORD-100110,payment_status,PENDING ,Pending,replaced using client's rule: pending -> Pending,Review file
+201,ORD-100110,courier,n/a,,null-like value set to blank,Review file
+201,ORD-100110,delivered_date,NA,,null-like value set to blank,Review file
+201,ORD-100110,discount,0.1,354,percent turned into an amount: 0.1 of 3540 = 354,Review file
+202,ORD-100110,order_date,"Jan 9, 2025 20:40:28",2025-01-09 20:40:28,date written as YYYY-MM-DD HH:MM:SS,Review file
+202,ORD-100110,channel,Whatsapp,WhatsApp,replaced using client's rule: Whatsapp -> WhatsApp,Review file
+202,ORD-100110,phone,+8801627359084,01627359084,phone number written as 01XXXXXXXXX,Review file
+202,ORD-100110,email,N/A,,null-like value set to blank,Review file
+202,ORD-100110,courier,none,,null-like value set to blank,Review file
+202,ORD-100110,delivered_date,-,,null-like value set to blank,Review file
+202,ORD-100110,product_name,denim jacket ladies,Denim Jacket Ladies,changed to the usual spelling: denim jacket ladies -> Denim Jacket Ladies,Review file
+203,ORD-100111,email,--,,null-like value set to blank,Review file
+203,ORD-100111,delivered_date,2025/01/13,2025-01-13,date written as YYYY-MM-DD,Review file
+204,ORD-100111,order_date,01-09-2025 10:05:29 PM,2025-01-09 22:05:29,date written as YYYY-MM-DD HH:MM:SS,Review file
+204,ORD-100111,order_status,Completed,Delivered,replaced using client's rule: Completed -> Delivered,Review file
+204,ORD-100111,email,NA,,null-like value set to blank,Review file
+204,ORD-100111,delivered_date,2025/01/13,2025-01-13,date written as YYYY-MM-DD,Review file
+205,ORD-100112,order_date,09-Jan-25,2025-01-09,date written as YYYY-MM-DD HH:MM:SS,Review file
+205,ORD-100112,customer_name,  Bijoy  Goswami,Bijoy Goswami,standardised capitalisation / spaces,Review file
+205,ORD-100112,email,none,,null-like value set to blank,Review file
+205,ORD-100112,line_total,"Tk. 1,660.00",1660.00,removed commas / currency symbol,Review file
+206,ORD-100112,product_name,Ladies Blok Heels,Ladies Block Heels,changed to the usual spelling: Ladies Blok Heels -> Ladies Block Heels,Review file
+207,ORD-100113,order_status, Returned,Returned,trimmed spaces,Cleaned file
+207,ORD-100113,payment_method,CARD,Card,replaced using client's rule: card -> Card,Cleaned file
+207,ORD-100113,remarks,--,,null-like value set to blank,Cleaned file
+208,ORD-100114,order_date,"10 Jan 2025, 10:59:42 AM",2025-01-10 10:59:42,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+208,ORD-100114,coupon_code,NULL,,null-like value set to blank,Cleaned file
+208,ORD-100114,line_total,3.92k,3920,1.5k written as 1500,Cleaned file
+208,ORD-100114,delivered_date,01-15-2025,2025-01-15,date written as YYYY-MM-DD,Cleaned file
+208,ORD-100114,remarks,null,,null-like value set to blank,Cleaned file
+208,ORD-100114,product_name,sports slides foam,Sports Slides Foam,changed to the usual spelling: sports slides foam -> Sports Slides Foam,Cleaned file
+209,ORD-100115,channel,Web Site,Website,replaced using client's rule: Web Site -> Website,Cleaned file
+209,ORD-100115,sales_rep,null,,null-like value set to blank,Cleaned file
+209,ORD-100115,phone,01569-989261,01569989261,phone number written as 01XXXXXXXXX,Cleaned file
+209,ORD-100115,product_sku,SKU0024,SKU-0024,ID written in the usual form,Cleaned file
+209,ORD-100115,discount,Tk100,100,removed commas / currency symbol,Cleaned file
+209,ORD-100115,payment_method, Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+210,ORD-100116,channel, Website ,Website,trimmed spaces,Cleaned file
+210,ORD-100116,shipping_fee,Tk90,90,removed commas / currency symbol,Cleaned file
+210,ORD-100116,payment_method,NAGAD,Nagad,replaced using client's rule: NAGAD -> Nagad,Cleaned file
+211,ORD-100116,order_date,01-10-2025 11:50:26 AM,2025-01-10 11:50:26,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+211,ORD-100116,sales_rep,NULL,,null-like value set to blank,Cleaned file
+211,ORD-100116,city,narayanganj,Narayanganj,replaced using client's rule: narayanganj -> Narayanganj,Cleaned file
+211,ORD-100116,address,"House 5, Road 14, Siddhirganj ","House 5, Road 14, Siddhirganj",trimmed spaces,Cleaned file
+211,ORD-100116,category,  Kitchenware,Kitchenware,trimmed spaces,Cleaned file
+211,ORD-100116,line_total,৩০০০,3000,Bangla digits written as 0-9,Cleaned file
+211,ORD-100116,courier,steadfast,Steadfast,replaced using client's rule: steadfast -> Steadfast,Cleaned file
+211,ORD-100116,delivered_date,01-15-2025,2025-01-15,date written as YYYY-MM-DD,Cleaned file
+212,ORD-100116,order_status,returned,Returned,replaced using client's rule: returned -> Returned,Cleaned file
+212,ORD-100116,city,narayanganj,Narayanganj,replaced using client's rule: narayanganj -> Narayanganj,Cleaned file
+212,ORD-100116,product_name,Kolhapuri Chappal Flat  ,Kolhapuri Chappal Flat,trimmed spaces,Cleaned file
+212,ORD-100116,coupon_code,--,,null-like value set to blank,Cleaned file
+213,ORD-100116,order_date,10/01/2025 11:50:26,2025-01-10 11:50:26,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+213,ORD-100116,city,Narayangonj,Narayanganj,replaced using client's rule: Narayangonj -> Narayanganj,Cleaned file
+213,ORD-100116,discount,৳0,0,removed commas / currency symbol,Cleaned file
+213,ORD-100116,line_total,Tk690,690,removed commas / currency symbol,Cleaned file
+214,ORD-100117,order_date,10/01/2025 13:27:35,2025-01-10 13:27:35,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+214,ORD-100117,courier,steadfast,Steadfast,replaced using client's rule: steadfast -> Steadfast,Cleaned file
+214,ORD-100117,delivered_date,13/01/2025,2025-01-13,date written as YYYY-MM-DD,Cleaned file
+215,ORD-100118,email, tareq.gazi873@yahoo.com ,tareq.gazi873@yahoo.com,trimmed spaces,Cleaned file
+215,ORD-100118,product_name,Lace Trim Blouse ,Lace Trim Blouse,trimmed spaces,Cleaned file
+215,ORD-100118,shipping_fee,120/-,120,removed commas / currency symbol,Cleaned file
+215,ORD-100118,line_total,"৳3,410",3410,removed commas / currency symbol,Cleaned file
+215,ORD-100118,payment_method,Debit/Credit Card,Card,replaced using client's rule: Debit/Credit Card -> Card,Cleaned file
+215,ORD-100118,payment_status,Refunded  ,Refunded,trimmed spaces,Cleaned file
+215,ORD-100118,delivered_date,14/01/2025,2025-01-14,date written as YYYY-MM-DD,Cleaned file
+216,ORD-100118,order_date,45667.568634,2025-01-10 13:38:50,Excel date number written as a date,Cleaned file
+216,ORD-100118,unit_price,800/-,800,removed commas / currency symbol,Cleaned file
+216,ORD-100118,coupon_code,NA,,null-like value set to blank,Cleaned file
+217,ORD-100119,channel,web,Website,replaced using client's rule: web -> Website,Review file
+217,ORD-100119,sales_rep,none,,null-like value set to blank,Review file
+217,ORD-100119,phone,01392-011136,01392011136,phone number written as 01XXXXXXXXX,Review file
+217,ORD-100119,shipping_fee,৳0,0,removed commas / currency symbol,Review file
+217,ORD-100119,payment_method,NAGAD,Nagad,replaced using client's rule: NAGAD -> Nagad,Review file
+217,ORD-100119,delivered_date,01-11-2025,2025-01-11,date written as YYYY-MM-DD,Review file
+218,ORD-100120,coupon_code,NA,,null-like value set to blank,Cleaned file
+218,ORD-100120,courier,Pathao  ,Pathao,trimmed spaces,Cleaned file
+218,ORD-100120,delivered_date,01-15-2025,2025-01-15,date written as YYYY-MM-DD,Cleaned file
+218,ORD-100120,remarks,NULL,,null-like value set to blank,Cleaned file
+219,ORD100120,order_id,ORD100120,ORD-100120,ID written in the usual form,Cleaned file
+219,ORD100120,sales_rep,null,,null-like value set to blank,Cleaned file
+219,ORD100120,line_total,১৫০০,1500,Bangla digits written as 0-9,Cleaned file
+219,ORD100120,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+219,ORD100120,delivered_date,2025/01/15,2025-01-15,date written as YYYY-MM-DD,Cleaned file
+220,ORD-100121,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+220,ORD-100121,payment_method,bKash ,bKash,trimmed spaces,Cleaned file
+220,ORD-100121,courier,Red X,RedX,replaced using client's rule: Red X -> RedX,Cleaned file
+220,ORD-100121,category,Electronics Accessory,Electronics Accessories,changed to the usual spelling: Electronics Accessory -> Electronics Accessories,Cleaned file
+221,ORD-100122,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+221,ORD-100122,phone,01494-436219,01494436219,phone number written as 01XXXXXXXXX,Cleaned file
+221,ORD-100122,delivered_date,12-Jan-25,2025-01-12,date written as YYYY-MM-DD,Cleaned file
+222,ORD-100123,email,ALAMGIR.BEPARI929@GMAIL.COM,alamgir.bepari929@gmail.com,converted to lowercase,Cleaned file
+222,ORD-100123,address," Flat 7A, Sunrise Tower, Chashara","Flat 7A, Sunrise Tower, Chashara",trimmed spaces,Cleaned file
+222,ORD-100123,product_sku,SKU 0043,SKU-0043,ID written in the usual form,Cleaned file
+222,ORD-100123,line_total,"3,130",3130,removed commas / currency symbol,Cleaned file
+222,ORD-100123,payment_method,  COD,COD,trimmed spaces,Cleaned file
+222,ORD-100123,delivered_date,01-14-2025,2025-01-14,date written as YYYY-MM-DD,Cleaned file
+222,ORD-100123,product_name,Embrodered Nagra,Embroidered Nagra,changed to the usual spelling: Embrodered Nagra -> Embroidered Nagra,Cleaned file
+222,ORD-100123,category,FOOTWEAR,Footwear,changed to the usual spelling: FOOTWEAR -> Footwear,Cleaned file
+223,ORD-100124,product_name,Ldies Block Heels,Ladies Block Heels,changed to the usual spelling: Ldies Block Heels -> Ladies Block Heels,Review file
+224,100125,order_id,100125,ORD-100125,ID written in the usual form,Cleaned file
+224,100125,order_date,"Jan 10, 2025 20:05:43",2025-01-10 20:05:43,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+224,100125,city,Dhaka City,Dhaka,replaced using client's rule: Dhaka City -> Dhaka,Cleaned file
+224,100125,product_name,Canvas  Sneakers White ,Canvas Sneakers White,trimmed spaces; changed to the usual spelling: Canvas  Sneakers White -> Canvas Sneakers White,Cleaned file
+224,100125,unit_price,Tk3500,3500,removed commas / currency symbol,Cleaned file
+224,100125,coupon_code,n/a,,null-like value set to blank,Cleaned file
+224,100125,line_total,৩৫৬০,3560,Bangla digits written as 0-9,Cleaned file
+225,ORD-100126,order_date,10-Jan-25,2025-01-10,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+225,ORD-100126,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+225,ORD-100126,courier,DARAZ EXPRESS,Daraz Express,replaced using client's rule: daraz express -> Daraz Express,Cleaned file
+226,ORD-100127,order_date,10-Jan-25,2025-01-10,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+226,ORD-100127,email,NA,,null-like value set to blank,Cleaned file
+226,ORD-100127,city,chattogram,Chattogram,replaced using client's rule: chattogram -> Chattogram,Cleaned file
+226,ORD-100127,coupon_code,NA,,null-like value set to blank,Cleaned file
+226,ORD-100127,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+226,ORD-100127,payment_status,pending,Pending,replaced using client's rule: pending -> Pending,Cleaned file
+226,ORD-100127,delivered_date,n/a,,null-like value set to blank,Cleaned file
+226,ORD-100127,product_name,Tempered Glass Guard.,Tempered Glass Guard,changed to the usual spelling: Tempered Glass Guard. -> Tempered Glass Guard,Cleaned file
+227,#100128,order_id,#100128,ORD-100128,ID written in the usual form,Cleaned file
+227,#100128,order_date,"10 Jan 2025, 10:31:49 PM",2025-01-10 22:31:49,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+227,#100128,coupon_code,null,,null-like value set to blank,Cleaned file
+228,ORD-100128,channel,Facebook Page,Facebook,replaced using client's rule: Facebook Page -> Facebook,Cleaned file
+228,ORD-100128,courier,null,,null-like value set to blank,Cleaned file
+229,ORD-100128,phone,1436450624,01436450624,phone number written as 01XXXXXXXXX,Cleaned file
+229,ORD-100128,city,Barisal,Barishal,replaced using client's rule: Barisal -> Barishal,Cleaned file
+229,ORD-100128,unit_price,440/-,440,removed commas / currency symbol,Cleaned file
+229,ORD-100128,delivered_date,null,,null-like value set to blank,Cleaned file
+230,ORD-100129,courier,n/a,,null-like value set to blank,Cleaned file
+230,ORD-100129,remarks,n/a,,null-like value set to blank,Cleaned file
+231,ORD-100129,address,"House 43, Road 29, Chandgaon ","House 43, Road 29, Chandgaon",trimmed spaces,Review file
+231,ORD-100129,remarks,null,,null-like value set to blank,Review file
+232,ORD-100130,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+233,ORD-100130,order_date,11/01/2025 12:24:08,2025-01-11 12:24:08,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+233,ORD-100130,city,Dhaka ,Dhaka,trimmed spaces,Cleaned file
+234,ORD-100131,order_date,2025/01/11,2025-01-11,date written as YYYY-MM-DD HH:MM:SS,Review file
+234,ORD-100131,customer_name,RUBEL RAHMAN,Rubel Rahman,standardised capitalisation / spaces,Review file
+234,ORD-100131,phone,০১৬১০৯০৩৯৭৫,01610903975,Bangla digits written as 0-9,Review file
+234,ORD-100131,city,khulna,Khulna,replaced using client's rule: khulna -> Khulna,Review file
+234,ORD-100131,product_sku,sku-0066,SKU-0066,ID written in the usual form,Review file
+234,ORD-100131,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Review file
+234,ORD-100131,delivered_date,2025/01/16,2025-01-16,date written as YYYY-MM-DD,Review file
+235,ORD-100131,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Review file
+235,ORD-100131,phone,01610-903975,01610903975,phone number written as 01XXXXXXXXX,Review file
+235,ORD-100131,city,KHULNA,Khulna,replaced using client's rule: khulna -> Khulna,Review file
+235,ORD-100131,discount,nil,0,empty value replaced by the default (0),Review file
+235,ORD-100131,coupon_code,N/A,,null-like value set to blank,Review file
+236,ORD-100132,order_date,11-Jan-25,2025-01-11,date written as YYYY-MM-DD HH:MM:SS,Review file
+236,ORD-100132,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Review file
+236,ORD-100132,delivered_date,01-17-2025,2025-01-17,date written as YYYY-MM-DD,Review file
+237,ORD-100132,customer_name,  Mahmud Rashid  ,Mahmud Rashid,trimmed spaces,Cleaned file
+238,ORD-100132,product_sku,SKU-48,SKU-0048,ID written in the usual form,Cleaned file
+238,ORD-100132,product_name, Canvas Shoulder Bag ,Canvas Shoulder Bag,trimmed spaces,Cleaned file
+238,ORD-100132,delivered_date,20250117,2025-01-17,date written as YYYY-MM-DD,Cleaned file
+238,ORD-100132,category,bags & accessories,Bags & Accessories,changed to the usual spelling: bags & accessories -> Bags & Accessories,Cleaned file
+239,ORD-100133,order_date,2025/01/11,2025-01-11,date written as YYYY-MM-DD HH:MM:SS,Review file
+239,ORD-100133,unit_price,"৳1,590",1590,removed commas / currency symbol,Review file
+239,ORD-100133,shipping_fee,120/-,120,removed commas / currency symbol,Review file
+239,ORD-100133,line_total,1.63k,1630,1.5k written as 1500,Review file
+240,ORD-100133,email,N/A,,null-like value set to blank,Review file
+240,ORD-100133,city,Chattagram,Chattogram,replaced using client's rule: Chattagram -> Chattogram,Review file
+240,ORD-100133,unit_price,440/-,440,removed commas / currency symbol,Review file
+240,ORD-100133,coupon_code,save5,SAVE5,converted to uppercase,Review file
+240,ORD-100133,delivered_date,17-Jan-25,2025-01-17,date written as YYYY-MM-DD,Review file
+241,ORD-100134,email,--,,null-like value set to blank,Review file
+241,ORD-100134,product_name,LED  Ring Light ,LED Ring Light,trimmed spaces; changed to the usual spelling: LED  Ring Light -> LED Ring Light,Review file
+241,ORD-100134,discount,১০০,100,Bangla digits written as 0-9,Review file
+241,ORD-100134,shipping_fee,৳120,120,removed commas / currency symbol,Review file
+241,ORD-100134,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Review file
+241,ORD-100134,courier,Steadfast Courier,Steadfast,replaced using client's rule: Steadfast Courier -> Steadfast,Review file
+241,ORD-100134,category,Electronics Accessory,Electronics Accessories,changed to the usual spelling: Electronics Accessory -> Electronics Accessories,Review file
+242,ORD-100134,phone,০১৬৯৪৪৭৫১৬৬,01694475166,Bangla digits written as 0-9,Review file
+242,ORD-100134,city,CHATTOGRAM,Chattogram,replaced using client's rule: chattogram -> Chattogram,Review file
+242,ORD-100134,payment_method,cod,COD,replaced using client's rule: cod -> COD,Review file
+242,ORD-100134,courier,steadfast,Steadfast,replaced using client's rule: steadfast -> Steadfast,Review file
+242,ORD-100134,remarks,N/A,,null-like value set to blank,Review file
+243,ORD-100134,email,--,,null-like value set to blank,Review file
+243,ORD-100134,unit_price,"Tk. 3,040.00",3040.00,removed commas / currency symbol,Review file
+243,ORD-100134,courier,STEADFAST,Steadfast,replaced using client's rule: steadfast -> Steadfast,Review file
+243,ORD-100134,delivered_date,20250116,2025-01-16,date written as YYYY-MM-DD,Review file
+244,ORD-100135,order_date,11/01/2025 16:58:26,2025-01-11 16:58:26,date written as YYYY-MM-DD HH:MM:SS,Review file
+244,ORD-100135,unit_price,Tk3040,3040,removed commas / currency symbol,Review file
+245,ORD-100136,order_id,ORD-100136 ,ORD-100136,trimmed spaces,Cleaned file
+245,ORD-100136,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+245,ORD-100136,city,dhaka,Dhaka,replaced using client's rule: dhaka -> Dhaka,Cleaned file
+245,ORD-100136,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+245,ORD-100136,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Cleaned file
+245,ORD-100136,delivered_date,14/01/2025,2025-01-14,date written as YYYY-MM-DD,Cleaned file
+245,ORD-100136,discount,5 percent,354,percent turned into an amount: 5 percent of 7080 = 354,Cleaned file
+246,ORD-100137,channel,  facebook,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+246,ORD-100137,remarks,N/A,,null-like value set to blank,Cleaned file
+246,ORD-100137,category,Women's wear,Women's Wear,changed to the usual spelling: Women's wear -> Women's Wear,Cleaned file
+247,ORD-100137,order_date,01-11-2025 07:52:54 PM,2025-01-11 19:52:54,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+247,ORD-100137,channel,FACEBOOK,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+247,ORD-100137,line_total,Tk3090,3090,removed commas / currency symbol,Cleaned file
+247,ORD-100137,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+247,ORD-100137,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Cleaned file
+248,ORD-100138,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+248,ORD-100138,customer_name, Faruk  Haque ,Faruk Haque,standardised capitalisation / spaces,Cleaned file
+248,ORD-100138,city,Chittagong,Chattogram,replaced using client's rule: Chittagong -> Chattogram,Cleaned file
+248,ORD-100138,unit_price,১৩৯০,1390,Bangla digits written as 0-9,Cleaned file
+248,ORD-100138,discount,Tk417,417,removed commas / currency symbol,Cleaned file
+248,ORD-100138,shipping_fee,৳120,120,removed commas / currency symbol,Cleaned file
+248,ORD-100138,delivered_date,13-Jan-25,2025-01-13,date written as YYYY-MM-DD,Cleaned file
+250,ORD-100139,order_date,20250111,2025-01-11,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+250,ORD-100139,customer_name, Akhi   Mazumder ,Akhi Mazumder,standardised capitalisation / spaces,Cleaned file
+250,ORD-100139,city,sylhet,Sylhet,replaced using client's rule: sylhet -> Sylhet,Cleaned file
+250,ORD-100139,product_name,Deim Jacket Ladies,Denim Jacket Ladies,changed to the usual spelling: Deim Jacket Ladies -> Denim Jacket Ladies,Cleaned file
+250,ORD-100139,category,Women's wear,Women's Wear,changed to the usual spelling: Women's wear -> Women's Wear,Cleaned file
+251,ORD-100140,phone,01634-223853,01634223853,phone number written as 01XXXXXXXXX,Review file
+251,ORD-100140,email,--,,null-like value set to blank,Review file
+251,ORD-100140,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+251,ORD-100140,delivered_date,01-16-2025,2025-01-16,date written as YYYY-MM-DD,Review file
+251,ORD-100140,remarks,--,,null-like value set to blank,Review file
+252,ORD-100140,order_date,20250111,2025-01-11,date written as YYYY-MM-DD HH:MM:SS,Review file
+252,ORD-100140,email,NA,,null-like value set to blank,Review file
+252,ORD-100140,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Review file
+252,ORD-100140,product_name,Cotton Kurti Flral,Cotton Kurti Floral,changed to the usual spelling: Cotton Kurti Flral -> Cotton Kurti Floral,Review file
+252,ORD-100140,category,Womens Wear,Women's Wear,changed to the usual spelling: Womens Wear -> Women's Wear,Review file
+253,ORD-100141,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Review file
+253,ORD-100141,phone,০১৫০০৬৮৫২৪৫,01500685245,Bangla digits written as 0-9,Review file
+253,ORD-100141,payment_method, Nagad ,Nagad,trimmed spaces,Review file
+254,ORD-100142,order_date,"Jan 11, 2025 21:55:06",2025-01-11 21:55:06,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+254,ORD-100142,customer_name,SHRABANTI NATH,Shrabanti Nath,standardised capitalisation / spaces,Cleaned file
+254,ORD-100142,product_name,LED Ring Ligt,LED Ring Light,changed to the usual spelling: LED Ring Ligt -> LED Ring Light,Cleaned file
+255,ORD-100143,order_date,"Jan 11, 2025 22:29:10",2025-01-11 22:29:10,date written as YYYY-MM-DD HH:MM:SS,Review file
+255,ORD-100143,channel,Whatsapp,WhatsApp,replaced using client's rule: Whatsapp -> WhatsApp,Review file
+255,ORD-100143,order_status,Complete,Delivered,replaced using client's rule: Complete -> Delivered,Review file
+255,ORD-100143,phone,8801547508189,01547508189,phone number written as 01XXXXXXXXX,Review file
+255,ORD-100143,delivered_date,20250112,2025-01-12,date written as YYYY-MM-DD,Review file
+256,ORD-100144,order_date,11/01/2025 23:52:00,2025-01-11 23:52:00,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+256,ORD-100144,category,Home Décor,Home Decor,changed to the usual spelling: Home Décor -> Home Decor,Cleaned file
+257,#100144,order_id,#100144,ORD-100144,ID written in the usual form,Cleaned file
+257,#100144,phone,01891-274081,01891274081,phone number written as 01XXXXXXXXX,Cleaned file
+257,#100144,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+257,#100144,line_total,Tk2100,2100,removed commas / currency symbol,Cleaned file
+257,#100144,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+258,ORD-100145,order_status,Complete,Delivered,replaced using client's rule: Complete -> Delivered,Cleaned file
+258,ORD-100145,customer_name,SABBIR HAWLADER,Sabbir Hawlader,standardised capitalisation / spaces,Cleaned file
+258,ORD-100145,phone,1679691079,01679691079,phone number written as 01XXXXXXXXX,Cleaned file
+258,ORD-100145,city,Dacca,Dhaka,replaced using client's rule: Dacca -> Dhaka,Cleaned file
+259,ORD-100145,order_date,01-12-2025 10:39:26 AM,2025-01-12 10:39:26,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+259,ORD-100145,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+259,ORD-100145,phone,016 7969 1079,01679691079,phone number written as 01XXXXXXXXX,Cleaned file
+259,ORD-100145,city,Dacca,Dhaka,replaced using client's rule: Dacca -> Dhaka,Cleaned file
+259,ORD-100145,line_total,"3,040",3040,removed commas / currency symbol,Cleaned file
+259,ORD-100145,payment_status,  Paid  ,Paid,trimmed spaces,Cleaned file
+259,ORD-100145,delivered_date,15-Jan-25,2025-01-15,date written as YYYY-MM-DD,Cleaned file
+260,ORD-100146,payment_status, Paid ,Paid,trimmed spaces,Cleaned file
+261,ORD-100146,customer_name,  Md.  Jewel Sabuj ,Md. Jewel Sabuj,standardised capitalisation / spaces,Review file
+261,ORD-100146,email,null,,null-like value set to blank,Review file
+261,ORD-100146,city,Barisal,Barishal,replaced using client's rule: Barisal -> Barishal,Review file
+261,ORD-100146,category,Kitchen ware ,Kitchenware,trimmed spaces; changed to the usual spelling: Kitchen ware -> Kitchenware,Review file
+261,ORD-100146,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Review file
+261,ORD-100146,delivered_date,45675,2025-01-18,Excel date number written as a date,Review file
+261,ORD-100146,product_name,Glass Food Containers.,Glass Food Containers,changed to the usual spelling: Glass Food Containers. -> Glass Food Containers,Review file
+262,ORD-100147,channel,Whatsapp,WhatsApp,replaced using client's rule: Whatsapp -> WhatsApp,Review file
+262,ORD-100147,email,N/A,,null-like value set to blank,Review file
+262,ORD-100147,product_name,Glass  Food Containers,Glass Food Containers,changed to the usual spelling: Glass  Food Containers -> Glass Food Containers,Review file
+263,ORD-100148,channel,Facebook Page,Facebook,replaced using client's rule: Facebook Page -> Facebook,Cleaned file
+263,ORD-100148,city,  Dhaka  ,Dhaka,trimmed spaces,Cleaned file
+263,ORD-100148,delivered_date,20250113,2025-01-13,date written as YYYY-MM-DD,Cleaned file
+263,ORD-100148,remarks,null,,null-like value set to blank,Cleaned file
+263,ORD-100148,category,Beauty & Personal care,Beauty & Personal Care,changed to the usual spelling: Beauty & Personal care -> Beauty & Personal Care,Cleaned file
+264,ORD-100149,order_date,"Jan 12, 2025 14:56:20",2025-01-12 14:56:20,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+264,ORD-100149,phone,+8801802539791,01802539791,phone number written as 01XXXXXXXXX,Cleaned file
+264,ORD-100149,courier,Pathao ,Pathao,trimmed spaces,Cleaned file
+265,ORD-100149,order_date,"Jan 12, 2025 14:56:20",2025-01-12 14:56:20,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+265,ORD-100149,customer_name,Nayeem Chowdhury ,Nayeem Chowdhury,trimmed spaces,Cleaned file
+265,ORD-100149,address,"  Flat 6B, Rose Tower, Banani  ","Flat 6B, Rose Tower, Banani",trimmed spaces,Cleaned file
+265,ORD-100149,courier, Pathao ,Pathao,trimmed spaces,Cleaned file
+265,ORD-100149,delivered_date,2025/01/14,2025-01-14,date written as YYYY-MM-DD,Cleaned file
+265,ORD-100149,product_name,Hair Accessory Set.,Hair Accessory Set,changed to the usual spelling: Hair Accessory Set. -> Hair Accessory Set,Cleaned file
+266,ORD-100150,order_date,12/01/2025 16:40:27,2025-01-12 16:40:27,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+266,ORD-100150,phone,01514675167.0,01514675167,phone number written as 01XXXXXXXXX,Cleaned file
+266,ORD-100150,coupon_code,NULL,,null-like value set to blank,Cleaned file
+266,ORD-100150,courier,pathao,Pathao,replaced using client's rule: pathao -> Pathao,Cleaned file
+267,ORD-100151,order_date,01-12-2025 06:03:13 PM,2025-01-12 18:03:13,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+267,ORD-100151,product_name,Formal  Oxford Black,Formal Oxford Black,changed to the usual spelling: Formal  Oxford Black -> Formal Oxford Black,Cleaned file
+268,ORD-100152,phone,8801672362700,01672362700,phone number written as 01XXXXXXXXX,Cleaned file
+268,ORD-100152,city,Dhaka City,Dhaka,replaced using client's rule: Dhaka City -> Dhaka,Cleaned file
+268,ORD-100152,discount,BDT 155,155,removed commas / currency symbol,Cleaned file
+268,ORD-100152,payment_method,CARD,Card,replaced using client's rule: card -> Card,Cleaned file
+269,ORD-100153,order_status,Return,Returned,replaced using client's rule: Return -> Returned,Review file
+269,ORD-100153,unit_price,৳650,650,removed commas / currency symbol,Review file
+269,ORD-100153,payment_method,NAGAD,Nagad,replaced using client's rule: NAGAD -> Nagad,Review file
+270,ORD-100153,product_name,Vitamin C Serum  ,Vitamin C Serum,trimmed spaces,Review file
+270,ORD-100153,coupon_code,NULL,,null-like value set to blank,Review file
+270,ORD-100153,payment_method,Nagad ,Nagad,trimmed spaces,Review file
+270,ORD-100153,delivered_date,2025/01/16,2025-01-16,date written as YYYY-MM-DD,Review file
+271,ORD-100153,order_date,12/01/2025 19:09:13,2025-01-12 19:09:13,date written as YYYY-MM-DD HH:MM:SS,Review file
+271,ORD-100153,order_status,Return,Returned,replaced using client's rule: Return -> Returned,Review file
+271,ORD-100153,customer_name,SABBIR SHAH,Sabbir Shah,standardised capitalisation / spaces,Review file
+271,ORD-100153,city,Rajshani,Rajshahi,replaced using client's rule: Rajshani -> Rajshahi,Review file
+271,ORD-100153,coupon_code,-,,null-like value set to blank,Review file
+271,ORD-100153,payment_method,Nagad ,Nagad,trimmed spaces,Review file
+272,ORD-100154,order_date,01-12-2025 10:42:54 PM,2025-01-12 22:42:54,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+272,ORD-100154,shipping_fee,৳120,120,removed commas / currency symbol,Cleaned file
+273,ORD-100155,order_date,12/01/2025 22:49:19,2025-01-12 22:49:19,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+273,ORD-100155,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+273,ORD-100155,delivered_date,16/01/2025,2025-01-16,date written as YYYY-MM-DD,Cleaned file
+273,ORD-100155,category,kitchenware,Kitchenware,changed to the usual spelling: kitchenware -> Kitchenware,Cleaned file
+274,ORD-100156,unit_price,১৭০০,1700,Bangla digits written as 0-9,Cleaned file
+274,ORD-100156,remarks,N/A,,null-like value set to blank,Cleaned file
+275,ORD-100156,order_date,"Jan 13, 2025 11:10:40",2025-01-13 11:10:40,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+275,ORD-100156,order_status,returned,Returned,replaced using client's rule: returned -> Returned,Cleaned file
+275,ORD-100156,phone,০১৭১১৭৪১২১৩,01711741213,Bangla digits written as 0-9,Cleaned file
+275,ORD-100156,city,KHULNA,Khulna,replaced using client's rule: khulna -> Khulna,Cleaned file
+275,ORD-100156,product_sku,SKU 0073,SKU-0073,ID written in the usual form,Cleaned file
+276,ORD-100157,order_date,13/01/2025 11:32:01,2025-01-13 11:32:01,date written as YYYY-MM-DD HH:MM:SS,Review file
+276,ORD-100157,channel,FB,Facebook,replaced using client's rule: FB -> Facebook,Review file
+276,ORD-100157,city,Dhaka ,Dhaka,trimmed spaces,Review file
+276,ORD-100157,payment_status,  Pending,Pending,trimmed spaces,Review file
+277,ORD-100158,city,Barisal,Barishal,replaced using client's rule: Barisal -> Barishal,Cleaned file
+277,ORD-100158,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+277,ORD-100158,remarks,-,,null-like value set to blank,Cleaned file
+278,ORD-100159,channel, Website ,Website,trimmed spaces,Cleaned file
+278,ORD-100159,phone,014 9505 8472,01495058472,phone number written as 01XXXXXXXXX,Cleaned file
+278,ORD-100159,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+279,ORD-100160,payment_method,bKash ,bKash,trimmed spaces,Cleaned file
+279,ORD-100160,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+280,ORD-100161,channel,Web Site,Website,replaced using client's rule: Web Site -> Website,Review file
+280,ORD-100161,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Review file
+280,ORD-100161,product_name, Hair Oil Coconut Blend,Hair Oil Coconut Blend,trimmed spaces,Review file
+280,ORD-100161,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Review file
+280,ORD-100161,delivered_date,18/01/2025,2025-01-18,date written as YYYY-MM-DD,Review file
+280,ORD-100161,remarks,NULL,,null-like value set to blank,Review file
+281,ORD-100162,channel,FACEBOOK,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+281,ORD-100162,city,Sylet,Sylhet,replaced using client's rule: Sylet -> Sylhet,Cleaned file
+281,ORD-100162,shipping_fee,৳120,120,removed commas / currency symbol,Cleaned file
+281,ORD-100162,line_total,"BDT 1,170",1170,removed commas / currency symbol,Cleaned file
+281,ORD-100162,remarks,n/a,,null-like value set to blank,Cleaned file
+282,ORD-100162,channel,FACEBOOK,Facebook,replaced using client's rule: facebook -> Facebook,Review file
+282,ORD-100162,email,none,,null-like value set to blank,Review file
+282,ORD-100162,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Review file
+282,ORD-100162,delivered_date,20250118,2025-01-18,date written as YYYY-MM-DD,Review file
+282,ORD-100162,remarks,-,,null-like value set to blank,Review file
+283,ORD-100163,order_date,13-Jan-25,2025-01-13,date written as YYYY-MM-DD HH:MM:SS,Review file
+283,ORD-100163,order_status,  delivered,Delivered,replaced using client's rule: delivered -> Delivered,Review file
+283,ORD-100163,city,Ctg,Chattogram,replaced using client's rule: Ctg -> Chattogram,Review file
+283,ORD-100163,quantity,1.0,1,removed .0,Review file
+283,ORD-100163,payment_method,Bikash,bKash,replaced using client's rule: Bikash -> bKash,Review file
+283,ORD-100163,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Review file
+284,ORD-100164,sales_rep,NA,,null-like value set to blank,Cleaned file
+284,ORD-100164,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+285,ORD-100165,order_date,"13 Jan 2025, 5:04:38 PM",2025-01-13 17:04:38,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+285,ORD-100165,product_name,Denim Jeans Straight ,Denim Jeans Straight,trimmed spaces,Cleaned file
+285,ORD-100165,category, Men's Wear,Men's Wear,trimmed spaces,Cleaned file
+285,ORD-100165,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+285,ORD-100165,remarks,--,,null-like value set to blank,Cleaned file
+286,ORD-100165,order_date,"Jan 13, 2025 17:04:38",2025-01-13 17:04:38,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+286,ORD-100165,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+286,ORD-100165,customer_name,KAWSAR CHOWDHURY,Kawsar Chowdhury,standardised capitalisation / spaces,Cleaned file
+286,ORD-100165,line_total,3800/-,3800,removed commas / currency symbol,Cleaned file
+286,ORD-100165,payment_method,Credit Card,Card,replaced using client's rule: Credit Card -> Card,Cleaned file
+286,ORD-100165,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+286,ORD-100165,delivered_date,14-Jan-25,2025-01-14,date written as YYYY-MM-DD,Cleaned file
+287,ORD-100165,channel,instagram,Instagram,replaced using client's rule: instagram -> Instagram,Cleaned file
+287,ORD-100165,phone,০১৪২৩১৩২৯১৮,01423132918,Bangla digits written as 0-9,Cleaned file
+287,ORD-100165,unit_price,Tk1040,1040,removed commas / currency symbol,Cleaned file
+287,ORD-100165,discount,-,0,empty value replaced by the default (0),Cleaned file
+287,ORD-100165,remarks,null,,null-like value set to blank,Cleaned file
+288,ORD-100165,order_date,13-Jan-25,2025-01-13,date written as YYYY-MM-DD HH:MM:SS,Review file
+288,ORD-100165,city,Dacca,Dhaka,replaced using client's rule: Dacca -> Dhaka,Review file
+288,ORD-100165,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Review file
+288,ORD-100165,delivered_date,2025/01/14,2025-01-14,date written as YYYY-MM-DD,Review file
+288,ORD-100165,category,Beauty and Personal Care,Beauty & Personal Care,changed to the usual spelling: Beauty and Personal Care -> Beauty & Personal Care,Review file
+289,ORD-100166,channel,FB,Facebook,replaced using client's rule: FB -> Facebook,Cleaned file
+289,ORD-100166,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+289,ORD-100166,coupon_code,--,,null-like value set to blank,Cleaned file
+289,ORD-100166,delivered_date,20250114,2025-01-14,date written as YYYY-MM-DD,Cleaned file
+290,ORD-100166,order_date,01-13-2025 05:52:39 PM,2025-01-13 17:52:39,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+290,ORD-100166,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+290,ORD-100166,phone,01581-092048,01581092048,phone number written as 01XXXXXXXXX,Cleaned file
+290,ORD-100166,remarks,N/A,,null-like value set to blank,Cleaned file
+291,ORD-100166,customer_name, Mim Akter ,Mim Akter,trimmed spaces,Cleaned file
+291,ORD-100166,payment_method,bkash,bKash,replaced using client's rule: bkash -> bKash,Cleaned file
+291,ORD-100166,product_name,,Ladies Block Heels,empty value filled in from the reference list,Cleaned file
+292,ORD-100166,order_date,"Jan 13, 2025 17:52:39",2025-01-13 17:52:39,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+292,ORD-100166,customer_name,mim akter,Mim Akter,standardised capitalisation / spaces,Cleaned file
+292,ORD-100166,unit_price,"৳2,740",2740,removed commas / currency symbol,Cleaned file
+292,ORD-100166,payment_method,bkash,bKash,replaced using client's rule: bkash -> bKash,Cleaned file
+292,ORD-100166,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+292,ORD-100166,delivered_date,2025/01/14,2025-01-14,date written as YYYY-MM-DD,Cleaned file
+293,ORD-100167,customer_name,taslima pathan,Taslima Pathan,standardised capitalisation / spaces,Review file
+293,ORD-100167,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Review file
+294,ORD-100167,customer_name,taslima pathan,Taslima Pathan,standardised capitalisation / spaces,Cleaned file
+294,ORD-100167,unit_price,1.8k,1800,1.5k written as 1500,Cleaned file
+294,ORD-100167,coupon_code,none,,null-like value set to blank,Cleaned file
+294,ORD-100167,line_total,"৳3,600",3600,removed commas / currency symbol,Cleaned file
+294,ORD-100167,payment_method,  Cash on Delivery  ,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+294,ORD-100167,courier,redx,RedX,replaced using client's rule: redx -> RedX,Cleaned file
+295,ORD-100167,order_date,13/01/2025 18:36:32,2025-01-13 18:36:32,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+295,ORD-100167,product_sku,SKU-58,SKU-0058,ID written in the usual form,Cleaned file
+295,ORD-100167,delivered_date,16-Jan-25,2025-01-16,date written as YYYY-MM-DD,Cleaned file
+295,ORD-100167,product_name,Fashion Necklace Set.,Fashion Necklace Set,changed to the usual spelling: Fashion Necklace Set. -> Fashion Necklace Set,Cleaned file
+296,ORD-100167,city,Dacca,Dhaka,replaced using client's rule: Dacca -> Dhaka,Review file
+296,ORD-100167,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+297,ORD100168,order_id,ORD100168,ORD-100168,ID written in the usual form,Cleaned file
+297,ORD100168,order_date,"Jan 13, 2025 18:49:28",2025-01-13 18:49:28,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+297,ORD100168,channel, Facebook ,Facebook,trimmed spaces,Cleaned file
+297,ORD100168,product_sku,sku-0079,SKU-0079,ID written in the usual form,Cleaned file
+298,ORD-100168,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+298,ORD-100168,phone,01530438105.0,01530438105,phone number written as 01XXXXXXXXX,Cleaned file
+298,ORD-100168,coupon_code,NULL,,null-like value set to blank,Cleaned file
+298,ORD-100168,category,Home Décor,Home Decor,changed to the usual spelling: Home Décor -> Home Decor,Cleaned file
+299,ORD-100168,coupon_code,n/a,,null-like value set to blank,Cleaned file
+299,ORD-100168,courier, Steadfast,Steadfast,trimmed spaces,Cleaned file
+300,ORD-100168,phone,015 3043 8105,01530438105,phone number written as 01XXXXXXXXX,Cleaned file
+300,ORD-100168,discount,,0,empty value replaced by the default (0),Cleaned file
+300,ORD-100168,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
+300,ORD-100168,category,footwear,Footwear,changed to the usual spelling: footwear -> Footwear,Cleaned file
+301,ORD-100169,phone,1625019999,01625019999,phone number written as 01XXXXXXXXX,Cleaned file
+301,ORD-100169,coupon_code,WELCOME 10,WELCOME10,replaced using client's rule: WELCOME 10 -> WELCOME10,Cleaned file
+301,ORD-100169,shipping_fee,৳120,120,removed commas / currency symbol,Cleaned file
+301,ORD-100169,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+302,ORD-100169,address," House 72, Road 19, GEC Circle ","House 72, Road 19, GEC Circle",trimmed spaces,Cleaned file
+302,ORD-100169,unit_price,640/-,640,removed commas / currency symbol,Cleaned file
+302,ORD-100169,discount,BDT 64,64,removed commas / currency symbol,Cleaned file
+302,ORD-100169,coupon_code,Welcome-10,WELCOME10,converted to uppercase; replaced using client's rule: Welcome-10 -> WELCOME10,Cleaned file
+302,ORD-100169,courier,PATHAO,Pathao,replaced using client's rule: pathao -> Pathao,Cleaned file
+302,ORD-100169,category,women wear,Women's Wear,changed to the usual spelling: women wear -> Women's Wear,Cleaned file
+303,ORD-100170,order_date,45670.826470,2025-01-13 19:50:07,Excel date number written as a date,Review file
+303,ORD-100170,order_status,cancelled,Cancelled,replaced using client's rule: CANCELLED -> Cancelled,Review file
+304,ORD-100170,order_id,ORD-100170 ,ORD-100170,trimmed spaces,Review file
+304,ORD-100170,order_date,2025/01/13,2025-01-13,date written as YYYY-MM-DD HH:MM:SS,Review file
+304,ORD-100170,sales_rep, Shirin Sultana,Shirin Sultana,trimmed spaces,Review file
+304,ORD-100170,coupon_code,N/A,,null-like value set to blank,Review file
+304,ORD-100170,payment_method, bKash,bKash,trimmed spaces,Review file
+304,ORD-100170,courier,null,,null-like value set to blank,Review file
+305,ORD-100171,order_status,Completed,Delivered,replaced using client's rule: Completed -> Delivered,Review file
+305,ORD-100171,city, Rajshani ,Rajshahi,replaced using client's rule: Rajshani -> Rajshahi,Review file
+305,ORD-100171,discount,nil,0,empty value replaced by the default (0),Review file
+305,ORD-100171,line_total,2.11k,2110,1.5k written as 1500,Review file
+305,ORD-100171,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Review file
+305,ORD-100171,category,Home Décor,Home Decor,changed to the usual spelling: Home Décor -> Home Decor,Review file
+305,ORD-100171,email,mahbub.parvez309@yahoo.con,mahbub.parvez309@yahoo.com,email domain corrected: yahoo.con -> yahoo.com,Review file
+306,ORD-100171,order_date,2025/01/13,2025-01-13,date written as YYYY-MM-DD HH:MM:SS,Review file
+306,ORD-100171,order_status,Delivered ,Delivered,trimmed spaces,Review file
+306,ORD-100171,city,rajshahi,Rajshahi,replaced using client's rule: rajshahi -> Rajshahi,Review file
+307,ORD-100171,order_date,"Jan 13, 2025 21:19:16",2025-01-13 21:19:16,date written as YYYY-MM-DD HH:MM:SS,Review file
+307,ORD-100171,city,Rajshani,Rajshahi,replaced using client's rule: Rajshani -> Rajshahi,Review file
+307,ORD-100171,remarks,null,,null-like value set to blank,Review file
+307,ORD-100171,product_sku,,SKU-0035,"code filled in from the product name, using the reference list",Review file
+308,ORD-100171,discount,,0,empty value replaced by the default (0),Review file
+308,ORD-100171,line_total,Tk1300,1300,removed commas / currency symbol,Review file
+308,ORD-100171,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Review file
+308,ORD-100171,courier,Steadfast Courier,Steadfast,replaced using client's rule: Steadfast Courier -> Steadfast,Review file
+309,ORD-100172,order_date,01-13-2025 10:40:54 PM,2025-01-13 22:40:54,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+309,ORD-100172,customer_name, Samia   Mandal,Samia Mandal,standardised capitalisation / spaces,Cleaned file
+309,ORD-100172,coupon_code,none,,null-like value set to blank,Cleaned file
+309,ORD-100172,courier,Steadfast Courier,Steadfast,replaced using client's rule: Steadfast Courier -> Steadfast,Cleaned file
+310,ORD-100172,phone,+8801481396689,01481396689,phone number written as 01XXXXXXXXX,Cleaned file
+310,ORD-100172,category,FOOTWEAR,Footwear,changed to the usual spelling: FOOTWEAR -> Footwear,Cleaned file
+311,ORD-100173,email,-,,null-like value set to blank,Cleaned file
+311,ORD-100173,city,Sylet,Sylhet,replaced using client's rule: Sylet -> Sylhet,Cleaned file
+311,ORD-100173,coupon_code,NA,,null-like value set to blank,Cleaned file
+311,ORD-100173,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+311,ORD-100173,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+311,ORD-100173,category,electronics accessories,Electronics Accessories,changed to the usual spelling: electronics accessories -> Electronics Accessories,Cleaned file
+312,ORD-100173,order_date,"13 Jan 2025, 11:50:30 PM",2025-01-13 23:50:30,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+312,ORD-100173,email,NA,,null-like value set to blank,Cleaned file
+312,ORD-100173,category, FOOTWEAR ,Footwear,trimmed spaces; changed to the usual spelling: FOOTWEAR -> Footwear,Cleaned file
+312,ORD-100173,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+313,ORD-100173,unit_price,3.04k,3040,1.5k written as 1500,Cleaned file
+313,ORD-100173,coupon_code,n/a,,null-like value set to blank,Cleaned file
+313,ORD-100173,payment_method,cod,COD,replaced using client's rule: cod -> COD,Cleaned file
+313,ORD-100173,delivered_date,16/01/2025,2025-01-16,date written as YYYY-MM-DD,Cleaned file
+314,ord-100174,order_id,ord-100174,ORD-100174,ID written in the usual form,Cleaned file
+314,ord-100174,order_status,Completed,Delivered,replaced using client's rule: Completed -> Delivered,Cleaned file
+314,ord-100174,product_sku,sku-0002,SKU-0002,ID written in the usual form,Cleaned file
+314,ord-100174,coupon_code,n/a,,null-like value set to blank,Cleaned file
+314,ord-100174,delivered_date,17/01/2025,2025-01-17,date written as YYYY-MM-DD,Cleaned file
+314,ord-100174,product_name,georgette saree classic,Georgette Saree Classic,changed to the usual spelling: georgette saree classic -> Georgette Saree Classic,Cleaned file
+315,ORD-100175,discount,৳0,0,removed commas / currency symbol,Cleaned file
+315,ORD-100175,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+316,ORD-100176,order_date,45671.618218,2025-01-14 14:50:14,Excel date number written as a date,Cleaned file
+316,ORD-100176,unit_price,১০৫০,1050,Bangla digits written as 0-9,Cleaned file
+316,ORD-100176,coupon_code,n/a,,null-like value set to blank,Cleaned file
+316,ORD-100176,line_total,"৳2,160",2160,removed commas / currency symbol,Cleaned file
+316,ORD-100176,payment_method,cod,COD,replaced using client's rule: cod -> COD,Cleaned file
+316,ORD-100176,remarks,--,,null-like value set to blank,Cleaned file
+316,ORD-100176,category,Beauty & Personal care,Beauty & Personal Care,changed to the usual spelling: Beauty & Personal care -> Beauty & Personal Care,Cleaned file
+317,ORD-100176,line_total,"৳1,640",1640,removed commas / currency symbol,Cleaned file
+317,ORD-100176,payment_status,  Paid  ,Paid,trimmed spaces,Cleaned file
+317,ORD-100176,category,Electronics Accessory,Electronics Accessories,changed to the usual spelling: Electronics Accessory -> Electronics Accessories,Cleaned file
+318,ORD-100177,category,bags & accessories,Bags & Accessories,changed to the usual spelling: bags & accessories -> Bags & Accessories,Cleaned file
+319,ORD-100177,order_date,"Jan 14, 2025 15:21:49",2025-01-14 15:21:49,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+319,ORD-100177,courier,STEADFAST,Steadfast,replaced using client's rule: steadfast -> Steadfast,Cleaned file
+320,ORD-100177,product_sku,SKU-3,SKU-0003,ID written in the usual form,Cleaned file
+321,ord-100178,order_id,ord-100178,ORD-100178,ID written in the usual form,Cleaned file
+321,ord-100178,phone,+8801892742587,01892742587,phone number written as 01XXXXXXXXX,Cleaned file
+321,ord-100178,coupon_code,NA,,null-like value set to blank,Cleaned file
+321,ord-100178,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+321,ord-100178,courier,null,,null-like value set to blank,Cleaned file
+322,ORD-100179,order_date,2025/01/14,2025-01-14,date written as YYYY-MM-DD HH:MM:SS,Review file
+322,ORD-100179,phone,8801783388142,01783388142,phone number written as 01XXXXXXXXX,Review file
+322,ORD-100179,unit_price,"৳3,540",3540,removed commas / currency symbol,Review file
+322,ORD-100179,payment_status,pending,Pending,replaced using client's rule: pending -> Pending,Review file
+323,ORD-100179,city,Dacca,Dhaka,replaced using client's rule: Dacca -> Dhaka,Review file
+323,ORD-100179,delivered_date,2025/01/15,2025-01-15,date written as YYYY-MM-DD,Review file
+324,ORD-100180,sales_rep,Tania Akter  ,Tania Akter,trimmed spaces,Cleaned file
+324,ORD-100180,courier,STEADFAST,Steadfast,replaced using client's rule: steadfast -> Steadfast,Cleaned file
+324,ORD-100180,delivered_date,21/01/2025,2025-01-21,date written as YYYY-MM-DD,Cleaned file
+324,ORD-100180,discount,5 %,108,percent turned into an amount: 5 % of 2150 = 108,Cleaned file
+325,ORD-100181,order_date,20250115,2025-01-15,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+325,ORD-100181,city,SYLHET,Sylhet,replaced using client's rule: sylhet -> Sylhet,Cleaned file
+325,ORD-100181,address," House 102, Road 13, Subhanighat","House 102, Road 13, Subhanighat",trimmed spaces,Cleaned file
+325,ORD-100181,coupon_code,n/a,,null-like value set to blank,Cleaned file
+325,ORD-100181,line_total,Tk510,510,removed commas / currency symbol,Cleaned file
+326,ORD-100182,order_date,15/01/2025 16:52:06,2025-01-15 16:52:06,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+326,ORD-100182,unit_price,"Tk. 3,500.00",3500.00,removed commas / currency symbol,Cleaned file
+326,ORD-100182,shipping_fee,Tk120,120,removed commas / currency symbol,Cleaned file
+326,ORD-100182,remarks,NA,,null-like value set to blank,Cleaned file
+327,ORD-100183,channel, Daraz ,Daraz,trimmed spaces,Cleaned file
+327,ORD-100183,customer_name,SUBRATA PAUL,Subrata Paul,standardised capitalisation / spaces,Cleaned file
+327,ORD-100183,email,N/A,,null-like value set to blank,Cleaned file
+327,ORD-100183,courier,Daraz Ex,Daraz Express,replaced using client's rule: Daraz Ex -> Daraz Express,Cleaned file
+328,ORD-100184,order_date,15/01/2025 18:14:13,2025-01-15 18:14:13,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+328,ORD-100184,channel,website,Website,replaced using client's rule: WEBSITE -> Website,Cleaned file
+328,ORD-100184,phone,+8801386665154,01386665154,phone number written as 01XXXXXXXXX,Cleaned file
+328,ORD-100184,category, FOOTWEAR,Footwear,trimmed spaces; changed to the usual spelling: FOOTWEAR -> Footwear,Cleaned file
+328,ORD-100184,unit_price,Tk3540,3540,removed commas / currency symbol,Cleaned file
+328,ORD-100184,discount,nil,0,empty value replaced by the default (0),Cleaned file
+328,ORD-100184,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+328,ORD-100184,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Cleaned file
+328,ORD-100184,delivered_date,01-18-2025,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+328,ORD-100184,product_sku,,SKU-0035,"code filled in from the product name, using the reference list",Cleaned file
+329,ORD-100185,order_date,45672.770822,2025-01-15 18:29:59,Excel date number written as a date,Cleaned file
+329,ORD-100185,phone,+8801584691202,01584691202,phone number written as 01XXXXXXXXX,Cleaned file
+329,ORD-100185,email,none,,null-like value set to blank,Cleaned file
+329,ORD-100185,discount,-,0,empty value replaced by the default (0),Cleaned file
+329,ORD-100185,coupon_code,null,,null-like value set to blank,Cleaned file
+329,ORD-100185,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+330,ORD-100186,phone,০১৩৮৮০৯৪০৪৫,01388094045,Bangla digits written as 0-9,Cleaned file
+330,ORD-100186,shipping_fee,১২০,120,Bangla digits written as 0-9,Cleaned file
+330,ORD-100186,delivered_date,20250121,2025-01-21,date written as YYYY-MM-DD,Cleaned file
+330,ORD-100186,category,Women's wear,Women's Wear,changed to the usual spelling: Women's wear -> Women's Wear,Cleaned file
+331,ORD-100187,order_date,15/01/2025 20:58:39,2025-01-15 20:58:39,date written as YYYY-MM-DD HH:MM:SS,Review file
+331,ORD-100187,line_total,Tk. 450.00,450.00,removed commas / currency symbol,Review file
+331,ORD-100187,payment_status, Paid,Paid,trimmed spaces,Review file
+331,ORD-100187,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Review file
+332,ORD-100187,order_date,15-Jan-25,2025-01-15,date written as YYYY-MM-DD HH:MM:SS,Review file
+332,ORD-100187,email,--,,null-like value set to blank,Review file
+332,ORD-100187,city,Dhaka City,Dhaka,replaced using client's rule: Dhaka City -> Dhaka,Review file
+332,ORD-100187,unit_price,#N/A,3540,null-like value set to blank; empty value filled in from the reference list,Review file
+333,ORD-100187,phone,8801313683377,01313683377,phone number written as 01XXXXXXXXX,Review file
+333,ORD-100187,email,--,,null-like value set to blank,Review file
+333,ORD-100187,category, kitchenware,Kitchenware,trimmed spaces; changed to the usual spelling: kitchenware -> Kitchenware,Review file
+333,ORD-100187,discount,৳0,0,removed commas / currency symbol,Review file
+334,ORD-100187,order_date,15-Jan-25,2025-01-15,date written as YYYY-MM-DD HH:MM:SS,Review file
+334,ORD-100187,customer_name,KHALED REZA,Khaled Reza,standardised capitalisation / spaces,Review file
+334,ORD-100187,discount,-,0,empty value replaced by the default (0),Review file
+334,ORD-100187,coupon_code,NA,,null-like value set to blank,Review file
+334,ORD-100187,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+334,ORD-100187,delivered_date,17-Jan-25,2025-01-17,date written as YYYY-MM-DD,Review file
+334,ORD-100187,remarks,-,,null-like value set to blank,Review file
+334,ORD-100187,product_name,kolhapuri chappal flat,Kolhapuri Chappal Flat,changed to the usual spelling: kolhapuri chappal flat -> Kolhapuri Chappal Flat,Review file
+335,ORD-100188,order_date,45672.877130,2025-01-15 21:03:04,Excel date number written as a date,Review file
+335,ORD-100188,sales_rep, Shirin Sultana ,Shirin Sultana,trimmed spaces,Review file
+335,ORD-100188,customer_name, Barsha  Bose ,Barsha Bose,standardised capitalisation / spaces,Review file
+335,ORD-100188,product_name,Jamdani Style Saree  ,Jamdani Style Saree,trimmed spaces,Review file
+335,ORD-100188,delivered_date,18/01/2025,2025-01-18,date written as YYYY-MM-DD,Review file
+336,ORD-100189,order_status,Completed,Delivered,replaced using client's rule: Completed -> Delivered,Review file
+336,ORD-100189,phone,০১৪১৬৯৫১৬২৩,01416951623,Bangla digits written as 0-9,Review file
+336,ORD-100189,email,RUBINA.SABUJ756@YAHOO.COM,rubina.sabuj756@yahoo.com,converted to lowercase,Review file
+336,ORD-100189,delivered_date,45675,2025-01-18,Excel date number written as a date,Review file
+337,ORD-100189,order_id,ORD-100189 ,ORD-100189,trimmed spaces,Review file
+337,ORD-100189,category, Bags & Accessories ,Bags & Accessories,trimmed spaces,Review file
+337,ORD-100189,discount,-,0,empty value replaced by the default (0),Review file
+337,ORD-100189,delivered_date,45675,2025-01-18,Excel date number written as a date,Review file
+337,ORD-100189,remarks,--,,null-like value set to blank,Review file
+338,ORD-100190,order_date,2025/01/15,2025-01-15,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+338,ORD-100190,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+338,ORD-100190,city,mymensingh,Mymensingh,replaced using client's rule: mymensingh -> Mymensingh,Cleaned file
+339,ORD-100191,order_date,"Jan 15, 2025 21:47:01",2025-01-15 21:47:01,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+339,ORD-100191,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+339,ORD-100191,delivered_date,17-Jan-25,2025-01-17,date written as YYYY-MM-DD,Cleaned file
+340,ORD-100191,order_date,45672.907650,2025-01-15 21:47:01,Excel date number written as a date,Review file
+340,ORD-100191,customer_name,LIMA TRIPURA,Lima Tripura,standardised capitalisation / spaces,Review file
+340,ORD-100191,discount,,0,empty value replaced by the default (0),Review file
+340,ORD-100191,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Review file
+340,ORD-100191,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Review file
+341,ORD-100192,order_date,15-Jan-25,2025-01-15,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+341,ORD-100192,phone,8801445250757,01445250757,phone number written as 01XXXXXXXXX,Cleaned file
+342,ORD-100193,order_date,2025/01/15,2025-01-15,date written as YYYY-MM-DD HH:MM:SS,Review file
+342,ORD-100193,product_sku,SKU 0106,SKU-0106,ID written in the usual form,Review file
+342,ORD-100193,discount,nil,0,empty value replaced by the default (0),Review file
+342,ORD-100193,delivered_date,17/01/2025,2025-01-17,date written as YYYY-MM-DD,Review file
+343,ORD-100194,product_sku, SKU-0035,SKU-0035,trimmed spaces,Review file
+343,ORD-100194,coupon_code,N/A,,null-like value set to blank,Review file
+343,ORD-100194,category,FOOTWEAR,Footwear,changed to the usual spelling: FOOTWEAR -> Footwear,Review file
+344,ORD-100194,order_date,2025/01/15,2025-01-15,date written as YYYY-MM-DD HH:MM:SS,Review file
+344,ORD-100194,discount,-,0,empty value replaced by the default (0),Review file
+344,ORD-100194,shipping_fee,৳0,0,removed commas / currency symbol,Review file
+345,ORD-100195,product_sku,SKU-19,SKU-0019,ID written in the usual form,Cleaned file
+345,ORD-100195,discount,৳0,0,removed commas / currency symbol,Cleaned file
+345,ORD-100195,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+345,ORD-100195,delivered_date,18/01/2025,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+346,ORD-100195,order_date,"16 Jan 2025, 11:18:48 AM",2025-01-16 11:18:48,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+346,ORD-100195,sales_rep, Shirin Sultana,Shirin Sultana,trimmed spaces,Cleaned file
+346,ORD-100195,product_sku,sku-0043,SKU-0043,ID written in the usual form,Cleaned file
+346,ORD-100195,delivered_date,01-18-2025,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+346,ORD-100195,category,footwear,Footwear,changed to the usual spelling: footwear -> Footwear,Cleaned file
+347,ORD-100195,address," House 96, Road 15, Khilgaon","House 96, Road 15, Khilgaon",trimmed spaces,Cleaned file
+347,ORD-100195,line_total,"Tk. 3,540.00",3540.00,removed commas / currency symbol,Cleaned file
+347,ORD-100195,payment_method,Cash on Delivery,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+347,ORD-100195,delivered_date,45675,2025-01-18,Excel date number written as a date,Cleaned file
+348,ORD-100196,channel,WEBSITE,Website,replaced using client's rule: WEBSITE -> Website,Cleaned file
+348,ORD-100196,city,KHULNA,Khulna,replaced using client's rule: khulna -> Khulna,Cleaned file
+348,ORD-100196,payment_method,Bikash,bKash,replaced using client's rule: Bikash -> bKash,Cleaned file
+348,ORD-100196,delivered_date,20-Jan-25,2025-01-20,date written as YYYY-MM-DD,Cleaned file
+349,ORD-100196,order_status,Completed,Delivered,replaced using client's rule: Completed -> Delivered,Cleaned file
+349,ORD-100196,city,khulna,Khulna,replaced using client's rule: khulna -> Khulna,Cleaned file
+349,ORD-100196,payment_method,BKASH,bKash,replaced using client's rule: bkash -> bKash,Cleaned file
+349,ORD-100196,courier,redx,RedX,replaced using client's rule: redx -> RedX,Cleaned file
+349,ORD-100196,remarks,--,,null-like value set to blank,Cleaned file
+350,ORD-100197,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
+350,ORD-100197,discount,,0,empty value replaced by the default (0),Cleaned file
+350,ORD-100197,delivered_date,19/01/2025,2025-01-19,date written as YYYY-MM-DD,Cleaned file
+350,ORD-100197,product_name,Rice Cooker Mini.,Rice Cooker Mini,changed to the usual spelling: Rice Cooker Mini. -> Rice Cooker Mini,Cleaned file
+351,ORD-100197,order_date,"Jan 16, 2025 13:19:26",2025-01-16 13:19:26,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+351,ORD-100197,city,Dhaka City,Dhaka,replaced using client's rule: Dhaka City -> Dhaka,Cleaned file
+351,ORD-100197,coupon_code,NA,,null-like value set to blank,Cleaned file
+351,ORD-100197,line_total,1.6k,1600,1.5k written as 1500,Cleaned file
+351,ORD-100197,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+351,ORD-100197,category,women wear,Women's Wear,changed to the usual spelling: women wear -> Women's Wear,Cleaned file
+352,ORD-100198,coupon_code,NA,,null-like value set to blank,Cleaned file
+352,ORD-100198,line_total,২০৫০,2050,Bangla digits written as 0-9,Cleaned file
+352,ORD-100198,payment_method,Debit/Credit Card,Card,replaced using client's rule: Debit/Credit Card -> Card,Cleaned file
+352,ORD-100198,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+353,ORD-100199,order_date,"Jan 16, 2025 14:52:07",2025-01-16 14:52:07,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+353,ORD-100199,customer_name,nahid mia,Nahid Mia,standardised capitalisation / spaces,Cleaned file
+353,ORD-100199,category, Electronics Accessories ,Electronics Accessories,trimmed spaces,Cleaned file
+353,ORD-100199,remarks,NULL,,null-like value set to blank,Cleaned file
+354,ORD-100200,order_date,"Jan 16, 2025 18:48:37",2025-01-16 18:48:37,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+354,ORD-100200,sales_rep,-,,null-like value set to blank,Cleaned file
+354,ORD-100200,phone,8801535875681,01535875681,phone number written as 01XXXXXXXXX,Cleaned file
+354,ORD-100200,courier,DARAZ EXPRESS,Daraz Express,replaced using client's rule: daraz express -> Daraz Express,Cleaned file
+354,ORD-100200,category,Womens Wear,Women's Wear,changed to the usual spelling: Womens Wear -> Women's Wear,Cleaned file
+355,ord-100201,order_id,ord-100201,ORD-100201,ID written in the usual form,Review file
+355,ord-100201,order_date,2025/01/16,2025-01-16,date written as YYYY-MM-DD HH:MM:SS,Review file
+355,ord-100201,customer_name,AHSAN BHUYAN,Ahsan Bhuyan,standardised capitalisation / spaces,Review file
+355,ord-100201,delivered_date,17-Jan-25,2025-01-17,date written as YYYY-MM-DD,Review file
+356,ORD-100202,order_date,20250116,2025-01-16,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+356,ORD-100202,product_sku,SKU0062,SKU-0062,ID written in the usual form,Cleaned file
+356,ORD-100202,line_total,"BDT 2,050",2050,removed commas / currency symbol,Cleaned file
+356,ORD-100202,category,Home Décor,Home Decor,changed to the usual spelling: Home Décor -> Home Decor,Cleaned file
+357,ORD-100203,order_date,01-16-2025 07:31:31 PM,2025-01-16 19:31:31,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+357,ORD-100203,email,n/a,,null-like value set to blank,Cleaned file
+357,ORD-100203,city,KHULNA,Khulna,replaced using client's rule: khulna -> Khulna,Cleaned file
+357,ORD-100203,line_total,3660/-,3660,removed commas / currency symbol,Cleaned file
+357,ORD-100203,courier,Steadfast Courier,Steadfast,replaced using client's rule: Steadfast Courier -> Steadfast,Cleaned file
+358,ORD-100204,phone,+8801471001484,01471001484,phone number written as 01XXXXXXXXX,Review file
+358,ORD-100204,email,NULL,,null-like value set to blank,Review file
+358,ORD-100204,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Review file
+358,ORD-100204,remarks,-,,null-like value set to blank,Review file
+359,ORD-100205,order_status,Completed,Delivered,replaced using client's rule: Completed -> Delivered,Cleaned file
+359,ORD-100205,customer_name,  Dipu  Bhuiyan,Dipu Bhuiyan,standardised capitalisation / spaces,Cleaned file
+359,ORD-100205,quantity,2.0,2,removed .0,Cleaned file
+359,ORD-100205,courier,REDX,RedX,replaced using client's rule: redx -> RedX,Cleaned file
+359,ORD-100205,category,women wear,Women's Wear,changed to the usual spelling: women wear -> Women's Wear,Cleaned file
+360,ORD-100205,channel,instagram,Instagram,replaced using client's rule: instagram -> Instagram,Cleaned file
+360,ORD-100205,unit_price,390/-,390,removed commas / currency symbol,Cleaned file
+360,ORD-100205,delivered_date,2025/01/21,2025-01-21,date written as YYYY-MM-DD,Cleaned file
+361,ORD-100206,city,CHATTOGRAM,Chattogram,replaced using client's rule: chattogram -> Chattogram,Review file
+361,ORD-100206,category, Kitchen ware ,Kitchenware,trimmed spaces; changed to the usual spelling: Kitchen ware -> Kitchenware,Review file
+361,ORD-100206,courier,Steadfast Courier,Steadfast,replaced using client's rule: Steadfast Courier -> Steadfast,Review file
+362,ORD-100207,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Review file
+362,ORD-100207,city,Sylet,Sylhet,replaced using client's rule: Sylet -> Sylhet,Review file
+362,ORD-100207,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+363,ORD-100207,order_date,16-Jan-25,2025-01-16,date written as YYYY-MM-DD HH:MM:SS,Review file
+363,ORD-100207,city,sylhet,Sylhet,replaced using client's rule: sylhet -> Sylhet,Review file
+363,ORD-100207,coupon_code,NA,,null-like value set to blank,Review file
+364,ORD-100208,product_sku,SKU0116,SKU-0116,ID written in the usual form,Review file
+364,ORD-100208,shipping_fee,Tk90,90,removed commas / currency symbol,Review file
+364,ORD-100208,courier,  Steadfast,Steadfast,trimmed spaces,Review file
+364,ORD-100208,delivered_date,18/01/2025,2025-01-18,date written as YYYY-MM-DD,Review file
+364,ORD-100208,product_name,LED Ring Light.,LED Ring Light,changed to the usual spelling: LED Ring Light. -> LED Ring Light,Review file
+364,ORD-100208,category,electronics accessories,Electronics Accessories,changed to the usual spelling: electronics accessories -> Electronics Accessories,Review file
+365,ORD-100209,order_date,"Jan 16, 2025 21:08:48",2025-01-16 21:08:48,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+365,ORD-100209,channel,instagram,Instagram,replaced using client's rule: instagram -> Instagram,Cleaned file
+365,ORD-100209,customer_name,  Md.   Rashed Bari ,Md. Rashed Bari,standardised capitalisation / spaces,Cleaned file
+365,ORD-100209,city,Ctg,Chattogram,replaced using client's rule: Ctg -> Chattogram,Cleaned file
+365,ORD-100209,discount,nil,0,empty value replaced by the default (0),Cleaned file
+365,ORD-100209,coupon_code,none,,null-like value set to blank,Cleaned file
+365,ORD-100209,shipping_fee,BDT 120,120,removed commas / currency symbol,Cleaned file
+365,ORD-100209,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+366,ORD-100210,order_date,16/01/2025 22:00:28,2025-01-16 22:00:28,date written as YYYY-MM-DD HH:MM:SS,Review file
+366,ORD-100210,phone,1505363655,01505363655,phone number written as 01XXXXXXXXX,Review file
+366,ORD-100210,discount,৳0,0,removed commas / currency symbol,Review file
+366,ORD-100210,coupon_code,null,,null-like value set to blank,Review file
+366,ORD-100210,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Review file
+366,ORD-100210,category,Home decor,Home Decor,changed to the usual spelling: Home decor -> Home Decor,Review file
+367,ORD-100211,order_date,"16 Jan 2025, 10:35:45 PM",2025-01-16 22:35:45,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+367,ORD-100211,channel,FB,Facebook,replaced using client's rule: FB -> Facebook,Cleaned file
+367,ORD-100211,phone,8801725942238,01725942238,phone number written as 01XXXXXXXXX,Cleaned file
+368,ord-100212,order_id,ord-100212,ORD-100212,ID written in the usual form,Cleaned file
+368,ord-100212,unit_price,Tk. 390.00,390.00,removed commas / currency symbol,Cleaned file
+368,ord-100212,shipping_fee,BDT 60,60,removed commas / currency symbol,Cleaned file
+368,ord-100212,delivered_date,20250118,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+368,ord-100212,remarks,null,,null-like value set to blank,Cleaned file
+369,ORD-100212,customer_name,  Sanjida  Mandal,Sanjida Mandal,standardised capitalisation / spaces,Cleaned file
+369,ORD-100212,unit_price,1.89k,1890,1.5k written as 1500,Cleaned file
+370,ORD-100212,order_date,16-Jan-25,2025-01-16,date written as YYYY-MM-DD HH:MM:SS,Review file
+370,ORD-100212,customer_name,SANJIDA MANDAL,Sanjida Mandal,standardised capitalisation / spaces,Review file
+370,ORD-100212,phone,01828426315.0,01828426315,phone number written as 01XXXXXXXXX,Review file
+370,ORD-100212,city,Dacca,Dhaka,replaced using client's rule: Dacca -> Dhaka,Review file
+370,ORD-100212,courier,Pathao Courier,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Review file
+371,ORD-100213,order_date,01-17-2025 12:18:24 PM,2025-01-17 12:18:24,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+371,ORD-100213,unit_price,"BDT 3,540",3540,removed commas / currency symbol,Cleaned file
+372,ORD-100214,city,Dhaka City,Dhaka,replaced using client's rule: Dhaka City -> Dhaka,Cleaned file
+372,ORD-100214,product_sku,sku-0069,SKU-0069,ID written in the usual form,Cleaned file
+372,ORD-100214,payment_status,Payment Received,Paid,replaced using client's rule: Payment Received -> Paid,Cleaned file
+372,ORD-100214,delivered_date,18/01/2025,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+373,ORD-100215,channel,WhatsApp  ,WhatsApp,trimmed spaces,Cleaned file
+373,ORD-100215,product_name, Ankle Boots Faux. ,Ankle Boots Faux,trimmed spaces; changed to the usual spelling: Ankle Boots Faux. -> Ankle Boots Faux,Cleaned file
+373,ORD-100215,coupon_code,freeship,FREESHIP,converted to uppercase,Cleaned file
+373,ORD-100215,line_total,2200/-,2200,removed commas / currency symbol,Cleaned file
+374,ORD-100216,order_date,2025/01/17,2025-01-17,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+374,ORD-100216,line_total,"2,600",2600,removed commas / currency symbol,Cleaned file
+374,ORD-100216,courier,pathao,Pathao,replaced using client's rule: pathao -> Pathao,Cleaned file
+374,ORD-100216,remarks,N/A,,null-like value set to blank,Cleaned file
+374,ORD-100216,category,Beauty & Personal care,Beauty & Personal Care,changed to the usual spelling: Beauty & Personal care -> Beauty & Personal Care,Cleaned file
+374,ORD-100216,product_sku,,SKU-0103,"code filled in from the product name, using the reference list",Cleaned file
+375,ORD-100216,order_date,2025/01/17,2025-01-17,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+375,ORD-100216,channel,website,Website,replaced using client's rule: WEBSITE -> Website,Cleaned file
+375,ORD-100216,product_name,Knife Block Set ,Knife Block Set,trimmed spaces,Cleaned file
+375,ORD-100216,unit_price,২৯৪০,2940,Bangla digits written as 0-9,Cleaned file
+375,ORD-100216,delivered_date,45679,2025-01-22,Excel date number written as a date,Cleaned file
+376,ORD-100217,order_status,delivered,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
+376,ORD-100217,email,ARPITA.AKHTER656@OUTLOOK.COM,arpita.akhter656@outlook.com,converted to lowercase,Cleaned file
+376,ORD-100217,product_sku,SKU 0013,SKU-0013,ID written in the usual form,Cleaned file
+376,ORD-100217,quantity,1 pcs,1,removed unit text,Cleaned file
+376,ORD-100217,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+376,ORD-100217,remarks, Exchange size if needed ,Exchange size if needed,trimmed spaces,Cleaned file
+377,ORD-100218,order_date,"17 Jan 2025, 5:10:51 PM",2025-01-17 17:10:51,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+377,ORD-100218,coupon_code,N/A,,null-like value set to blank,Cleaned file
+377,ORD-100218,payment_method,bkash,bKash,replaced using client's rule: bkash -> bKash,Cleaned file
+377,ORD-100218,delivered_date,01-19-2025,2025-01-19,date written as YYYY-MM-DD,Cleaned file
+377,ORD-100218,product_name,hair accessory set,Hair Accessory Set,changed to the usual spelling: hair accessory set -> Hair Accessory Set,Cleaned file
+378,ORD-100219,order_date,"Jan 17, 2025 17:22:53",2025-01-17 17:22:53,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+378,ORD-100219,channel,daraz,Daraz,replaced using client's rule: DARAZ -> Daraz,Cleaned file
+378,ORD-100219,email, maliha.dewan674@gmail.com ,maliha.dewan674@gmail.com,trimmed spaces,Cleaned file
+378,ORD-100219,unit_price,800/-,800,removed commas / currency symbol,Cleaned file
+378,ORD-100219,discount,৳0,0,removed commas / currency symbol,Cleaned file
+378,ORD-100219,courier,Daraz Ex,Daraz Express,replaced using client's rule: Daraz Ex -> Daraz Express,Cleaned file
+378,ORD-100219,delivered_date,20250120,2025-01-20,date written as YYYY-MM-DD,Cleaned file
+378,ORD-100219,category,electronics accessories,Electronics Accessories,changed to the usual spelling: electronics accessories -> Electronics Accessories,Cleaned file
+380,ORD-100219,order_date,"Jan 17, 2025 17:22:53",2025-01-17 17:22:53,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+380,ORD-100219,sales_rep,N/A,,null-like value set to blank,Cleaned file
+380,ORD-100219,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+380,ORD-100219,delivered_date,45677,2025-01-20,Excel date number written as a date,Cleaned file
+380,ORD-100219,product_name,,Card Holder Slim,empty value filled in from the reference list,Cleaned file
+381,ORD-100220,customer_name,ROKEYA KHANAM,Rokeya Khanam,standardised capitalisation / spaces,Cleaned file
+381,ORD-100220,quantity,1.0,1,removed .0,Cleaned file
+382,ORD-100220,order_date,17/01/2025 17:39:21,2025-01-17 17:39:21,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+382,ORD-100220,channel,WHATSAPP,WhatsApp,replaced using client's rule: Whatsapp -> WhatsApp,Cleaned file
+382,ORD-100220,phone,০১৪৪৪৩৯৮৮৫৭,01444398857,Bangla digits written as 0-9,Cleaned file
+382,ORD-100220,email,null,,null-like value set to blank,Cleaned file
+382,ORD-100220,city,Dacca,Dhaka,replaced using client's rule: Dacca -> Dhaka,Cleaned file
+382,ORD-100220,payment_method,cod,COD,replaced using client's rule: cod -> COD,Cleaned file
+382,ORD-100220,courier, Pathao,Pathao,trimmed spaces,Cleaned file
+382,ORD-100220,delivered_date,2025/01/18,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+382,ORD-100220,remarks,--,,null-like value set to blank,Cleaned file
+383,ORD-100220,sales_rep, Shirin Sultana ,Shirin Sultana,trimmed spaces,Cleaned file
+383,ORD-100220,phone,+8801444398857,01444398857,phone number written as 01XXXXXXXXX,Cleaned file
+383,ORD-100220,product_sku,sku-0035,SKU-0035,ID written in the usual form,Cleaned file
+383,ORD-100220,payment_method,cod,COD,replaced using client's rule: cod -> COD,Cleaned file
+383,ORD-100220,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Cleaned file
+383,ORD-100220,courier,pathao,Pathao,replaced using client's rule: pathao -> Pathao,Cleaned file
+383,ORD-100220,delivered_date,18/01/2025,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+384,ORD-100221,city,sylhet,Sylhet,replaced using client's rule: sylhet -> Sylhet,Cleaned file
+384,ORD-100221,coupon_code,n/a,,null-like value set to blank,Cleaned file
+385,ORD-100222,city,Narayangang,Narayanganj,replaced using client's rule: Narayangang -> Narayanganj,Review file
+385,ORD-100222,discount,Tk105,105,removed commas / currency symbol,Review file
+385,ORD-100222,payment_status,PAID,Paid,replaced using client's rule: paid -> Paid,Review file
+386,ORD-100222,phone,1693560186,01693560186,phone number written as 01XXXXXXXXX,Review file
+386,ORD-100222,unit_price,1.85k,1850,1.5k written as 1500,Review file
+386,ORD-100222,payment_method,CARD,Card,replaced using client's rule: card -> Card,Review file
+387,ORD-100223,sales_rep,--,,null-like value set to blank,Cleaned file
+387,ORD-100223,coupon_code,none,,null-like value set to blank,Cleaned file
+387,ORD-100223,courier,REDX,RedX,replaced using client's rule: redx -> RedX,Cleaned file
+388,ORD-100223,sales_rep,NULL,,null-like value set to blank,Cleaned file
+388,ORD-100223,customer_name,shapla ara,Shapla Ara,standardised capitalisation / spaces,Cleaned file
+388,ORD-100223,phone,০১৩৯৮৬৪৮৮৩৭,01398648837,Bangla digits written as 0-9,Cleaned file
+388,ORD-100223,email,-,,null-like value set to blank,Cleaned file
+388,ORD-100223,address,"Flat 8B, Pearl Tower, Pahartali ","Flat 8B, Pearl Tower, Pahartali",trimmed spaces,Cleaned file
+388,ORD-100223,product_name,Printed  Shawl Wrap,Printed Shawl Wrap,changed to the usual spelling: Printed  Shawl Wrap -> Printed Shawl Wrap,Cleaned file
+389,ORD-100223,phone,01398648837.0,01398648837,phone number written as 01XXXXXXXXX,Cleaned file
+389,ORD-100223,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file
+390,ORD-100223,sales_rep,NULL,,null-like value set to blank,Review file
+390,ORD-100223,phone,013 9864 8837,01398648837,phone number written as 01XXXXXXXXX,Review file
+390,ORD-100223,email,N/A,,null-like value set to blank,Review file
+390,ORD-100223,coupon_code,-,,null-like value set to blank,Review file
+390,ORD-100223,payment_status,pending,Pending,replaced using client's rule: pending -> Pending,Review file
+390,ORD-100223,courier,redx,RedX,replaced using client's rule: redx -> RedX,Review file
+391,ORD100224,order_id,ORD100224,ORD-100224,ID written in the usual form,Review file
+391,ORD100224,order_date,"Jan 17, 2025 19:21:26",2025-01-17 19:21:26,date written as YYYY-MM-DD HH:MM:SS,Review file
+391,ORD100224,channel,daraz,Daraz,replaced using client's rule: DARAZ -> Daraz,Review file
+391,ORD100224,discount,৳0,0,removed commas / currency symbol,Review file
+391,ORD100224,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Review file
+391,ORD100224,payment_status,paid,Paid,replaced using client's rule: paid -> Paid,Review file
+392,ORD-100224,order_date,2025/01/17,2025-01-17,date written as YYYY-MM-DD HH:MM:SS,Review file
+392,ORD-100224,channel, Daraz ,Daraz,trimmed spaces,Review file
+392,ORD-100224,coupon_code,null,,null-like value set to blank,Review file
+392,ORD-100224,delivered_date,01-21-2025,2025-01-21,date written as YYYY-MM-DD,Review file
+393,ORD-100225,order_date,"Jan 17, 2025 19:33:44",2025-01-17 19:33:44,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+393,ORD-100225,email,NA,,null-like value set to blank,Cleaned file
+393,ORD-100225,city,  Dhaka,Dhaka,trimmed spaces,Cleaned file
+393,ORD-100225,delivered_date,18/01/2025,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+393,ORD-100225,remarks,--,,null-like value set to blank,Cleaned file
+394,ORD-100225,payment_method,cod,COD,replaced using client's rule: cod -> COD,Cleaned file
+394,ORD-100225,delivered_date,18/01/2025,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+394,ORD-100225,discount,5 %,100,percent turned into an amount: 5 % of 2000 = 100,Cleaned file
+395,ORD-100226,phone,01820-404766,01820404766,phone number written as 01XXXXXXXXX,Review file
+395,ORD-100226,coupon_code,none,,null-like value set to blank,Review file
+395,ORD-100226,payment_method,Bikash,bKash,replaced using client's rule: Bikash -> bKash,Review file
+395,ORD-100226,courier,Pathao Courier ,Pathao,replaced using client's rule: Pathao Courier -> Pathao,Review file
+395,ORD-100226,product_name,Wrist Watch Analog.,Wrist Watch Analog,changed to the usual spelling: Wrist Watch Analog. -> Wrist Watch Analog,Review file
+396,ORD-100227,order_date,20250117,2025-01-17,date written as YYYY-MM-DD HH:MM:SS,Review file
+396,ORD-100227,phone,01543-853471,01543853471,phone number written as 01XXXXXXXXX,Review file
+396,ORD-100227,product_sku,sku-0089,SKU-0089,ID written in the usual form,Review file
+396,ORD-100227,payment_method,cod,COD,replaced using client's rule: cod -> COD,Review file
+397,ORD-100228,order_date,"Jan 17, 2025 20:41:12",2025-01-17 20:41:12,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+397,ORD-100228,coupon_code,NA,,null-like value set to blank,Cleaned file
+397,ORD-100228,shipping_fee,৬০,60,Bangla digits written as 0-9,Cleaned file
+397,ORD-100228,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Cleaned file
+397,ORD-100228,remarks,n/a,,null-like value set to blank,Cleaned file
+398,ORD-100229,coupon_code,--,,null-like value set to blank,Cleaned file
+398,ORD-100229,payment_method,bkash,bKash,replaced using client's rule: bkash -> bKash,Cleaned file
+398,ORD-100229,delivered_date,18/01/2025,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+399,ORD-100230,channel,INSTAGRAM,Instagram,replaced using client's rule: instagram -> Instagram,Review file
+399,ORD-100230,email,  rubel.hawlader224@gmail.com,rubel.hawlader224@gmail.com,trimmed spaces,Review file
+399,ORD-100230,address," House 66, Road 27, Kazla ","House 66, Road 27, Kazla",trimmed spaces,Review file
+399,ORD-100230,discount,,0,empty value replaced by the default (0),Review file
+399,ORD-100230,coupon_code,none,,null-like value set to blank,Review file
+399,ORD-100230,delivered_date,20250122,2025-01-22,date written as YYYY-MM-DD,Review file
+400,ORD-100231,order_date,2025/01/17,2025-01-17,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+400,ORD-100231,order_status,Complete,Delivered,replaced using client's rule: Complete -> Delivered,Cleaned file
+400,ORD-100231,customer_name,  Md.   Mithun Hasan,Md. Mithun Hasan,standardised capitalisation / spaces,Cleaned file
+400,ORD-100231,delivered_date,18-Jan-25,2025-01-18,date written as YYYY-MM-DD,Cleaned file
+400,ORD-100231,remarks,-,,null-like value set to blank,Cleaned file
+401,ORD-100232,order_date,17/01/2025 23:55:45,2025-01-17 23:55:45,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
+401,ORD-100232,sales_rep,n/a,,null-like value set to blank,Cleaned file
+401,ORD-100232,email,N/A,,null-like value set to blank,Cleaned file
+401,ORD-100232,payment_method,CASH ON DELIVERY ,COD,replaced using client's rule: Cash on Delivery -> COD,Cleaned file

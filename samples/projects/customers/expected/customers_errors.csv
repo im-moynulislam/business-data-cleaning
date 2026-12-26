@@ -1,0 +1,6 @@
+﻿_source_row,customer_id,customer_name,email,phone,city,order_amount,signup_date,_error_reason
+30,C10031,,shamol.paul@gmail.com,01943 087178,Dhaka,1050,2023-04-11,Missing customer_name
+128,C10135,,rabeya_sultana@gmail.com,01925961858,Rajshahi,2409,18-May-2023,Missing customer_name
+144,C10151,,farhankhan2006@gmail.com,01667835286,Jashore,1509,26/05/2023,Missing customer_name
+147,C10154,   ,khadija_khatun@gmail.com,8801705650445,Chittagong,919,2023-05-29 17:59:58,Missing customer_name; Invalid signup_date
+174,C10182,   ,helal90@gmail.com,017 3690 2949,Chattogram,419,06-11-2023,Missing customer_name

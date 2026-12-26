@@ -1,0 +1,27 @@
+"""Fixes typos in email domains."""
+
+from cleaner.rules.changes import merge_changes
+from cleaner.rules.spelling import closest_key, lev, spelling_key
+
+
+def apply_email_domains(cleaned, original, changes, settings):
+    """gmial.com -> gmail.com, but only for a domain that is 1-2 letters away from one of the client's domains."""
+    cleaned, updates = cleaned.copy(), []
+    for column, spec in settings["columns"].items():
+        domains = spec.get("email_domains")
+        if not domains or column not in cleaned.columns:
+            continue
+        known = {d.strip().lower() for d in domains}
+        keys = {spelling_key(d): d for d in known}
+        for row, value in cleaned[column][cleaned[column] != ""].items():
+            if value.count("@") != 1:
+                continue
+            local, domain = value.split("@")
+            if domain.lower() in known:
+                continue
+            hit = closest_key(spelling_key(domain), keys)
+            if hit is not None and lev(domain.lower(), keys[hit]) <= 2:
+                new = f"{local}@{keys[hit]}"
+                cleaned.at[row, column] = new
+                updates.append((row, column, new, f"email domain corrected: {domain} -> {keys[hit]}"))
+    return cleaned, merge_changes(changes, updates, original)

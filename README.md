@@ -65,7 +65,7 @@ Every automatic change is written to the change log, one line per cell.
 
 A 10,000-line e-commerce order export (24 columns, Bangladeshi context) with dates in many styles, phone variants, discount percentages, Excel errors, wrong totals, contradicting statuses, re-exported orders and test orders.
 
-**Settings for order files** (all optional; a full example is in `samples/client_settings_sales.json`):
+**Settings for order files** (all optional; a full example is in `samples/projects/sales/settings.json`; every setting is listed in `docs/SETTINGS.md`):
 
 | Where | Setting | What it does |
 |---|---|---|
@@ -83,6 +83,26 @@ A 10,000-line e-commerce order export (24 columns, Bangladeshi context) with dat
 | top level | `"checks": [...]` | row rules: `calc` (line total = quantity x price ...), `date_order`, `date_range`, `conditional` (if status is Delivered then courier and delivery date must be filled), `group_same` (lines of one order or one phone must agree; `"all_rows": true` flags every line), `match` (test orders) |
 | top level | `"summary": "orders"` + `"orders": {...}` | adds Sales KPIs, Sales by month / channel / category, Top cities, Top products and Orders by status, from cleaned rows only |
 
+## Project Structure
+
+```
+clean_csv.py        command line          app.py     click form (streamlit)
+src/cleaner/        the program, one module per job (settings, io, rules, checks, reports, pipeline)
+tests/              automated tests, including golden tests on the sample projects
+samples/projects/   customers, inventory, sales: messy input, settings and the expected output
+clients/            one settings file per client
+docs/               SETTINGS.md (every setting) and STRUCTURE.md (how it fits together)
+```
+
+## How to Run
+
+```
+pip install -r requirements.txt
+python -m streamlit run app.py                       # the form
+python clean_csv.py data.csv --client rahim          # command line, uses clients/rahim.json
+pip install -r requirements-dev.txt && python -m pytest -q    # the tests
+```
+
 ## Data Cleaning Workflow
 
 The general processing workflow includes:
@@ -97,7 +117,9 @@ The general processing workflow includes:
 ## Technologies & Tools
 
 - **Python** – Core programming language.
-- **CSV Module** – Reading and writing structured CSV files.
+- **pandas, numpy, openpyxl** – Reading, cleaning and writing CSV and Excel files.
+- **Streamlit** – The click form for non-programmers.
+- **pytest and GitHub Actions** – Automated tests on every push.
 - **File Handling** – Managing input and output files.
 - **Data Validation** – Checking records against defined rules.
 - **Exception Handling** – Handling unexpected processing errors.

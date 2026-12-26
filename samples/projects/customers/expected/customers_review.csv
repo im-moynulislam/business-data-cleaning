@@ -1,0 +1,58 @@
+﻿_source_row,customer_id,customer_name,email,phone,city,order_amount,signup_date,_review_reason
+5,C10035,Adnan Rahman,@gmail.com,01999833604,Cumilla,2609,2023-04-11,Invalid email
+9,C10009,Ayesha Rahman,ayesha90@hotmail.com,01396036640,Dhaka,510,,Missing signup_date
+10,,Mina Eva,mina.eva@gmail.com,01988331377,Tangail,2360,2023-04-06 23:43:10,Missing customer_id; Invalid signup_date
+11,C10011,Arif Uddin,arifuddin@gmail.com,01993959529,Dhaka,2040,,Missing signup_date
+14,C10014,Biplob Chowdhury,biplob86@gmail.com,+8801921464648,Chattogram,519,2023-04-06 21:10:29,Invalid signup_date
+26,C10026,তানিয়া আক্তার,,01719214624,Rangpur,4980,2023-04-10,Missing email
+37,C10038,Belal Islam,,+8801786456112,Sylhet,2458,2023-04-12,Missing email
+43,C10080,Habiba Akter,,01709001709,Narayanganj,1069,2023-04-22,Missing email
+45,C10046,Anika Islam,anika_islam@gmail.com,01877941284,Narayanganj,unknown,2023-04-13,Invalid order_amount
+46,C10047,Rima Nodi,,01760315312,Dhaka,1350,2023-04-13,Missing email
+50,C10051,Abdullah Rahman Rubel,person@,01739362601,Narayanganj,455.70,2023-04-13,Invalid email
+58,C10059,Afsana Begum,,01887972782,Cumilla,3380,2023-04-15,Missing email
+76,C10078,Tasnim Begum,begum.tasnim@gmail.com,01748939913,Chattogram,2060,2023-04-21,"Duplicate email, found on rows 76, 248"
+77,C10079,Moni Ritu,,01969271778,Dhaka,5679,2023-04-22,Missing email
+80,C10082,Rezaul Ahmed Chowdhury,rezaul39@outlook.com,01642476674,Dhaka,2350,,Missing signup_date
+83,C10087,Atik Islam,name.example.com,01790927455,,3100,2023-04-25,Invalid email
+89,C10094,Abdul Ali,abdulali@gmail.com,01635380250,Dhaka,510,31/02/2023,Invalid signup_date
+90,C10096,Farhan Hossain Rahman,farhan_rahman@gmail.com,01887595210,Khulna,919,2023-04-26 16:27:22,Invalid signup_date
+91,C10097,Ismail,,01372209220,Dhaka,2050,2023-04-27,Missing email
+93,C10054,Mahmuda Rahman,,01842973429,Rangpur,839,2023-04-14,Missing email
+95,C10101,Shohag Khan,shohagkhan@gmail,01762243292,Narayanganj,2110,2023-04-28,Invalid email
+102,C10108,Shabnam Sheikh,shabnam.sheikh23@gmail.com,,Chattogram,-2009.00,2023-05-01,"Negative amount, possible refund"
+105,C10111,Nabila Nahar Popy,,01926349512,Dhaka,5229,,Missing email; Missing signup_date
+106,C10113,Ritu Hossain,,1632911140,Dhaka,859,2023-05-06,Missing email
+121,C10128,Tuli Nahar,tnahar@gmail.com,01706173638,Dhaka,free,2023-05-14,Invalid order_amount
+126,C10133,Md. Delwar Hossain,delwar34@gmail.com,01764263200,Cumilla,,2023-05-16,Missing order_amount
+132,C10139,Emon Munshi,emon. munshi@gmail.com,01755840908,Dhaka,4188,2023-05-20,Invalid email
+136,C10143,Farhana Afrin Eva,,0177912393,Dhaka,1634.85,2023-05-21,Missing email
+142,C10149,Shikha Biswas,shikhabiswas@gmail.com,,Chattogram,2850,2023-05-25 18:15:03,Invalid signup_date
+146,C10153,Kabir Ahmed,kabir.ahmed@gmail.com,01863586295,Mymensingh,7090,2023-05-28 20:02:07,Invalid signup_date
+149,C10156,Joya Begum,,01315782223,Banani,2550,2023-05-29,Missing email
+151,C10158,Kakoli Ferdous Popy,kakoli.popy72@gmail.com,,Rajshahi,389,2023-05-29 17:32:33,Invalid signup_date
+153,C10160,Mizan Islam Sumon,mizan.sumon33@gmail.com,01860411732,Sylhet,1803.90,2023-05-31 23:27:10,Invalid signup_date
+156,C10163,মেহেদী হাসান,,,Dhaka,1417.50,2023-05-31,Missing email
+162,C10169,Farhan Uddin Haque,,01672029313,Narayanganj,1641,2023-06-03,Missing email
+170,C10177,Rubel Mia Shuvo,rubel.shuvo81@gmail.com,01844686881,Rangpur,,2023-06-09,Missing order_amount
+175,C10183,Bithi Hossain,bithihossain@gmail.com,01551220376,Dhaka,,2023-06-11,Missing order_amount
+181,,Sagor Islam Nabil,,01611214776,Rajshahi,1210,2023-06-15,Missing customer_id; Missing email
+198,C10207,Rafi Ahmed Talukder,,01734288802,Dhaka,1050,2023-06-24,Missing email
+201,C10210,Abu Islam,,,Rangpur,5400,2023-06-25,Missing email
+209,C10218,Nadia Islam,,01661894908,Rajshahi,1210,2023-06-27,Missing email
+212,C10221,Jubayer Majumder,,01591195109,Dhaka,9810,2023-06-28,Missing email
+220,C10230,Ritu,ritu21@icloud.com,01727620192,Dhaka,,2023-07-01,Missing order_amount
+228,C10238,Mohammad Shariful Karim,,01960696831,Dhaka,1699,2023-07-08,Missing email
+234,C10244,তাসনিম জাহান,,01836785562,Gazipur,2049,2023-07-14,Missing email
+237,C10247,Arafat Khan,,01715027608,Cumilla,770,2023-07-15,Missing email
+248,C10258,Tasnim Begum,begum.tasnim@gmail.com,01748939913,Chattogram,469,2023-07-17,"Duplicate email, found on rows 76, 248"
+250,C10260,Lipi Roy,,01909013634,Dhaka,30870,2023-07-18,Missing email
+254,C10264,Kheya Das,,01384667745,Cox's Bazar,5229,2023-07-20,Missing email
+259,C10270,Lubna Begum,,01903783393,Dhaka,409,2023-07-22,Missing email
+274,C10304,Mithila Ruma,,01897751645,Dhaka,2350,2023-08-07,Missing email
+281,C10292,Mominul Sheikh,mominul.sheikh@gmail.com,01673273895,Sylhet,,"Aug 3, 2023",Missing order_amount; Invalid signup_date
+282,C10293,Liton Rahman,rahman.liton@nexusbd.com,01791582468,Dhaka,5270,not-a-date,Invalid signup_date
+286,C10297,Anjali Ghosh,anjali73@gmail.com,01563011159,Dhaka,-4450,2023-08-04,"Negative amount, possible refund"
+293,C10285,Shabnam,shabnam_bd@gmail.com,01890390843,Rangpur,unknown,2023-07-30,Invalid order_amount
+298,C10309,Adnan Rahman Mamun,adnan137@@gmail.com,01915101796,Dhaka,1350,2023-08-09,Invalid email
+299,C10310,Nusrat Yasmin,nusrat150@gmail.com,,Dhaka,,2023-08-09,Missing order_amount

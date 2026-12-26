@@ -1,0 +1,2 @@
+﻿Client,Rows Read,Cleaned Records,Needs Review,Rejected Records,Flagged Records,Automatic Fixes,Flagged Records Means,Products,Total Quantity,Estimated Stock Value,Products To Restock,Restocking Note
+inventory,300,278,22,0,36,370,"Records with at least one validation problem (review, rejected or flagged)",57,33229.0,5959939.4,0,This report is not a verified physical stock count. Confirm stock before ordering.

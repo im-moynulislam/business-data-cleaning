@@ -1,0 +1,54 @@
+{
+  "columns": {
+    "customer_id": {
+      "missing": "review",
+      "duplicate": "review",
+      "compare": "exact"
+    },
+    "customer_name": {
+      "case": "title",
+      "missing": "reject"
+    },
+    "email": {
+      "type": "email",
+      "case": "lower",
+      "missing": "review",
+      "invalid": "review",
+      "duplicate": "review"
+    },
+    "phone": {
+      "phone": true
+    },
+    "city": {
+      "case": "title",
+      "replace": {
+        "Chittagong": "Chattogram",
+        "Chattagram": "Chattogram",
+        "Ctg": "Chattogram",
+        "Comilla": "Cumilla",
+        "Barisal": "Barishal",
+        "Jessore": "Jashore",
+        "Bogra": "Bogura",
+        "Mymensing": "Mymensingh"
+      }
+    },
+    "order_amount": {
+      "type": "number",
+      "missing": "review",
+      "invalid": "review",
+      "negative": "review",
+      "negative_note": "Negative amount, possible refund"
+    },
+    "signup_date": {
+      "type": "date",
+      "standardise": true,
+      "missing": "review",
+      "invalid": "review",
+      "date_formats": [
+        "%d/%m/%Y",
+        "%m-%d-%Y",
+        "%d-%b-%Y"
+      ]
+    }
+  }
+}
