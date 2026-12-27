@@ -49,6 +49,18 @@ def test_every_reference_setting_the_code_reads_is_documented():
     assert not found - set(schema.REFERENCE_KEYS), sorted(found - set(schema.REFERENCE_KEYS))
 
 
+def test_every_read_setting_the_code_reads_is_documented():
+    found = read_keys("options", only="io/readers.py") | read_keys("options", only="io/sniff.py")
+    assert found, "the test no longer finds the read settings: update it"
+    assert not found - set(schema.READ_KEYS), sorted(found - set(schema.READ_KEYS))
+
+
+def test_every_duplicate_group_setting_the_code_reads_is_documented():
+    for variable, only in (("group", "checks/validate.py"), ("fuzzy", "checks/validate.py"), ("group", "settings/validate.py")):
+        found = read_keys(variable, only=only)
+        assert not found - set(schema.DUPLICATE_KEYS), sorted(found - set(schema.DUPLICATE_KEYS))
+
+
 def sample_settings():
     return sorted((ROOT / "samples").rglob("settings.json")) + sorted((ROOT / "clients").glob("example_*.json"))
 

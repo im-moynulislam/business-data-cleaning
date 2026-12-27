@@ -83,6 +83,23 @@ A 10,000-line e-commerce order export (24 columns, Bangladeshi context) with dat
 | top level | `"checks": [...]` | row rules: `calc` (line total = quantity x price ...), `date_order`, `date_range`, `conditional` (if status is Delivered then courier and delivery date must be filled), `group_same` (lines of one order or one phone must agree; `"all_rows": true` flags every line), `match` (test orders) |
 | top level | `"summary": "orders"` + `"orders": {...}` | adds Sales KPIs, Sales by month / channel / category, Top cities, Top products and Orders by status, from cleaned rows only |
 
+## Real-world files it can handle
+
+| Problem in the client's file | What the program does |
+|---|---|
+| Semicolon, tab or pipe instead of comma; UTF-16, Windows-1252 text | Detected automatically and reported in the notes |
+| Title lines above the table, a `Total` row at the bottom, merged cells, two-line headers | `"read": {"header_row": "auto", "drop_total_rows": true}` (merged cells are filled automatically) |
+| Several Excel sheets, JSON / JSONL, a SQLite table | `--sheet all` stacks the sheets; `.json`, `.jsonl` and `.db` files are read directly |
+| One file per month or branch | `--also feb.csv --also mar.csv` stacks them and adds `_source_file` and `_file_row` |
+| 03/04/2025: day first or month first? | `"date_order": "auto"` decides from the column (a 25 can only be a day) and says when it cannot know |
+| Hidden characters, smart quotes, full-width digits, garbled text (`Ã©`, `à¦¬`) | `"unicode_cleanup": true`, `"read": {"fix_mojibake": true}` |
+| The same person written differently ("Md. Rahim Uddin" / "Rahim Uddinn") | `"duplicate_groups": [{"columns": ["name"], "similar": 0.85, "same_any": ["phone", "email"]}]` |
+| District and division hidden in an address, first name inside a full name | `"derive"` rules (`bd_location`, `split`, `extract`, `concat`, `date_parts`) |
+| A new client file nobody has looked at yet | `python clean_csv.py file.csv --profile` writes a problem report and a first settings file |
+
+Every setting is listed in `docs/SETTINGS.md`. A typo in a setting name is reported with a suggestion.
+Practice file: `samples/projects/contacts/`.
+
 ## Project Structure
 
 ```

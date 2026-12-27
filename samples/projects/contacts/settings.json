@@ -1,0 +1,24 @@
+{
+  "read": {"header_row": "auto", "drop_total_rows": true},
+  "unicode_cleanup": true,
+  "columns": {
+    "full_name": {"case": "title", "missing": "reject"},
+    "email": {"aliases": ["E-mail"], "type": "email", "case": "lower", "missing": "flag", "invalid": "review", "duplicate": "review"},
+    "phone": {"aliases": ["Mobile"], "phone": "bd", "missing": "flag", "invalid": "review"},
+    "address": {"missing": "flag"},
+    "company": {},
+    "signed_up": {"type": "date", "standardise": true, "date_order": "auto", "missing": "flag", "invalid": "review"},
+    "first_name": {"case": "title"},
+    "district": {"missing": "flag"},
+    "division": {},
+    "signed_up_month_name": {}
+  },
+  "derive": [
+    {"type": "split", "column": "first_name", "from": "full_name", "part": 1},
+    {"type": "bd_location", "from": "address", "district": "district", "division": "division"},
+    {"type": "date_parts", "from": "signed_up", "parts": ["month_name"]}
+  ],
+  "duplicate_groups": [
+    {"columns": ["full_name"], "similar": 0.85, "same_any": ["phone", "email"], "action": "review"}
+  ]
+}

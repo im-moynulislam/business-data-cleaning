@@ -33,14 +33,128 @@ def check_settings(settings):
     for group in settings.get("duplicate_groups", []):
         if group.get("action", "flag") not in ACTIONS:
             raise CleanerError(f"duplicate_groups: action must be one of {ACTIONS}")
-        unknown = [c for c in group["columns"] if c not in columns]
+        similar = group.get("similar")
+        if similar is not None and (isinstance(similar, bool) or not isinstance(similar, (int, float))
+                                    or not 0.5 <= similar <= 1):
+            raise CleanerError('duplicate_groups: "similar" must be a number from 0.5 to 1, e.g. 0.9.')
+        for key in ("same", "same_any", "ignore_words"):
+            if key in group and not (isinstance(group[key], list) and all(isinstance(v, str) for v in group[key])):
+                raise CleanerError(f'duplicate_groups: "{key}" must be a list.')
+        if ("same" in group or "same_any" in group or "ignore_words" in group) and not similar:
+            raise CleanerError('duplicate_groups: "same", "same_any" and "ignore_words" are used together with "similar".')
+        unknown = [c for c in group["columns"] + group.get("same", []) + group.get("same_any", []) if c not in columns]
         if unknown:
             raise CleanerError(f'duplicate_groups uses {unknown}, which is not listed under "columns".')
     if settings.get("summary") not in (None, "sales", "orders"):
         raise CleanerError('summary must be "sales", "orders" or left out.')
+    for key in ("unicode_cleanup", "excel_report"):
+        if key in settings and not isinstance(settings[key], bool):
+            raise CleanerError(f"{key} must be true or false.")
+    check_read_settings(settings.get("read"))
+    check_derive_settings(settings)
     check_order_settings(settings)
     check_orders_report_settings(settings)
     check_inventory_settings(settings)
+
+
+def check_read_settings(options):
+    if options is None:
+        return
+    if not isinstance(options, dict):
+        raise CleanerError('"read" must be an object such as {"header_row": "auto"}.')
+    header = options.get("header_row", 1)
+    if header != "auto" and not (isinstance(header, int) and not isinstance(header, bool) and header >= 1):
+        raise CleanerError('read: header_row must be "auto" or a row number (1 or more).')
+    rows = options.get("header_rows", 1)
+    if isinstance(rows, bool) or not isinstance(rows, int) or not 1 <= rows <= 4:
+        raise CleanerError("read: header_rows must be a number from 1 to 4.")
+    delimiter = options.get("delimiter", "auto")
+    if delimiter not in ("auto", "comma", "semicolon", "tab", "pipe", ",", ";", "\t", "|"):
+        raise CleanerError('read: delimiter must be auto, comma, semicolon, tab or pipe.')
+    for key in ("fill_merged", "drop_total_rows", "fix_mojibake"):
+        if key in options and not isinstance(options[key], bool):
+            raise CleanerError(f"read: {key} must be true or false.")
+    for key in ("encoding", "sheet"):
+        if key in options and not isinstance(options[key], str):
+            raise CleanerError(f"read: {key} must be text.")
+
+
+DERIVE_FIELDS = {
+    "split": ["type", "column", "from", "separator", "part"],
+    "extract": ["type", "column", "from", "pattern", "group"],
+    "concat": ["type", "column", "from", "separator"],
+    "bd_location": ["type", "from", "district", "division"],
+    "date_parts": ["type", "from", "parts"],
+}
+
+
+def check_derive_settings(settings):
+    rules = settings.get("derive")
+    if rules is None:
+        return
+    if not isinstance(rules, list):
+        raise CleanerError('"derive" must be a list of rules.')
+    columns = settings["columns"]
+    made = []
+    for number, rule in enumerate(rules, 1):
+        where = f"derive, rule {number}"
+        if not isinstance(rule, dict) or rule.get("type") not in DERIVE_FIELDS:
+            raise CleanerError(f"{where}: type must be one of {list(DERIVE_FIELDS)}")
+        kind = rule["type"]
+        extra = sorted(set(rule) - set(DERIVE_FIELDS[kind]))
+        if extra:
+            raise CleanerError(f"{where}: {extra} is not a setting of {kind}. Allowed: {DERIVE_FIELDS[kind]}")
+        if "from" not in rule or (kind != "bd_location" and kind != "date_parts" and "column" not in rule):
+            raise CleanerError(f'{where}: "from" and "column" are needed.')
+        sources = rule["from"] if kind == "concat" else [rule["from"]]
+        if kind == "concat" and not (isinstance(rule["from"], list) and rule["from"]):
+            raise CleanerError(f'{where}: "from" must be a list of columns.')
+        for source in sources:
+            if source not in columns and source not in made:
+                raise CleanerError(f'{where}: "{source}" is not listed under "columns" (or made by an earlier rule).')
+        if kind == "extract":
+            try:
+                re.compile(rule.get("pattern", ""))
+            except re.error as error:
+                raise CleanerError(f"{where}: pattern is not a valid regular expression ({error}).")
+            if "pattern" not in rule:
+                raise CleanerError(f'{where}: "pattern" is needed.')
+        if kind == "date_parts":
+            from cleaner.rules.derive import DATE_PARTS
+            parts = rule.get("parts")
+            if not (isinstance(parts, list) and parts and all(p in DATE_PARTS for p in parts)):
+                raise CleanerError(f"{where}: parts must be a list of {DATE_PARTS}.")
+        for key in ("part", "group"):
+            if key in rule and (isinstance(rule[key], bool) or not isinstance(rule[key], int)):
+                raise CleanerError(f"{where}: {key} must be a whole number.")
+        from cleaner.rules.derive import derived_names
+        made += derived_names([rule])
+
+
+def settings_warnings(settings):
+    """Unknown setting names are not an error (older files may have them) but are almost always a typo."""
+    from difflib import get_close_matches
+
+    from cleaner.settings import schema
+    out = []
+
+    def look(where, found, allowed):
+        for key in found:
+            if key in allowed or str(key).startswith("_"):
+                continue
+            near = get_close_matches(key, allowed, n=1, cutoff=0.6)
+            out.append(f'{where}: unknown setting "{key}" was ignored.' + (f' Did you mean "{near[0]}"?' if near else ""))
+
+    look("settings", settings, schema.FILE_KEYS)
+    for column, spec in (settings.get("columns") or {}).items():
+        look(f"column '{column}'", spec, schema.COLUMN_KEYS)
+    for name, table in (("inventory", schema.INVENTORY_KEYS), ("reference", schema.REFERENCE_KEYS),
+                        ("orders", schema.ORDERS_KEYS), ("read", schema.READ_KEYS)):
+        if isinstance(settings.get(name), dict):
+            look(name, settings[name], table)
+    for group in settings.get("duplicate_groups") or []:
+        look("duplicate_groups", group, schema.DUPLICATE_KEYS)
+    return out
 
 
 INV_CHOICES = {
@@ -108,6 +222,11 @@ def check_order_column_settings(column, spec, columns):
             raise CleanerError(f"{where}: {key} must be true or false.")
     if spec.get("keep_time") and spec.get("strip_time"):
         raise CleanerError(f"{where}: use either keep_time or strip_time, not both.")
+    if "date_order" in spec:
+        if spec["date_order"] not in ("dmy", "mdy", "auto"):
+            raise CleanerError(f'{where}: date_order must be "dmy", "mdy" or "auto".')
+        if not (spec.get("type") == "date" and spec.get("standardise")):
+            raise CleanerError(f'{where}: date_order needs "type": "date" and "standardise": true.')
     if (spec.get("keep_time") or spec.get("excel_dates")) and not (spec.get("type") == "date" and spec.get("standardise")):
         raise CleanerError(f'{where}: keep_time and excel_dates need "type": "date" and "standardise": true.')
     rule = spec.get("percent_of")

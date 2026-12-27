@@ -16,25 +16,39 @@ from cleaner.io.writers import new_run_folder, write_excel_report
 from cleaner.reports.inventory import add_inventory_checks, build_inventory, fill_missing_skus, inventory_names, inventory_rules_table, with_number_columns
 from cleaner.reports.sales import add_sales_summary, build_orders_report
 from cleaner.results import build_results
-from cleaner.rules.column_rules import clean_cells
+from cleaner.rules.column_rules import apply_column_rules, clean_cells
+from cleaner.rules.date_order import resolve_date_orders
+from cleaner.rules.derive import derive_columns, derived_names
 from cleaner.rules.email import apply_email_domains
 from cleaner.rules.percent import apply_percent
 from cleaner.rules.spelling import apply_canonical
 from cleaner.settings.load import safe_client_name
-from cleaner.settings.validate import check_inventory_settings, check_settings
+from cleaner.settings.validate import check_inventory_settings, check_settings, settings_warnings
+
+
+def add_derived_columns(cleaned, settings, notes):
+    """Columns made by the derive rules, tidied by their own column settings."""
+    cleaned = derive_columns(cleaned, settings["derive"], notes)
+    for column in derived_names(settings["derive"]):
+        spec = settings["columns"].get(column)
+        if spec and column in cleaned.columns:
+            cleaned[column] = [apply_column_rules(v, spec)[0] if v.strip() else v for v in cleaned[column]]
+    return cleaned
 
 
 def clean_file(input_file, settings, label, output_folder="output", sheet=None, df=None):
     """Clean one file. Returns a dict with the tables and the output folder."""
     check_settings(settings)
     if df is None:
-        df = read_table(input_file, sheet)
+        df = read_table(input_file, sheet, settings.get("read"))
+    notes = list(df.attrs.get("notes", [])) + settings_warnings(settings)
 
     reserved = [c for c in df.columns if c in (ROW, FLAGS, REASON, REVIEW)]
     if reserved:
         raise CleanerError(f"The file already has columns named {reserved}. Rename them and try again.")
 
     mapping, missing = match_columns(df.columns, settings)
+    missing = [m for m in missing if m not in derived_names(settings.get("derive"))]
     if missing:
         raise CleanerError(f"The file has no column for: {missing}\nColumns in the file: {list(df.columns)}")
     renamed = df.rename(columns=mapping)
@@ -45,6 +59,8 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
     check_inventory_settings(settings, renamed.columns)
     if inv:
         settings = with_number_columns(settings)
+    settings, date_notes = resolve_date_orders(renamed, settings)
+    notes += date_notes
     cleaned, changes = clean_cells(renamed, settings)
     reference = load_reference(settings)
     cleaned, changes = apply_canonical(cleaned, renamed, changes,
@@ -54,6 +70,8 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
         cleaned, changes, findings = apply_reference(cleaned, renamed, changes, settings, reference)
     cleaned, changes = apply_percent(cleaned, renamed, changes, settings)
     cleaned, changes = apply_email_domains(cleaned, renamed, changes, settings)
+    if settings.get("derive"):
+        cleaned = add_derived_columns(cleaned, settings, notes)
     held, price_ignored = {}, set()
     if inv:
         cleaned, changes = fill_missing_skus(cleaned, changes, inv)
@@ -107,6 +125,8 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
                                          if len(stock_report) else 0)
         values["Restocking Note"] = ("This report is not a verified physical stock count. "
                                       "Confirm stock before ordering.")
+    if notes:
+        values["Notes"] = " | ".join(notes)
     summary = pd.DataFrame({k: [v] for k, v in values.items()})
 
     if len(processed) + len(review) + len(errors) != len(df):
@@ -128,6 +148,7 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
         tables["inventory"] = stock_report
         stock_report.to_csv(folder / f"{prefix}_inventory.csv", index=False, encoding="utf-8-sig")
         sheets = {"Inventory Report": stock_report, **sheets, "Inventory Rules": inventory_rules_table(settings)}
-    write_excel_report(folder / f"{prefix}_report.xlsx", sheets, inv.get("note") if inv else None)
+    if settings.get("excel_report", True):
+        write_excel_report(folder / f"{prefix}_report.xlsx", sheets, inv.get("note") if inv else None)
 
-    return {**tables, "sales_report": sales_tables, "folder": folder}
+    return {**tables, "sales_report": sales_tables, "folder": folder, "notes": notes}

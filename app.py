@@ -1,6 +1,7 @@
 """The click form for clean_csv.py.   Start it with:  streamlit run app.py"""
 
 import io
+import json
 import sys
 import tempfile
 import zipfile
@@ -49,10 +50,20 @@ st.set_page_config(page_title="Data Cleaner", layout="wide")
 st.title("Data Cleaner")
 
 st.header("1. Client's file")
-upload = st.file_uploader("Choose a CSV or Excel file", type=["csv", "xlsx", "xlsm"])
+upload = st.file_uploader("Choose a CSV, Excel, JSON or text file",
+                          type=["csv", "tsv", "txt", "xlsx", "xlsm", "json", "jsonl"])
 if upload is None:
     st.info("Upload a file to start. You can try the files in the samples folder.")
     st.stop()
+
+with st.expander("How should this file be read? (only if something looks wrong below)"):
+    read_options = {}
+    if st.checkbox("There are title lines above the column names", key="ro_header"):
+        read_options["header_row"] = "auto"
+    if st.checkbox("Remove rows such as 'Total'", key="ro_total"):
+        read_options["drop_total_rows"] = True
+    if st.checkbox("Repair garbled text (Ã© instead of é, à¦¬ instead of ব)", key="ro_moji"):
+        read_options["fix_mojibake"] = True
 
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp) / Path(upload.name).name
@@ -62,14 +73,28 @@ with tempfile.TemporaryDirectory() as tmp:
         if path.suffix.lower() in (".xlsx", ".xlsm"):
             sheets = pd.ExcelFile(path).sheet_names
             if len(sheets) > 1:
-                sheet = st.selectbox("Which sheet?", sheets)
-        df = cc.read_table(path, sheet)
+                sheet = st.selectbox("Which sheet?", ["all"] + sheets,
+                                     format_func=lambda n: "All sheets, stacked" if n == "all" else n, index=1)
+        df = cc.read_table(path, sheet, read_options)
     except cc.CleanerError as error:
         st.error(str(error))
         st.stop()
 
+for note in df.attrs.get("notes", []):
+    st.info(note)
 st.caption(f"{len(df):,} rows, {len(df.columns)} columns")
 st.dataframe(df.head(10), hide_index=True)
+
+with st.expander("Study this file: problems found and suggested settings"):
+    if st.button("Study the file", key="study"):
+        profile = cc.profile_table(df)
+        suggested = cc.suggest_settings(profile)
+        st.dataframe(pd.DataFrame([{"column": c["column"], "looks like": c["kind"], "empty": c["empty"],
+                                    "problems": "; ".join(c["issues"])} for c in profile["columns"]]),
+                     hide_index=True)
+        st.download_button("Download the suggested settings (.json)",
+                           json.dumps(suggested, indent=2, ensure_ascii=False), file_name="suggested_settings.json")
+        st.caption("A first draft made from this file only. Save it as clients/<name>.json and check it with the client.")
 
 st.header("2. Client")
 clients = cc.list_clients()
@@ -174,7 +199,10 @@ for header in df.columns:
 
 with st.expander("More options"):
     st.write("**Duplicate only when several columns match together** (for example email + phone)")
-    groups = saved.get("duplicate_groups", [])
+    all_groups = saved.get("duplicate_groups", [])
+    # Groups with "similar" (fuzzy matching) have no controls here and are kept as saved.
+    groups = [g for g in all_groups if not g.get("similar")]
+    similar_groups = [g for g in all_groups if g.get("similar")]
     first = groups[0] if groups else {"columns": [], "action": "flag"}
     group_columns = st.multiselect("Columns that must all match", names_in_data,
                                    default=[c for c in first["columns"] if c in names_in_data],
@@ -297,15 +325,17 @@ if st.checkbox("This client needs an inventory report (stock per product)",
 settings = {"columns": columns,
             "null_words": [w.strip() for w in null_text.split(",") if w.strip()]}
 # Settings the screen has no controls for are kept exactly as saved (edit them in the client's JSON file).
-for extra_key in ("reference", "checks", "orders"):
-    if saved.get(extra_key):
+for extra_key in ("reference", "checks", "orders", "derive", "unicode_cleanup", "excel_report"):
+    if saved.get(extra_key) is not None and saved.get(extra_key) != [] and saved.get(extra_key) != {}:
         settings[extra_key] = saved[extra_key]
+if saved.get("read") or read_options:
+    settings["read"] = {**saved.get("read", {}), **read_options}
 if inventory is not None:
     settings["inventory"] = inventory
 if file_prefix.strip():
     settings["file_prefix"] = file_prefix.strip()
 new_groups = [{"columns": group_columns, "action": group_action}] if group_columns else []
-new_groups += groups[1:]
+new_groups += groups[1:] + similar_groups
 if new_groups:
     settings["duplicate_groups"] = new_groups
 if saved.get("summary") == "orders" and not sales:
@@ -329,13 +359,14 @@ if save_only or run:
             raise cc.CleanerError(f"A client called '{label}' already exists. "
                                   "Choose him in the list, or use another name.")
         # For this run, leave out columns this file doesn't have.
-        for_run = {**settings, "columns": {n: s for n, s in columns.items() if n in names_in_data}}
+        made = set(cc.derived_names(settings.get("derive")))
+        for_run = {**settings, "columns": {n: s for n, s in columns.items() if n in names_in_data or n in made}}
         if inventory and inventory.get("date"):
             date_spec = for_run["columns"].get(inventory["date"], {})
             if not (date_spec.get("type") == "date" and date_spec.get("standardise")):
                 raise cc.CleanerError(f"Open '{inventory['date']}' above, set it to Date and choose how the dates "
                                       "should be read. The inventory report needs that to know which record is latest.")
-        for_run["duplicate_groups"] = [g for g in new_groups if set(g["columns"]) <= set(names_in_data)]
+        for_run["duplicate_groups"] = [g for g in new_groups if set(g["columns"] + g.get("same", []) + g.get("same_any", [])) <= set(names_in_data)]
         cc.check_settings(for_run)
         if run:
             result = cc.clean_file(upload.name, for_run, label,
@@ -358,6 +389,8 @@ result = st.session_state.get("result")
 if result and (result["source"] == prefix or choice == NEW):
     summary = result["summary"].iloc[0]
     st.header("5. Result")
+    for note in result.get("notes", []):
+        st.info(note)
     a, b, e, c, d = st.columns(5)
     e.metric("Needs review", int(summary["Needs Review"]))
     a.metric("Rows read", int(summary["Rows Read"]))

@@ -39,6 +39,7 @@ COLUMN_KEYS = {
     "percent_of": ("{\"columns\": [...], \"fractions\": true, \"round_to\": 0}", 'Numbers: "10%", "10 percent" or 0.1 becomes the amount (that percent of the product of the listed columns).'),
     "id_format": ("{\"prefix\": \"ORD-\", \"digits\": 6}", '"ord 123" and "101116" become ORD-000123 and ORD-101116.'),
     "pattern": ("regular expression", "The whole value must match, otherwise it is invalid."),
+    "date_order": ("dmy / mdy / auto", "Dates: which comes first in 03/04/2025. dmy = day first (default), mdy = month first, auto = decided from the column (a 25 can only be a day). Needs standardise."),
     "email_domains": ("list", 'Emails: "gmial.com" becomes "gmail.com" when exactly one listed domain is close.'),
 }
 
@@ -52,7 +53,39 @@ FILE_KEYS = {
     "reference": ("object", "A reference list such as a price list, see the reference settings."),
     "checks": ("list", "Row rules, see the row rule types."),
     "orders": ("object", "Settings of the orders report (summary: orders)."),
+    "read": ("object", "How to read the file, see the read settings."),
+    "unicode_cleanup": ("true / false", "Remove hidden characters, turn smart quotes / long dashes / full-width letters and odd spaces into plain ones, in every cell."),
+    "excel_report": ("true / false", "false: write only the CSV files, no Excel report (much faster for files with hundreds of thousands of rows). Default true."),
+    "derive": ("list", "New columns made from existing ones, see the derive types."),
     "file_prefix": ("text", "Start of the report file names. Default: the client name."),
+}
+
+READ_KEYS = {
+    "sheet": ("text / all", "Excel sheet (or database table) to read. all: every sheet, stacked, with columns _sheet and _sheet_row."),
+    "header_row": ("auto / number", "auto: skip title lines above the table and find the column names. A number: the row of the file that holds them. Default: the first row."),
+    "header_rows": ("1-4", "The column names are written over this many rows (a group above a name); they are joined, e.g. \"Sales Jan\"."),
+    "delimiter": ("auto / comma / semicolon / tab / pipe", "What separates the columns of a text file. Default auto."),
+    "encoding": ("auto / name", "The text encoding. Default auto (UTF-8, UTF-16, Windows-1252 are recognised)."),
+    "fill_merged": ("true / false", "Excel merged cells: the value is copied into every cell it covers. Default true."),
+    "drop_total_rows": ("true / false", "Rows such as Total or Grand total are removed (and listed in the notes)."),
+    "fix_mojibake": ("true / false", "Repair text that was saved in the wrong encoding (Ã© instead of é, à¦¬ instead of ব)."),
+}
+
+DERIVE_KEYS = {
+    "split": ("column, from, separator, part", "Part number part (1 = first, -1 = last) of the text in from, cut at separator (default a space)."),
+    "extract": ("column, from, pattern, group", "The text that matches the regular expression pattern (group number group, default 0)."),
+    "concat": ("column, from (list), separator", "The listed columns written one after another, empty ones skipped."),
+    "bd_location": ("from, district, division", "Finds the Bangladesh district and division named in an address text. Creates the columns named in district and division (default district, division). If an address names several places, the last one wins."),
+    "date_parts": ("from, parts", "Needs a column already written as YYYY-MM-DD. parts: any of year, month, month_name, day, weekday, quarter, week. Creates <from>_<part> columns."),
+}
+
+DUPLICATE_KEYS = {
+    "columns": ("list", "The columns that make two rows the same."),
+    "action": ("reject / review / flag / ignore", "What to do with the repeated rows. Default flag."),
+    "similar": ("0.5 - 1", "Fuzzy matching: texts that are at least this similar (0.9 = very close) count as the same, after capitals, punctuation, titles such as Md. / Mr and company endings such as Ltd are ignored. Names alone are risky (Ali / Alim count as similar): add same_any or same. Measured on 5,000 customers with an answer key: name + same phone or email found 91% of the repeats with no false alarms; name + same city alone had only 16% correct alarms."),
+    "same": ("list", "With similar: these columns must be exactly the same (for example city or birth date) before two rows are compared."),
+    "same_any": ("list", "With similar: two rows are only compared when they share at least one of these (for example [\"phone\", \"email\"]). Best precision: the same person re-registers with the same phone or email."),
+    "ignore_words": ("list", "With similar: extra words to ignore when comparing, e.g. [\"traders\", \"enterprise\"]."),
 }
 
 INVENTORY_KEYS = {
@@ -132,6 +165,9 @@ CHECK_KEYS = {
 SECTIONS = [
     ("Settings of one column", "under columns", COLUMN_KEYS),
     ("Settings of the whole file", "next to columns", FILE_KEYS),
+    ("Reading the file", '"read": {...}', READ_KEYS),
+    ("Duplicate groups", '"duplicate_groups": [{...}]', DUPLICATE_KEYS),
+    ("New columns", '"derive": [{...}], one entry per column, by "type"', DERIVE_KEYS),
     ("Inventory report", '"inventory": {...}', INVENTORY_KEYS),
     ("Reference list", '"reference": {...}', REFERENCE_KEYS),
     ("Orders report", '"orders": {...} with "summary": "orders"', ORDERS_KEYS),

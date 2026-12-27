@@ -6,6 +6,7 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
+from cleaner.checks.fuzzy import similar_groups
 from cleaner.constants import EMAIL_PATTERN, NUMBER_TYPES
 from cleaner.rules.dates import is_standard_date
 from cleaner.rules.ids import id_regex
@@ -76,28 +77,39 @@ def validate_rows(df, settings):
             record(df.index[(numbers < 0) & np.isfinite(numbers)],
                    spec.get("negative_note") or f"Negative {column}", spec.get("negative", "ignore"))
 
-    checks = [([c], s.get("duplicate", "ignore"), f"Duplicate {c}") for c, s in present.items()]
+    checks = [([c], s.get("duplicate", "ignore"), f"Duplicate {c}", None) for c, s in present.items()]
     for group in settings.get("duplicate_groups", []):
         cols = group["columns"]
-        if all(c in present for c in cols):
-            checks.append((cols, group.get("action", "flag"),
-                           f"Possible duplicate (same {' + '.join(cols)})"))
+        if all(c in present for c in cols) and all(c in present for c in group.get("same", []) + group.get("same_any", [])):
+            if group.get("similar"):
+                label = f"Possible duplicate (similar {' + '.join(cols)}" + (
+                    "".join([f", same {' + '.join(group['same'])}" if group.get("same") else "",
+                             f", same {' or '.join(group['same_any'])}" if group.get("same_any") else "", ")"]))
+            else:
+                label = f"Possible duplicate (same {' + '.join(cols)})"
+            checks.append((cols, group.get("action", "flag"), label, group if group.get("similar") else None))
 
     # Rejecting checks run first, so a flag never points to a row that is later removed.
     checks.sort(key=lambda check: check[1] != "reject")
-    for cols, action, reason in checks:
+    for cols, action, reason, fuzzy in checks:
         if action == "ignore":
             continue
         # "review" compares ALL rows, rejected ones too, so no problem goes unreported.
         candidates = df if action == "review" else df.loc[~df.index.isin(list(rejects))]
-        keys = pd.DataFrame(
-            {c: comparison_key(candidates[c], present[c].get("compare", "ignore_case")) for c in cols},
-            index=candidates.index)
-        keys = keys[(keys != "").all(axis=1)]
-        same = defaultdict(list)
-        for row, key in zip(keys.index, keys.itertuples(index=False, name=None)):
-            same[key].append(row)
-        for rows in same.values():
+        if fuzzy:
+            groups, _ = similar_groups(
+                candidates, cols, fuzzy.get("same", []), float(fuzzy["similar"]),
+                lambda series: comparison_key(series, "ignore_case"), fuzzy.get("ignore_words", []), fuzzy.get("same_any", []))
+        else:
+            keys = pd.DataFrame(
+                {c: comparison_key(candidates[c], present[c].get("compare", "ignore_case")) for c in cols},
+                index=candidates.index)
+            keys = keys[(keys != "").all(axis=1)]
+            same = defaultdict(list)
+            for row, key in zip(keys.index, keys.itertuples(index=False, name=None)):
+                same[key].append(row)
+            groups = same.values()
+        for rows in groups:
             if len(rows) < 2:
                 continue
             if action == "review":
