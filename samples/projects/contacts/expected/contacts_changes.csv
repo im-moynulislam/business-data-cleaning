@@ -1,0 +1,405 @@
+﻿source_row,record_id,column,old_value,new_value,action,applied_to
+5,,full_name,Nasrin Begum,Nasrin Begum,removed hidden / look-alike characters,Cleaned file
+5,,email,OTHER986@GMAIL.COM,other986@gmail.com,converted to lowercase,Cleaned file
+5,,phone,01910-689176,01910689176,phone number written as 01XXXXXXXXX,Cleaned file
+5,,signed_up,10/25/2025,2025-10-25,date written as YYYY-MM-DD,Cleaned file
+6,,full_name,MIZANUR RAHMAN,Mizanur Rahman,standardised capitalisation / spaces,Cleaned file
+6,,email, mizanur.rahman36@gmail.com,mizanur.rahman36@gmail.com,trimmed spaces,Cleaned file
+6,,phone,01712 845298,01712845298,phone number written as 01XXXXXXXXX,Cleaned file
+6,,signed_up,08/13/2025,2025-08-13,date written as YYYY-MM-DD,Cleaned file
+7,,full_name,  Sohel Ahmed ,Sohel Ahmed,trimmed spaces,Cleaned file
+7,,phone,+8801811148936,01811148936,phone number written as 01XXXXXXXXX,Cleaned file
+7,,signed_up,09/10/2025,2025-09-10,date written as YYYY-MM-DD,Cleaned file
+8,,full_name,NUSRAT DAS,Nusrat Das,standardised capitalisation / spaces,Cleaned file
+8,,email, nusrat.das46@gmail.com,nusrat.das46@gmail.com,trimmed spaces,Cleaned file
+8,,signed_up,07/22/2025,2025-07-22,date written as YYYY-MM-DD,Cleaned file
+9,,full_name,MIZANUR MIA,Mizanur Mia,standardised capitalisation / spaces,Cleaned file
+9,,email, mizanur.mia51@yahoo.com,mizanur.mia51@yahoo.com,trimmed spaces,Cleaned file
+9,,phone,+8801433249351,01433249351,phone number written as 01XXXXXXXXX,Cleaned file
+9,,signed_up,04/21/2025,2025-04-21,date written as YYYY-MM-DD,Cleaned file
+10,,full_name,HOSSAIN IMRAN,Hossain Imran,standardised capitalisation / spaces,Review file
+10,,email, imran154@gmail.com,imran154@gmail.com,trimmed spaces,Review file
+10,,phone,+8801578834656,01578834656,phone number written as 01XXXXXXXXX,Review file
+10,,signed_up,06/27/2025,2025-06-27,date written as YYYY-MM-DD,Review file
+11,,full_name,Lipi  Das,Lipi Das,standardised capitalisation / spaces,Review file
+11,,phone,1366717231,01366717231,phone number written as 01XXXXXXXXX,Review file
+11,,signed_up,06/24/2025,2025-06-24,date written as YYYY-MM-DD,Review file
+12,,full_name,JAHID MIA,Jahid Mia,standardised capitalisation / spaces,Cleaned file
+12,,signed_up,09/16/2025,2025-09-16,date written as YYYY-MM-DD,Cleaned file
+13,,full_name,Taslima Sheikh,Taslima Sheikh,removed hidden / look-alike characters,Review file
+13,,email, taslima.sheikh81@yahoo.com,taslima.sheikh81@yahoo.com,trimmed spaces,Review file
+13,,phone,+8801837211781,01837211781,phone number written as 01XXXXXXXXX,Review file
+13,,signed_up,07/24/2025,2025-07-24,date written as YYYY-MM-DD,Review file
+14,,full_name,IMRAN MIA,Imran Mia,standardised capitalisation / spaces,Cleaned file
+14,,email,IMRAN.MIA78@OUTLOOK.COM,imran.mia78@outlook.com,converted to lowercase,Cleaned file
+14,,phone,+8801734492235,01734492235,phone number written as 01XXXXXXXXX,Cleaned file
+14,,signed_up,06/07/2025,2025-06-07,date written as YYYY-MM-DD,Cleaned file
+15,,full_name,NUSRAT AHMED,Nusrat Ahmed,standardised capitalisation / spaces,Cleaned file
+15,,phone,01961-333100,01961333100,phone number written as 01XXXXXXXXX,Cleaned file
+15,,signed_up,02/05/2025,2025-02-05,date written as YYYY-MM-DD,Cleaned file
+16,,full_name,  Farhana Uddin ,Farhana Uddin,trimmed spaces,Cleaned file
+16,,email,FARHANA.UDDIN52@GMAIL.COM,farhana.uddin52@gmail.com,converted to lowercase,Cleaned file
+16,,signed_up,07/12/2025,2025-07-12,date written as YYYY-MM-DD,Cleaned file
+17,,full_name,sohel sarker,Sohel Sarker,standardised capitalisation / spaces,Cleaned file
+17,,phone,01773 716786,01773716786,phone number written as 01XXXXXXXXX,Cleaned file
+17,,signed_up,06/07/2025,2025-06-07,date written as YYYY-MM-DD,Cleaned file
+18,,signed_up,10/02/2025,2025-10-02,date written as YYYY-MM-DD,Cleaned file
+19,,full_name,  Anwar Uddin ,Anwar Uddin,trimmed spaces,Cleaned file
+19,,email, anwar.uddin35@yahoo.com,anwar.uddin35@yahoo.com,trimmed spaces,Cleaned file
+19,,phone,01444 834782,01444834782,phone number written as 01XXXXXXXXX,Cleaned file
+19,,signed_up,01/01/2025,2025-01-01,date written as YYYY-MM-DD,Cleaned file
+20,,full_name,TASLIMA KHAN,Taslima Khan,standardised capitalisation / spaces,Cleaned file
+20,,phone,01960-681570,01960681570,phone number written as 01XXXXXXXXX,Cleaned file
+20,,signed_up,05/06/2025,2025-05-06,date written as YYYY-MM-DD,Cleaned file
+21,,email, imran.das63@yahoo.com,imran.das63@yahoo.com,trimmed spaces,Cleaned file
+21,,phone,+8801591186252,01591186252,phone number written as 01XXXXXXXXX,Cleaned file
+21,,signed_up,10/26/2025,2025-10-26,date written as YYYY-MM-DD,Cleaned file
+22,,full_name,farhana mia,Farhana Mia,standardised capitalisation / spaces,Cleaned file
+22,,phone,8801945345776,01945345776,phone number written as 01XXXXXXXXX,Cleaned file
+22,,signed_up,05/28/2025,2025-05-28,date written as YYYY-MM-DD,Cleaned file
+23,,full_name,  Jahid Uddin ,Jahid Uddin,trimmed spaces,Cleaned file
+23,,phone,1698682828,01698682828,phone number written as 01XXXXXXXXX,Cleaned file
+23,,signed_up,01/25/2025,2025-01-25,date written as YYYY-MM-DD,Cleaned file
+24,,email,TASLIMA.UDDIN42@GMAIL.COM,taslima.uddin42@gmail.com,converted to lowercase,Review file
+24,,phone,01424 704558,01424704558,phone number written as 01XXXXXXXXX,Review file
+24,,signed_up,06/06/2025,2025-06-06,date written as YYYY-MM-DD,Review file
+25,,full_name,  Rahim Roy ,Rahim Roy,trimmed spaces,Cleaned file
+25,,email,RAHIM.ROY2@GMAIL.COM,rahim.roy2@gmail.com,converted to lowercase,Cleaned file
+25,,phone,+8801827112464,01827112464,phone number written as 01XXXXXXXXX,Cleaned file
+25,,signed_up,10/21/2025,2025-10-21,date written as YYYY-MM-DD,Cleaned file
+26,,signed_up,04/10/2025,2025-04-10,date written as YYYY-MM-DD,Cleaned file
+27,,full_name,mizanur sheikh,Mizanur Sheikh,standardised capitalisation / spaces,Cleaned file
+27,,phone,01493-068265,01493068265,phone number written as 01XXXXXXXXX,Cleaned file
+27,,signed_up,09/27/2025,2025-09-27,date written as YYYY-MM-DD,Cleaned file
+28,,full_name,MR. KARIM SARKER,Mr. Karim Sarker,standardised capitalisation / spaces,Review file
+28,,signed_up,02/04/2025,2025-02-04,date written as YYYY-MM-DD,Review file
+29,,full_name,rahim hossain,Rahim Hossain,standardised capitalisation / spaces,Cleaned file
+29,,phone,8801725200020,01725200020,phone number written as 01XXXXXXXXX,Cleaned file
+29,,signed_up,06/07/2025,2025-06-07,date written as YYYY-MM-DD,Cleaned file
+30,,email, ruma.roy93@yahoo.com,ruma.roy93@yahoo.com,trimmed spaces,Cleaned file
+30,,phone,1916372651,01916372651,phone number written as 01XXXXXXXXX,Cleaned file
+30,,signed_up,12/06/2025,2025-12-06,date written as YYYY-MM-DD,Cleaned file
+31,,full_name,  Farhana Akter ,Farhana Akter,trimmed spaces,Cleaned file
+31,,email,FARHANA.AKTER71@OUTLOOK.COM,farhana.akter71@outlook.com,converted to lowercase,Cleaned file
+31,,signed_up,12/21/2025,2025-12-21,date written as YYYY-MM-DD,Cleaned file
+32,,full_name,Karim Sarker,Karim Sarker,removed hidden / look-alike characters,Review file
+32,,phone,1861995822,01861995822,phone number written as 01XXXXXXXXX,Review file
+32,,signed_up,02/04/2025,2025-02-04,date written as YYYY-MM-DD,Review file
+33,,full_name,  Jahid Sarker ,Jahid Sarker,trimmed spaces,Review file
+33,,email,JAHID.SARKER13@OUTLOOK.COM,jahid.sarker13@outlook.com,converted to lowercase,Review file
+33,,signed_up,10/07/2025,2025-10-07,date written as YYYY-MM-DD,Review file
+34,,signed_up,09/16/2025,2025-09-16,date written as YYYY-MM-DD,Cleaned file
+35,,full_name,anwar sarker,Anwar Sarker,standardised capitalisation / spaces,Cleaned file
+35,,email, anwar.sarker92@yahoo.com,anwar.sarker92@yahoo.com,trimmed spaces,Cleaned file
+35,,phone,1438519783,01438519783,phone number written as 01XXXXXXXXX,Cleaned file
+35,,signed_up,09/11/2025,2025-09-11,date written as YYYY-MM-DD,Cleaned file
+36,,full_name,mizanur begum,Mizanur Begum,standardised capitalisation / spaces,Cleaned file
+36,,email,MIZANUR.BEGUM58@GMAIL.COM,mizanur.begum58@gmail.com,converted to lowercase,Cleaned file
+36,,phone,+8801946107358,01946107358,phone number written as 01XXXXXXXXX,Cleaned file
+36,,signed_up,01/21/2025,2025-01-21,date written as YYYY-MM-DD,Cleaned file
+37,,full_name,  Lipi Das ,Lipi Das,trimmed spaces,Review file
+37,,phone,+8801366717231,01366717231,phone number written as 01XXXXXXXXX,Review file
+37,,signed_up,06/24/2025,2025-06-24,date written as YYYY-MM-DD,Review file
+38,,email, karim.sheikh92@outlook.com,karim.sheikh92@outlook.com,trimmed spaces,Review file
+38,,phone,8801868288909,01868288909,phone number written as 01XXXXXXXXX,Review file
+38,,signed_up,01/02/2025,2025-01-02,date written as YYYY-MM-DD,Review file
+39,,full_name,  Imran Khan ,Imran Khan,trimmed spaces,Cleaned file
+39,,email,IMRAN.KHAN10@GMAIL.COM,imran.khan10@gmail.com,converted to lowercase,Cleaned file
+39,,phone,01309-281590,01309281590,phone number written as 01XXXXXXXXX,Cleaned file
+39,,signed_up,11/09/2025,2025-11-09,date written as YYYY-MM-DD,Cleaned file
+40,,phone,+8801534468826,01534468826,phone number written as 01XXXXXXXXX,Cleaned file
+40,,signed_up,10/25/2025,2025-10-25,date written as YYYY-MM-DD,Cleaned file
+41,,full_name,KARIM AHMED,Karim Ahmed,standardised capitalisation / spaces,Cleaned file
+41,,email,KARIM.AHMED32@YAHOO.COM,karim.ahmed32@yahoo.com,converted to lowercase,Cleaned file
+41,,phone,1369784649,01369784649,phone number written as 01XXXXXXXXX,Cleaned file
+41,,signed_up,09/15/2025,2025-09-15,date written as YYYY-MM-DD,Cleaned file
+42,,full_name,anwar hossain,Anwar Hossain,standardised capitalisation / spaces,Cleaned file
+42,,email, anwar.hossain81@yahoo.com,anwar.hossain81@yahoo.com,trimmed spaces,Cleaned file
+42,,phone,+8801357889148,01357889148,phone number written as 01XXXXXXXXX,Cleaned file
+42,,signed_up,06/19/2025,2025-06-19,date written as YYYY-MM-DD,Cleaned file
+43,,full_name,  Mr. Rokeya Ahmedd ,Mr. Rokeya Ahmedd,trimmed spaces,Review file
+43,,email, rokeya856@gmail.com,rokeya856@gmail.com,trimmed spaces,Review file
+43,,phone,1595827852,01595827852,phone number written as 01XXXXXXXXX,Review file
+43,,signed_up,04/05/2025,2025-04-05,date written as YYYY-MM-DD,Review file
+44,,full_name,SUMI AHMED,Sumi Ahmed,standardised capitalisation / spaces,Cleaned file
+44,,email,SUMI.AHMED30@GMAIL.COM,sumi.ahmed30@gmail.com,converted to lowercase,Cleaned file
+44,,signed_up,10/07/2025,2025-10-07,date written as YYYY-MM-DD,Cleaned file
+45,,phone,1939321765,01939321765,phone number written as 01XXXXXXXXX,Cleaned file
+45,,signed_up,04/26/2025,2025-04-26,date written as YYYY-MM-DD,Cleaned file
+46,,full_name,  Rahim Chowdhury ,Rahim Chowdhury,trimmed spaces,Cleaned file
+46,,email,RAHIM.CHOWDHURY93@YAHOO.COM,rahim.chowdhury93@yahoo.com,converted to lowercase,Cleaned file
+46,,phone,01831-982965,01831982965,phone number written as 01XXXXXXXXX,Cleaned file
+46,,signed_up,11/05/2025,2025-11-05,date written as YYYY-MM-DD,Cleaned file
+47,,full_name,JAHID AHMED,Jahid Ahmed,standardised capitalisation / spaces,Cleaned file
+47,,phone,8801367800837,01367800837,phone number written as 01XXXXXXXXX,Cleaned file
+47,,signed_up,09/03/2025,2025-09-03,date written as YYYY-MM-DD,Cleaned file
+48,,email, taslima.ahmed98@outlook.com,taslima.ahmed98@outlook.com,trimmed spaces,Cleaned file
+48,,signed_up,04/24/2025,2025-04-24,date written as YYYY-MM-DD,Cleaned file
+49,,full_name,SUMI SARKER,Sumi Sarker,standardised capitalisation / spaces,Cleaned file
+49,,phone,8801633043483,01633043483,phone number written as 01XXXXXXXXX,Cleaned file
+49,,signed_up,07/27/2025,2025-07-27,date written as YYYY-MM-DD,Cleaned file
+50,,full_name,Mizanur Hossain,Mizanur Hossain,removed hidden / look-alike characters,Cleaned file
+50,,phone,8801454499207,01454499207,phone number written as 01XXXXXXXXX,Cleaned file
+50,,signed_up,11/16/2025,2025-11-16,date written as YYYY-MM-DD,Cleaned file
+51,,full_name,  Uddin Sohel ,Uddin Sohel,trimmed spaces,Review file
+51,,email, sohel.uddin67@yahoo.com,sohel.uddin67@yahoo.com,trimmed spaces,Review file
+51,,phone,1752808414,01752808414,phone number written as 01XXXXXXXXX,Review file
+51,,signed_up,09/18/2025,2025-09-18,date written as YYYY-MM-DD,Review file
+52,,full_name,Rahim Islam,Rahim Islam,removed hidden / look-alike characters,Cleaned file
+52,,phone,+8801374833801,01374833801,phone number written as 01XXXXXXXXX,Cleaned file
+52,,signed_up,01/13/2025,2025-01-13,date written as YYYY-MM-DD,Cleaned file
+53,,phone,8801462244643,01462244643,phone number written as 01XXXXXXXXX,Cleaned file
+53,,signed_up,07/15/2025,2025-07-15,date written as YYYY-MM-DD,Cleaned file
+54,,full_name,md. jahid sarker,Md. Jahid Sarker,standardised capitalisation / spaces,Review file
+54,,phone,01748 219935,01748219935,phone number written as 01XXXXXXXXX,Review file
+54,,signed_up,10/07/2025,2025-10-07,date written as YYYY-MM-DD,Review file
+55,,full_name,Nasrin Akter,Nasrin Akter,removed hidden / look-alike characters,Cleaned file
+55,,email,NASRIN.AKTER63@GMAIL.COM,nasrin.akter63@gmail.com,converted to lowercase,Cleaned file
+55,,signed_up,11/05/2025,2025-11-05,date written as YYYY-MM-DD,Cleaned file
+56,,full_name,Nasrin Uddin,Nasrin Uddin,removed hidden / look-alike characters,Cleaned file
+56,,email, nasrin.uddin61@yahoo.com,nasrin.uddin61@yahoo.com,trimmed spaces,Cleaned file
+56,,phone,01692 470822,01692470822,phone number written as 01XXXXXXXXX,Cleaned file
+56,,signed_up,05/24/2025,2025-05-24,date written as YYYY-MM-DD,Cleaned file
+57,,full_name,mitu hossain,Mitu Hossain,standardised capitalisation / spaces,Cleaned file
+57,,email, mitu.hossain80@gmail.com,mitu.hossain80@gmail.com,trimmed spaces,Cleaned file
+57,,phone,01688 526114,01688526114,phone number written as 01XXXXXXXXX,Cleaned file
+57,,signed_up,08/23/2025,2025-08-23,date written as YYYY-MM-DD,Cleaned file
+58,,full_name,ANWAR  DAS,Anwar Das,standardised capitalisation / spaces,Review file
+58,,email,ANWAR.DAS92@YAHOO.COM,anwar.das92@yahoo.com,converted to lowercase,Review file
+58,,phone,01540 910317,01540910317,phone number written as 01XXXXXXXXX,Review file
+58,,signed_up,08/05/2025,2025-08-05,date written as YYYY-MM-DD,Review file
+59,,email, habib.chowdhury8@gmail.com,habib.chowdhury8@gmail.com,trimmed spaces,Cleaned file
+59,,signed_up,07/13/2025,2025-07-13,date written as YYYY-MM-DD,Cleaned file
+60,,full_name,  Mitu Ahmed ,Mitu Ahmed,trimmed spaces,Cleaned file
+60,,email,MITU.AHMED60@GMAIL.COM,mitu.ahmed60@gmail.com,converted to lowercase,Cleaned file
+60,,phone,1741346836,01741346836,phone number written as 01XXXXXXXXX,Cleaned file
+60,,signed_up,11/07/2025,2025-11-07,date written as YYYY-MM-DD,Cleaned file
+61,,email, anwar.begum55@gmail.com,anwar.begum55@gmail.com,trimmed spaces,Cleaned file
+61,,phone,1789751402,01789751402,phone number written as 01XXXXXXXXX,Cleaned file
+61,,signed_up,05/03/2025,2025-05-03,date written as YYYY-MM-DD,Cleaned file
+62,,full_name,  Shakil Uddin ,Shakil Uddin,trimmed spaces,Cleaned file
+62,,signed_up,10/04/2025,2025-10-04,date written as YYYY-MM-DD,Cleaned file
+63,,email, mizanur.chowdhury10@gmail.com,mizanur.chowdhury10@gmail.com,trimmed spaces,Cleaned file
+63,,phone,01730 565294,01730565294,phone number written as 01XXXXXXXXX,Cleaned file
+63,,signed_up,08/03/2025,2025-08-03,date written as YYYY-MM-DD,Cleaned file
+64,,full_name,Sohel Hossain,Sohel Hossain,removed hidden / look-alike characters,Cleaned file
+64,,email,SOHEL.HOSSAIN10@YAHOO.COM,sohel.hossain10@yahoo.com,converted to lowercase,Cleaned file
+64,,phone,8801514333776,01514333776,phone number written as 01XXXXXXXXX,Cleaned file
+64,,signed_up,10/21/2025,2025-10-21,date written as YYYY-MM-DD,Cleaned file
+65,,email, taslima380@gmail.com,taslima380@gmail.com,trimmed spaces,Review file
+65,,phone,01424-704558,01424704558,phone number written as 01XXXXXXXXX,Review file
+65,,signed_up,06/06/2025,2025-06-06,date written as YYYY-MM-DD,Review file
+66,,full_name,FARUK ISLAM,Faruk Islam,standardised capitalisation / spaces,Cleaned file
+66,,phone,+8801385836949,01385836949,phone number written as 01XXXXXXXXX,Cleaned file
+66,,signed_up,03/05/2025,2025-03-05,date written as YYYY-MM-DD,Cleaned file
+67,,full_name,  Lipi Rahman ,Lipi Rahman,trimmed spaces,Cleaned file
+67,,phone,01489 025797,01489025797,phone number written as 01XXXXXXXXX,Cleaned file
+67,,signed_up,07/22/2025,2025-07-22,date written as YYYY-MM-DD,Cleaned file
+68,,full_name,  Imran Akter ,Imran Akter,trimmed spaces,Cleaned file
+68,,email,IMRAN.AKTER28@GMAIL.COM,imran.akter28@gmail.com,converted to lowercase,Cleaned file
+68,,phone,1801815908,01801815908,phone number written as 01XXXXXXXXX,Cleaned file
+68,,signed_up,02/08/2025,2025-02-08,date written as YYYY-MM-DD,Cleaned file
+69,,full_name,HABIB AKTER.,Habib Akter.,standardised capitalisation / spaces,Review file
+69,,signed_up,12/09/2025,2025-12-09,date written as YYYY-MM-DD,Review file
+70,,email,IMRAN.HOSSAIN33@OUTLOOK.COM,imran.hossain33@outlook.com,converted to lowercase,Review file
+70,,phone,01578 834656,01578834656,phone number written as 01XXXXXXXXX,Review file
+70,,signed_up,06/27/2025,2025-06-27,date written as YYYY-MM-DD,Review file
+71,,full_name,MR. SOHEL ISLAMM,Mr. Sohel Islamm,standardised capitalisation / spaces,Review file
+71,,email, sohel266@gmail.com,sohel266@gmail.com,trimmed spaces,Review file
+71,,phone,01733 633875,01733633875,phone number written as 01XXXXXXXXX,Review file
+71,,signed_up,05/07/2025,2025-05-07,date written as YYYY-MM-DD,Review file
+72,,email,NUSRAT402@GMAIL.COM,nusrat402@gmail.com,converted to lowercase,Review file
+72,,phone,01325 815354,01325815354,phone number written as 01XXXXXXXXX,Review file
+72,,signed_up,07/24/2025,2025-07-24,date written as YYYY-MM-DD,Review file
+73,,phone,1733633875,01733633875,phone number written as 01XXXXXXXXX,Review file
+73,,signed_up,05/07/2025,2025-05-07,date written as YYYY-MM-DD,Review file
+74,,full_name,Lipi Hossain,Lipi Hossain,removed hidden / look-alike characters,Cleaned file
+74,,phone,01668-426846,01668426846,phone number written as 01XXXXXXXXX,Cleaned file
+74,,signed_up,02/06/2025,2025-02-06,date written as YYYY-MM-DD,Cleaned file
+75,,full_name,shirin akter,Shirin Akter,standardised capitalisation / spaces,Cleaned file
+75,,email, shirin.akter3@yahoo.com,shirin.akter3@yahoo.com,trimmed spaces,Cleaned file
+75,,phone,01765 635515,01765635515,phone number written as 01XXXXXXXXX,Cleaned file
+75,,signed_up,12/01/2025,2025-12-01,date written as YYYY-MM-DD,Cleaned file
+76,,full_name,Md. Karim Sheikh,Md. Karim Sheikh,removed hidden / look-alike characters,Review file
+76,,phone,01868-288909,01868288909,phone number written as 01XXXXXXXXX,Review file
+76,,signed_up,01/02/2025,2025-01-02,date written as YYYY-MM-DD,Review file
+77,,full_name,Mizanur Sarker,Mizanur Sarker,removed hidden / look-alike characters,Cleaned file
+77,,phone,8801871814632,01871814632,phone number written as 01XXXXXXXXX,Cleaned file
+77,,signed_up,08/05/2025,2025-08-05,date written as YYYY-MM-DD,Cleaned file
+78,,signed_up,11/17/2025,2025-11-17,date written as YYYY-MM-DD,Cleaned file
+79,,full_name,  Rokeya Sheikh ,Rokeya Sheikh,trimmed spaces,Cleaned file
+79,,phone,01341-705864,01341705864,phone number written as 01XXXXXXXXX,Cleaned file
+79,,signed_up,02/06/2025,2025-02-06,date written as YYYY-MM-DD,Cleaned file
+80,,full_name,rokeya sarker,Rokeya Sarker,standardised capitalisation / spaces,Cleaned file
+80,,signed_up,12/26/2025,2025-12-26,date written as YYYY-MM-DD,Cleaned file
+81,,email,KARIM.CHOWDHURY22@YAHOO.COM,karim.chowdhury22@yahoo.com,converted to lowercase,Cleaned file
+81,,phone,01868 443180,01868443180,phone number written as 01XXXXXXXXX,Cleaned file
+81,,signed_up,12/11/2025,2025-12-11,date written as YYYY-MM-DD,Cleaned file
+82,,full_name,KARIM UDDIN,Karim Uddin,standardised capitalisation / spaces,Review file
+82,,email,KARIM.UDDIN78@OUTLOOK.COM,karim.uddin78@outlook.com,converted to lowercase,Review file
+82,,phone,01963 847024,01963847024,phone number written as 01XXXXXXXXX,Review file
+82,,signed_up,07/23/2025,2025-07-23,date written as YYYY-MM-DD,Review file
+83,,phone,1778017598,01778017598,phone number written as 01XXXXXXXXX,Cleaned file
+83,,signed_up,09/18/2025,2025-09-18,date written as YYYY-MM-DD,Cleaned file
+84,,full_name,FARUK AKTER,Faruk Akter,standardised capitalisation / spaces,Cleaned file
+84,,email, faruk.akter89@outlook.com,faruk.akter89@outlook.com,trimmed spaces,Cleaned file
+84,,phone,1475236829,01475236829,phone number written as 01XXXXXXXXX,Cleaned file
+84,,signed_up,04/16/2025,2025-04-16,date written as YYYY-MM-DD,Cleaned file
+85,,full_name,mr. mizanur khann,Mr. Mizanur Khann,standardised capitalisation / spaces,Review file
+85,,phone,01783 550326,01783550326,phone number written as 01XXXXXXXXX,Review file
+85,,signed_up,03/26/2025,2025-03-26,date written as YYYY-MM-DD,Review file
+86,,full_name,  Shakil Das ,Shakil Das,trimmed spaces,Cleaned file
+86,,phone,01567 709682,01567709682,phone number written as 01XXXXXXXXX,Cleaned file
+86,,signed_up,02/02/2025,2025-02-02,date written as YYYY-MM-DD,Cleaned file
+87,,full_name,Taslima Das,Taslima Das,removed hidden / look-alike characters,Cleaned file
+87,,phone,01577-718341,01577718341,phone number written as 01XXXXXXXXX,Cleaned file
+87,,signed_up,09/15/2025,2025-09-15,date written as YYYY-MM-DD,Cleaned file
+88,,email, lipi.begum41@outlook.com,lipi.begum41@outlook.com,trimmed spaces,Cleaned file
+88,,phone,8801748537153,01748537153,phone number written as 01XXXXXXXXX,Cleaned file
+88,,signed_up,11/03/2025,2025-11-03,date written as YYYY-MM-DD,Cleaned file
+89,,email,ROKEYA.ISLAM44@GMAIL.COM,rokeya.islam44@gmail.com,converted to lowercase,Cleaned file
+89,,signed_up,01/16/2025,2025-01-16,date written as YYYY-MM-DD,Cleaned file
+90,,full_name,Mizanur Ahmed,Mizanur Ahmed,removed hidden / look-alike characters,Review file
+90,,email,MIZANUR.AHMED96@GMAIL.COM,mizanur.ahmed96@gmail.com,converted to lowercase,Review file
+90,,phone,01912-524273,01912524273,phone number written as 01XXXXXXXXX,Review file
+90,,signed_up,11/27/2025,2025-11-27,date written as YYYY-MM-DD,Review file
+91,,email,RUMA.AHMED52@OUTLOOK.COM,ruma.ahmed52@outlook.com,converted to lowercase,Cleaned file
+91,,phone,1663062611,01663062611,phone number written as 01XXXXXXXXX,Cleaned file
+91,,signed_up,03/01/2025,2025-03-01,date written as YYYY-MM-DD,Cleaned file
+92,,full_name,  Rahim Akter ,Rahim Akter,trimmed spaces,Cleaned file
+92,,phone,1676426565,01676426565,phone number written as 01XXXXXXXXX,Cleaned file
+92,,signed_up,07/04/2025,2025-07-04,date written as YYYY-MM-DD,Cleaned file
+93,,full_name,  Sohel Khan ,Sohel Khan,trimmed spaces,Cleaned file
+93,,signed_up,03/04/2025,2025-03-04,date written as YYYY-MM-DD,Cleaned file
+94,,full_name,ROKEYA AHMED,Rokeya Ahmed,standardised capitalisation / spaces,Review file
+94,,email,ROKEYA.AHMED60@YAHOO.COM,rokeya.ahmed60@yahoo.com,converted to lowercase,Review file
+94,,phone,+8801595827852,01595827852,phone number written as 01XXXXXXXXX,Review file
+94,,signed_up,04/05/2025,2025-04-05,date written as YYYY-MM-DD,Review file
+95,,full_name,mizanur das,Mizanur Das,standardised capitalisation / spaces,Cleaned file
+95,,phone,01844-516691,01844516691,phone number written as 01XXXXXXXXX,Cleaned file
+95,,signed_up,02/02/2025,2025-02-02,date written as YYYY-MM-DD,Cleaned file
+96,,full_name,SHAKIL AHMED,Shakil Ahmed,standardised capitalisation / spaces,Cleaned file
+96,,email,SHAKIL.AHMED1@GMAIL.COM,shakil.ahmed1@gmail.com,converted to lowercase,Cleaned file
+96,,signed_up,08/08/2025,2025-08-08,date written as YYYY-MM-DD,Cleaned file
+97,,full_name,Lipi Sarker,Lipi Sarker,removed hidden / look-alike characters,Cleaned file
+97,,phone,01884-837261,01884837261,phone number written as 01XXXXXXXXX,Cleaned file
+97,,signed_up,07/03/2025,2025-07-03,date written as YYYY-MM-DD,Cleaned file
+98,,full_name,Ruma Khan,Ruma Khan,removed hidden / look-alike characters,Cleaned file
+98,,signed_up,12/06/2025,2025-12-06,date written as YYYY-MM-DD,Cleaned file
+99,,full_name,MD. KARIM RAHMANN,Md. Karim Rahmann,standardised capitalisation / spaces,Review file
+99,,phone,+8801596685027,01596685027,phone number written as 01XXXXXXXXX,Review file
+99,,signed_up,01/01/2025,2025-01-01,date written as YYYY-MM-DD,Review file
+100,,full_name,mitu uddin,Mitu Uddin,standardised capitalisation / spaces,Cleaned file
+100,,email,MITU.UDDIN64@OUTLOOK.COM,mitu.uddin64@outlook.com,converted to lowercase,Cleaned file
+100,,phone,01440-057172,01440057172,phone number written as 01XXXXXXXXX,Cleaned file
+100,,signed_up,10/06/2025,2025-10-06,date written as YYYY-MM-DD,Cleaned file
+101,,full_name,Shirin Chowdhury,Shirin Chowdhury,removed hidden / look-alike characters,Cleaned file
+101,,email,SHIRIN.CHOWDHURY71@GMAIL.COM,shirin.chowdhury71@gmail.com,converted to lowercase,Cleaned file
+101,,phone,+8801761221387,01761221387,phone number written as 01XXXXXXXXX,Cleaned file
+101,,signed_up,07/05/2025,2025-07-05,date written as YYYY-MM-DD,Cleaned file
+102,,full_name,jahid islam,Jahid Islam,standardised capitalisation / spaces,Cleaned file
+102,,email,JAHID.ISLAM33@YAHOO.COM,jahid.islam33@yahoo.com,converted to lowercase,Cleaned file
+102,,phone,8801917329048,01917329048,phone number written as 01XXXXXXXXX,Cleaned file
+102,,signed_up,12/01/2025,2025-12-01,date written as YYYY-MM-DD,Cleaned file
+103,,full_name,rokeya sarker,Rokeya Sarker,standardised capitalisation / spaces,Cleaned file
+103,,phone,01599 167745,01599167745,phone number written as 01XXXXXXXXX,Cleaned file
+103,,signed_up,12/26/2025,2025-12-26,date written as YYYY-MM-DD,Cleaned file
+104,,full_name,  Mitu Das ,Mitu Das,trimmed spaces,Cleaned file
+104,,signed_up,02/14/2025,2025-02-14,date written as YYYY-MM-DD,Cleaned file
+105,,full_name,  Anwar Das ,Anwar Das,trimmed spaces,Review file
+105,,signed_up,08/05/2025,2025-08-05,date written as YYYY-MM-DD,Review file
+106,,signed_up,09/20/2025,2025-09-20,date written as YYYY-MM-DD,Cleaned file
+107,,full_name,nasrin islam,Nasrin Islam,standardised capitalisation / spaces,Cleaned file
+107,,phone,01927 940199,01927940199,phone number written as 01XXXXXXXXX,Cleaned file
+107,,signed_up,03/02/2025,2025-03-02,date written as YYYY-MM-DD,Cleaned file
+108,,full_name,  Habib Uddin ,Habib Uddin,trimmed spaces,Cleaned file
+108,,email,HABIB.UDDIN36@GMAIL.COM,habib.uddin36@gmail.com,converted to lowercase,Cleaned file
+108,,phone,8801865572101,01865572101,phone number written as 01XXXXXXXXX,Cleaned file
+108,,signed_up,09/25/2025,2025-09-25,date written as YYYY-MM-DD,Cleaned file
+109,,full_name,  Shakil Islam ,Shakil Islam,trimmed spaces,Review file
+109,,email,SHAKIL.ISLAM35@GMAIL.COM,shakil.islam35@gmail.com,converted to lowercase,Review file
+109,,phone,+8801748113114,01748113114,phone number written as 01XXXXXXXXX,Review file
+109,,signed_up,07/28/2025,2025-07-28,date written as YYYY-MM-DD,Review file
+110,,full_name,jahid akter,Jahid Akter,standardised capitalisation / spaces,Cleaned file
+110,,phone,1691805888,01691805888,phone number written as 01XXXXXXXXX,Cleaned file
+110,,signed_up,04/09/2025,2025-04-09,date written as YYYY-MM-DD,Cleaned file
+111,,full_name,  Mizanur Khan ,Mizanur Khan,trimmed spaces,Review file
+111,,phone,1783550326,01783550326,phone number written as 01XXXXXXXXX,Review file
+111,,signed_up,03/26/2025,2025-03-26,date written as YYYY-MM-DD,Review file
+112,,full_name,NASRIN ROY,Nasrin Roy,standardised capitalisation / spaces,Cleaned file
+112,,phone,01780 021581,01780021581,phone number written as 01XXXXXXXXX,Cleaned file
+112,,signed_up,02/20/2025,2025-02-20,date written as YYYY-MM-DD,Cleaned file
+113,,full_name,shirin begum,Shirin Begum,standardised capitalisation / spaces,Cleaned file
+113,,phone,8801678006394,01678006394,phone number written as 01XXXXXXXXX,Cleaned file
+113,,signed_up,10/06/2025,2025-10-06,date written as YYYY-MM-DD,Cleaned file
+114,,full_name,Habib Rahman,Habib Rahman,removed hidden / look-alike characters,Cleaned file
+114,,phone,01941 979237,01941979237,phone number written as 01XXXXXXXXX,Cleaned file
+114,,signed_up,07/02/2025,2025-07-02,date written as YYYY-MM-DD,Cleaned file
+115,,full_name,  Nusrat Akter ,Nusrat Akter,trimmed spaces,Cleaned file
+115,,signed_up,07/01/2025,2025-07-01,date written as YYYY-MM-DD,Cleaned file
+116,,full_name,  Sumi Rahman ,Sumi Rahman,trimmed spaces,Cleaned file
+116,,email, sumi.rahman30@outlook.com,sumi.rahman30@outlook.com,trimmed spaces,Cleaned file
+116,,signed_up,11/09/2025,2025-11-09,date written as YYYY-MM-DD,Cleaned file
+117,,full_name,mizanur uddin,Mizanur Uddin,standardised capitalisation / spaces,Cleaned file
+117,,email, mizanur.uddin11@gmail.com,mizanur.uddin11@gmail.com,trimmed spaces,Cleaned file
+117,,phone,01460-026751,01460026751,phone number written as 01XXXXXXXXX,Cleaned file
+117,,signed_up,11/17/2025,2025-11-17,date written as YYYY-MM-DD,Cleaned file
+118,,full_name,SOHEL UDDIN,Sohel Uddin,standardised capitalisation / spaces,Review file
+118,,email,SOHEL.UDDIN67@YAHOO.COM,sohel.uddin67@yahoo.com,converted to lowercase,Review file
+118,,phone,1752808414,01752808414,phone number written as 01XXXXXXXXX,Review file
+118,,signed_up,09/18/2025,2025-09-18,date written as YYYY-MM-DD,Review file
+119,,full_name,Jahid Begum,Jahid Begum,removed hidden / look-alike characters,Cleaned file
+119,,email, jahid.begum86@yahoo.com,jahid.begum86@yahoo.com,trimmed spaces,Cleaned file
+119,,phone,01320 146201,01320146201,phone number written as 01XXXXXXXXX,Cleaned file
+119,,signed_up,04/23/2025,2025-04-23,date written as YYYY-MM-DD,Cleaned file
+120,,full_name,shakil mia,Shakil Mia,standardised capitalisation / spaces,Cleaned file
+120,,email, shakil.mia92@outlook.com,shakil.mia92@outlook.com,trimmed spaces,Cleaned file
+120,,phone,8801520750961,01520750961,phone number written as 01XXXXXXXXX,Cleaned file
+120,,signed_up,10/13/2025,2025-10-13,date written as YYYY-MM-DD,Cleaned file
+121,,phone,01379-244026,01379244026,phone number written as 01XXXXXXXXX,Cleaned file
+121,,signed_up,03/23/2025,2025-03-23,date written as YYYY-MM-DD,Cleaned file
+122,,full_name,mr. taslima sheikhh,Mr. Taslima Sheikhh,standardised capitalisation / spaces,Review file
+122,,phone,01837 211781,01837211781,phone number written as 01XXXXXXXXX,Review file
+122,,signed_up,07/24/2025,2025-07-24,date written as YYYY-MM-DD,Review file
+123,,full_name,Nasrin Sarker,Nasrin Sarker,removed hidden / look-alike characters,Cleaned file
+123,,phone,+8801391390996,01391390996,phone number written as 01XXXXXXXXX,Cleaned file
+123,,signed_up,05/14/2025,2025-05-14,date written as YYYY-MM-DD,Cleaned file
+124,,full_name,  Lipi Akter ,Lipi Akter,trimmed spaces,Cleaned file
+124,,phone,1942935575,01942935575,phone number written as 01XXXXXXXXX,Cleaned file
+124,,signed_up,03/08/2025,2025-03-08,date written as YYYY-MM-DD,Cleaned file
+125,,email,NUSRAT.RAHMAN73@GMAIL.COM,nusrat.rahman73@gmail.com,converted to lowercase,Review file
+125,,phone,1325815354,01325815354,phone number written as 01XXXXXXXXX,Review file
+125,,signed_up,07/24/2025,2025-07-24,date written as YYYY-MM-DD,Review file
+126,,full_name,SUMI ROY,Sumi Roy,standardised capitalisation / spaces,Cleaned file
+126,,phone,1555640544,01555640544,phone number written as 01XXXXXXXXX,Cleaned file
+126,,signed_up,09/16/2025,2025-09-16,date written as YYYY-MM-DD,Cleaned file
+127,,full_name,FARHANA AKTER,Farhana Akter,standardised capitalisation / spaces,Cleaned file
+127,,phone,01650 767428,01650767428,phone number written as 01XXXXXXXXX,Cleaned file
+127,,signed_up,12/21/2025,2025-12-21,date written as YYYY-MM-DD,Cleaned file
+128,,full_name,Imran Islam,Imran Islam,removed hidden / look-alike characters,Cleaned file
+128,,email, imran.islam8@outlook.com,imran.islam8@outlook.com,trimmed spaces,Cleaned file
+128,,phone,8801779711471,01779711471,phone number written as 01XXXXXXXXX,Cleaned file
+128,,signed_up,11/27/2025,2025-11-27,date written as YYYY-MM-DD,Cleaned file
+129,,full_name,Sohel Rahman,Sohel Rahman,removed hidden / look-alike characters,Cleaned file
+129,,email, sohel.rahman68@outlook.com,sohel.rahman68@outlook.com,trimmed spaces,Cleaned file
+129,,phone,01550-749528,01550749528,phone number written as 01XXXXXXXXX,Cleaned file
+129,,signed_up,04/13/2025,2025-04-13,date written as YYYY-MM-DD,Cleaned file
+130,,phone,+8801467938144,01467938144,phone number written as 01XXXXXXXXX,Review file
+130,,signed_up,12/09/2025,2025-12-09,date written as YYYY-MM-DD,Review file
+131,,email, imran.ahmed3@gmail.com,imran.ahmed3@gmail.com,trimmed spaces,Cleaned file
+131,,phone,8801683830640,01683830640,phone number written as 01XXXXXXXXX,Cleaned file
+131,,signed_up,05/08/2025,2025-05-08,date written as YYYY-MM-DD,Cleaned file
+132,,full_name,md. karim uddinn,Md. Karim Uddinn,standardised capitalisation / spaces,Review file
+132,,signed_up,07/23/2025,2025-07-23,date written as YYYY-MM-DD,Review file
+133,,full_name,Shakil Islam.,Shakil Islam.,removed hidden / look-alike characters,Review file
+133,,phone,1748113114,01748113114,phone number written as 01XXXXXXXXX,Review file
+133,,signed_up,07/28/2025,2025-07-28,date written as YYYY-MM-DD,Review file
+134,,full_name,Faruk Mia,Faruk Mia,removed hidden / look-alike characters,Cleaned file
+134,,email, faruk.mia52@gmail.com,faruk.mia52@gmail.com,trimmed spaces,Cleaned file
+134,,phone,8801773200080,01773200080,phone number written as 01XXXXXXXXX,Cleaned file
+134,,signed_up,02/01/2025,2025-02-01,date written as YYYY-MM-DD,Cleaned file
+135,,email,KARIM.RAHMAN30@OUTLOOK.COM,karim.rahman30@outlook.com,converted to lowercase,Review file
+135,,phone,1596685027,01596685027,phone number written as 01XXXXXXXXX,Review file
+135,,signed_up,01/01/2025,2025-01-01,date written as YYYY-MM-DD,Review file
+136,,phone,8801912524273,01912524273,phone number written as 01XXXXXXXXX,Review file
+136,,signed_up,11/27/2025,2025-11-27,date written as YYYY-MM-DD,Review file

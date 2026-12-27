@@ -11,6 +11,7 @@ from cleaner.rules.ids import format_id
 from cleaner.rules.numbers import BANGLA_DIGITS, drop_zero_fraction, expand_k, number_from_words, read_number_text, strip_units
 from cleaner.rules.phone import bd_phone
 from cleaner.rules.spelling import _words
+from cleaner.rules.unicode import tidy_unicode
 
 
 def apply_column_rules(value, spec):
@@ -67,15 +68,20 @@ def clean_cells(df, settings):
     """Trim spaces, blank out null words, tidy numbers. Log every change."""
     null_words = {w.strip().lower() for w in settings.get("null_words", DEFAULT_NULL_WORDS)}
     cleaned = df.copy()
+    tidy = bool(settings.get("unicode_cleanup"))
     records = []
     id_column = next((c for c in df.columns if normalize_header(c).endswith("_id")), None)
+    record_ids = df[id_column].str.strip().to_dict() if id_column else {}
     for column in df.columns:
         spec = settings["columns"].get(column, {})
         column_nulls = null_words | {w.strip().lower() for w in spec.get("null_words", [])}
         default = spec.get("default")
         values = []
         for row, old in df[column].items():
-            new, action = old.strip(), "trimmed spaces"
+            text = tidy_unicode(old) if tidy else old
+            new, action = text.strip(), "trimmed spaces"
+            if new != old.strip():
+                action = "removed hidden / look-alike characters"
             if new and new.lower() in column_nulls:
                 new, action = "", "null-like value set to blank"
             elif new:
@@ -85,8 +91,7 @@ def clean_cells(df, settings):
             if new == "" and default is not None:
                 new, action = str(default), f"empty value replaced by the default ({default})"
             if new != old:
-                record_id = df.at[row, id_column].strip() if id_column else ""
-                records.append([row, record_id, column, old, new, action])
+                records.append([row, record_ids.get(row, ""), column, old, new, action])
             values.append(new)
         cleaned[column] = values
     return cleaned, pd.DataFrame(records, columns=CHANGE_COLUMNS)

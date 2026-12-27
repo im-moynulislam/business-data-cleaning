@@ -173,28 +173,30 @@ def run_checks(cleaned, settings, rejects, reviews, flags):
             for row, value in comparison_key(cleaned[key], "ignore_case").items():
                 if value != "":
                     groups[value].append(row)
+            cells = {c: cleaned[c].to_dict() for c in set(columns) | {key}}
             for rows in groups.values():
                 if len(rows) < 2:
                     continue
                 for column in columns:
-                    seen = {r: " ".join(cleaned.at[r, column].casefold().split()) for r in rows if cleaned.at[r, column] != ""}
+                    seen = {r: " ".join(cells[column][r].casefold().split()) for r in rows if cells[column][r] != ""}
                     counts = Counter(seen.values()).most_common()
                     if len(counts) < 2:
                         continue
                     if counts[0][1] > counts[1][1] and not rule.get("all_rows"):
                         odd = [r for r, v in seen.items() if v != counts[0][0]]
-                        usual = next(cleaned.at[r, column] for r, v in seen.items() if v == counts[0][0])
+                        usual = next(cells[column][r] for r, v in seen.items() if v == counts[0][0])
                         detail = f"usually '{usual}'"
                     else:
                         odd, detail = list(seen), "the rows disagree"
                     for row in odd:
-                        report([row], f"{column} '{cleaned.at[row, column]}' is not the same on every row with {key} "
-                                      f"{cleaned.at[rows[0], key]} ({detail}; rows {', '.join(map(str, rows[:6]))})")
+                        report([row], f"{column} '{cells[column][row]}' is not the same on every row with {key} "
+                                      f"{cells[key][rows[0]]} ({detail}; rows {', '.join(map(str, rows[:6]))})")
         elif kind == "match":
             tests = rule.get("any") or rule.get("all")
             if not set(tests) <= set(cleaned.columns):
                 continue
             hits = [text_matches(cleaned[c], w) for c, w in tests.items()]
             mask = pd.concat(hits, axis=1).any(axis=1) if rule.get("any") else pd.concat(hits, axis=1).all(axis=1)
+            cells = {c: cleaned[c].to_dict() for c in tests}
             for row in cleaned.index[mask]:
-                report([row], "Matches a rule: " + ", ".join(f"{c} = '{cleaned.at[row, c]}'" for c in tests))
+                report([row], "Matches a rule: " + ", ".join(f"{c} = '{cells[c][row]}'" for c in tests))
