@@ -15,7 +15,7 @@ from helpers import ROOT
 PROJECTS = ROOT / "samples" / "projects"
 
 
-@pytest.mark.parametrize("name", ["customers", "inventory", "sales", "contacts"])
+@pytest.mark.parametrize("name", ["customers", "inventory", "sales", "contacts", "leads"])
 def test_sample_outputs_do_not_change(name, tmp_path, monkeypatch):
     folder = PROJECTS / name
     monkeypatch.chdir(folder)  # a price list named in the settings is found next to the input

@@ -19,7 +19,8 @@ import cleaner.api as cc  # noqa: E402
 
 
 ACTION_LABELS = {"ignore": "Do nothing", "flag": "Keep it, but flag it", "review": "Send to review file", "reject": "Reject the row"}
-CASE_LABELS = {"keep": "Leave as it is", "title": "Rahim Ahmed", "lower": "rahim ahmed", "upper": "RAHIM AHMED"}
+CASE_LABELS = {"keep": "Leave as it is", "title": "Rahim Ahmed", "lower": "rahim ahmed", "upper": "RAHIM AHMED",
+               "name": "Ana de la Cruz, O'Neil (people's names)", "job_title": "Head of IT (job titles)"}
 TYPE_LABELS = {"text": "Text", "number": "Number", "whole_number": "Whole number",
                "email": "Email", "date": "Date"}
 COMPARE_LABELS = {"ignore_case": "Ignore capital letters", "exact": "Exactly the same",
@@ -163,7 +164,9 @@ for header in df.columns:
                 spec["negative"] = pick("If it is negative", ACTION_LABELS, spec.get("negative", "ignore"), key + "negative")
             spec["negative_note"] = right.text_input("Reason to write for a negative value (optional)",
                                                      value=spec.get("negative_note", ""), key=key + "note") or None
-        if spec["type"] == "text":
+        if spec.get("phone") == "intl":
+            st.caption("International phone numbers (set in the client's JSON file): kept as saved.")
+        elif spec["type"] == "text":
             bd_phone = st.checkbox("Bangladeshi mobile number: +88 / 88 / missing 0 / .0 / Bangla digits become 01XXXXXXXXX",
                                    value=spec.get("phone") == "bd", key=key + "phonebd")
             if bd_phone:
@@ -200,9 +203,9 @@ for header in df.columns:
 with st.expander("More options"):
     st.write("**Duplicate only when several columns match together** (for example email + phone)")
     all_groups = saved.get("duplicate_groups", [])
-    # Groups with "similar" (fuzzy matching) have no controls here and are kept as saved.
-    groups = [g for g in all_groups if not g.get("similar")]
-    similar_groups = [g for g in all_groups if g.get("similar")]
+    # Groups with "similar" (fuzzy matching) or "merge" have no controls here and are kept as saved.
+    groups = [g for g in all_groups if not g.get("similar") and g.get("action") != "merge"]
+    similar_groups = [g for g in all_groups if g.get("similar") or g.get("action") == "merge"]
     first = groups[0] if groups else {"columns": [], "action": "flag"}
     group_columns = st.multiselect("Columns that must all match", names_in_data,
                                    default=[c for c in first["columns"] if c in names_in_data],

@@ -28,7 +28,7 @@ def build_results(df, original, settings, rejects, reviews, flags):
         # Convert only if every kept value is good. Flagged bad values stay as they are.
         if not find_invalid(values, spec).any():
             numbers = pd.to_numeric(values, errors="coerce")
-            whole = numbers.notna().all() and (numbers % 1 == 0).all()
+            whole = numbers.notna().any() and (numbers.dropna() % 1 == 0).all()
             if kind == "whole_number" or (spec.get("integer_if_whole") and whole):
                 processed[column] = numbers.astype("Int64")
             else:

@@ -95,10 +95,15 @@ A 10,000-line e-commerce order export (24 columns, Bangladeshi context) with dat
 | Hidden characters, smart quotes, full-width digits, garbled text (`Ã©`, `à¦¬`) | `"unicode_cleanup": true`, `"read": {"fix_mojibake": true}` |
 | The same person written differently ("Md. Rahim Uddin" / "Rahim Uddinn") | `"duplicate_groups": [{"columns": ["name"], "similar": 0.85, "same_any": ["phone", "email"]}]` |
 | District and division hidden in an address, first name inside a full name | `"derive"` rules (`bd_location`, `split`, `extract`, `concat`, `date_parts`) |
+| Phones from many countries (`(415) 555-2671`, `020 7946 0958`, `+49 30 123456`) | `"phone": "intl", "country_column": "country"` writes them as `+14155552671` (needs the `phonenumbers` package: `pip install -r requirements.txt`) |
+| Country written as `USA`, `U.S.`, `Deutschland`, `uk`; states `california`; ZIP / postcode `sw1a1aa`, `2134` | `"country": "iso2"`, `"state": "abbr"`, `"postal_code": true` (with `country_column`) |
+| `ACME INC.`, `Acme Incorporated`, `acme inc` (and `GmbH`, `Pty Ltd`, `S.A.` ...) | `"company": true, "company_group": true`: one spelling per company |
+| `info@`, throw-away addresses, `gmial.com`, `www.` / `utm_` in web addresses, `MS. JANE`, `HEAD OF IT` | `"role_email"`, `"disposable_email"`, `"email_typos"`, `"url": "https"`, `"strip_titles"`, `"case": "name"` / `"job_title"` |
+| The same lead entered twice, with different details | `"duplicate_groups": [{"columns": ["full_name"], "similar": 0.85, "same_any": ["email", "phone"], "action": "merge"}]` keeps one record, fills its gaps, sends real conflicts to review |
 | A new client file nobody has looked at yet | `python clean_csv.py file.csv --profile` writes a problem report and a first settings file |
 
 Every setting is listed in `docs/SETTINGS.md`. A typo in a setting name is reported with a suggestion.
-Practice file: `samples/projects/contacts/`.
+Practice files: `samples/projects/contacts/` and the international `samples/projects/leads/`.
 
 ## Project Structure
 
@@ -106,7 +111,7 @@ Practice file: `samples/projects/contacts/`.
 clean_csv.py        command line          app.py     click form (streamlit)
 src/cleaner/        the program, one module per job (settings, io, rules, checks, reports, pipeline)
 tests/              automated tests, including golden tests on the sample projects
-samples/projects/   customers, inventory, sales: messy input, settings and the expected output
+samples/projects/   customers, inventory, sales, contacts, leads: messy input, settings and the expected output
 clients/            one settings file per client
 docs/               SETTINGS.md (every setting) and STRUCTURE.md (how it fits together)
 ```

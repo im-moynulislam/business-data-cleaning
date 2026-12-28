@@ -9,13 +9,19 @@ from cleaner.io.readers import normalize_header
 from cleaner.rules.dates import excel_serial_to_date, standard_date
 from cleaner.rules.ids import format_id
 from cleaner.rules.numbers import BANGLA_DIGITS, drop_zero_fraction, expand_k, number_from_words, read_number_text, strip_units
+from cleaner.rules.company import company_name
+from cleaner.rules.geo import format_country, format_postal, format_state, to_iso2
+from cleaner.rules.intl_phone import format_phone
+from cleaner.rules.names import job_title_case, name_case, strip_honorific
 from cleaner.rules.phone import bd_phone
 from cleaner.rules.spelling import _words
+from cleaner.rules.web import clean_url
 from cleaner.rules.unicode import tidy_unicode
 
 
-def apply_column_rules(value, spec):
-    """Return (new value, what was done). Only for values that are not empty."""
+def apply_column_rules(value, spec, country=""):
+    """Return (new value, what was done). Only for values that are not empty.
+    country: the ISO2 country of the row, for phone numbers, states and postal codes."""
     done = []
 
     def step(new, what):
@@ -44,12 +50,32 @@ def apply_column_rules(value, spec):
              "date written as YYYY-MM-DD" + (" HH:MM:SS" if spec.get("keep_time") else ""))
     if spec.get("phone") == "bd":
         step(bd_phone(value), "phone number written as 01XXXXXXXXX")
+    elif spec.get("phone") == "intl":
+        step(format_phone(value, country or to_iso2(spec.get("default_country", "")), spec.get("phone_format", "e164")),
+             "phone number written in the international form")
     elif spec.get("phone") and re.fullmatch(r"\+?[\d\s()./-]+", value):
         step(re.sub(r"[\s()./-]", "", value), "removed phone separators")
     if spec.get("id_format"):
         step(format_id(value, spec["id_format"]), "ID written in the usual form")
+    if spec.get("company"):
+        step(company_name(value, spec.get("keep_caps", []), spec.get("drop_the", False)), "company name tidied (ending, capitals, spaces)")
+    if spec.get("url"):
+        step(clean_url(value, spec["url"]), "web address tidied")
+    if spec.get("country"):
+        step(format_country(value, spec["country"]), "country written in one standard way")
+    if spec.get("state"):
+        step(format_state(value, spec["state"], country or to_iso2(spec.get("default_country", ""))),
+             "state / province written in one standard way")
+    if spec.get("postal_code"):
+        step(format_postal(value, country or to_iso2(spec.get("default_country", ""))), "postal code written in the usual form")
+    if spec.get("strip_titles"):
+        step(strip_honorific(value), "title (Mr, Ms, Dr ...) removed from the name")
     case = spec.get("case", "keep")
-    if case == "title":
+    if case == "name":
+        step(name_case(value), "name written with proper capitals")
+    elif case == "job_title":
+        step(job_title_case(value), "job title written with proper capitals")
+    elif case == "title":
         words = " ".join(value.split())
         step(re.sub(r"(^|[\s.\-(])(\w)", lambda m: m.group(1) + m.group(2).upper(), words.lower()),
              "standardised capitalisation / spaces")
@@ -71,11 +97,14 @@ def clean_cells(df, settings):
     tidy = bool(settings.get("unicode_cleanup"))
     records = []
     id_column = next((c for c in df.columns if normalize_header(c).endswith("_id")), None)
+    row_countries = {c: df[c].str.strip().map(to_iso2).to_dict() for c in
+                     {s["country_column"] for s in settings["columns"].values() if s.get("country_column") in df.columns}}
     record_ids = df[id_column].str.strip().to_dict() if id_column else {}
     for column in df.columns:
         spec = settings["columns"].get(column, {})
         column_nulls = null_words | {w.strip().lower() for w in spec.get("null_words", [])}
         default = spec.get("default")
+        countries = row_countries.get(spec.get("country_column"), {})
         values = []
         for row, old in df[column].items():
             text = tidy_unicode(old) if tidy else old
@@ -85,7 +114,7 @@ def clean_cells(df, settings):
             if new and new.lower() in column_nulls:
                 new, action = "", "null-like value set to blank"
             elif new:
-                new, done = apply_column_rules(new, spec)
+                new, done = apply_column_rules(new, spec, countries.get(row, ""))
                 if done:
                     action = done
             if new == "" and default is not None:

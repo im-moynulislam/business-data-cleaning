@@ -1,0 +1,123 @@
+{
+  "read": {
+    "header_row": "auto"
+  },
+  "unicode_cleanup": true,
+  "columns": {
+    "lead_id": {
+      "type": "text",
+      "missing": "reject",
+      "duplicate": "ignore"
+    },
+    "first_name": {
+      "case": "name",
+      "missing": "flag",
+      "strip_titles": true
+    },
+    "last_name": {
+      "case": "name",
+      "missing": "flag",
+      "strip_titles": true
+    },
+    "job_title": {
+      "case": "job_title"
+    },
+    "company": {
+      "company": true,
+      "company_group": true,
+      "missing": "flag",
+      "drop_the": true
+    },
+    "email": {
+      "type": "email",
+      "case": "lower",
+      "email_typos": true,
+      "role_email": "flag",
+      "disposable_email": "review",
+      "missing": "flag",
+      "invalid": "review"
+    },
+    "phone": {
+      "phone": "intl",
+      "country_column": "country",
+      "missing": "flag",
+      "invalid": "review"
+    },
+    "website": {
+      "url": "https",
+      "invalid": "flag"
+    },
+    "linkedin": {
+      "url": "linkedin",
+      "invalid": "flag"
+    },
+    "address": {},
+    "city": {
+      "case": "name"
+    },
+    "state": {
+      "state": "abbr"
+    },
+    "postal_code": {
+      "postal_code": true,
+      "country_column": "country",
+      "invalid": "flag"
+    },
+    "country": {
+      "country": "iso2",
+      "missing": "flag",
+      "invalid": "review"
+    },
+    "employees": {
+      "type": "whole_number",
+      "units": [
+        "employees",
+        "staff"
+      ],
+      "invalid": "flag"
+    },
+    "annual_revenue": {
+      "type": "number",
+      "integer_if_whole": true,
+      "invalid": "flag"
+    },
+    "lead_source": {
+      "canonical": "auto"
+    },
+    "lead_status": {
+      "canonical": "auto"
+    },
+    "created_date": {
+      "type": "date",
+      "standardise": true,
+      "date_order": "auto",
+      "excel_dates": true,
+      "invalid": "flag"
+    },
+    "full_name": {}
+  },
+  "derive": [
+    {
+      "type": "concat",
+      "column": "full_name",
+      "from": [
+        "first_name",
+        "last_name"
+      ],
+      "separator": " "
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "columns": [
+        "full_name"
+      ],
+      "similar": 0.85,
+      "same_any": [
+        "email",
+        "phone"
+      ],
+      "action": "merge"
+    }
+  ]
+}

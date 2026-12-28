@@ -13,9 +13,13 @@ src/cleaner/
   columns.py            matching file columns to the settings
   rules/                what is done to ONE cell: numbers, phone, ids, dates, spelling, percent, email, unicode,
                         date_order.py (day-first or month-first), derive.py + bd_places.py (new columns),
-                        column_rules.py (applies the column settings), changes.py (the change log)
+                        column_rules.py (applies the column settings), changes.py (the change log),
+                        international: intl_phone.py (phonenumbers), geo.py + country_data.py (countries, states, postal
+                        codes), company.py (legal endings, one spelling per company), names.py (name / job title
+                        capitals), web.py (URLs, LinkedIn), email_kinds.py (role, throw-away, domain typos)
   checks/               what is checked about a ROW or a GROUP of rows: validate.py, fuzzy.py (similar names), row_rules.py,
-                        reference.py (price list), problems.py (reject / review / flag)
+                        reference.py (price list), problems.py (reject / review / flag),
+                        merge.py (fold repeated records into one, fill gaps, report conflicts)
   reports/              inventory.py (stock report), sales.py (revenue, orders report)
   profile.py            studies a file (--profile) and suggests a settings file
   results.py            builds the cleaned / review / errors tables

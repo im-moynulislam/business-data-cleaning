@@ -340,7 +340,7 @@ def test_profile_finds_the_kinds_of_columns():
     assert "spaces at the start or end" in problems and "capital letters" in problems.lower()
 
 
-@pytest.mark.parametrize("name", ["customers", "inventory", "sales", "contacts"])
+@pytest.mark.parametrize("name", ["customers", "inventory", "sales", "contacts", "leads"])
 def test_suggested_settings_run_on_every_sample(name, tmp_path, monkeypatch):
     folder = ROOT / "samples" / "projects" / name
     monkeypatch.chdir(folder)

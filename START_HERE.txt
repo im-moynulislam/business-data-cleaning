@@ -18,7 +18,7 @@ EVERY TIME YOU HAVE A JOB
 
 TRY IT NOW
   Upload samples/customers.csv and play with the choices. You can't break anything.
-  Bigger examples with their settings: samples/projects/ (customers, inventory, sales, contacts).
+  Bigger examples with their settings: samples/projects/ (customers, inventory, sales, contacts, leads).
 
 WHAT THE REPORTS ARE
   ..._cleaned.csv     clean rows. Flagged rows are here, see the _flags column.
