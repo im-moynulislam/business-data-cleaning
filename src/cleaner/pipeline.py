@@ -5,6 +5,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from cleaner.checks.merge import merge_duplicate_rows
 from cleaner.checks.reference import add_reference_checks, apply_reference, load_reference, with_reference_canonical
 from cleaner.checks.row_rules import run_checks
 from cleaner.checks.validate import validate_rows
@@ -19,7 +20,8 @@ from cleaner.results import build_results
 from cleaner.rules.column_rules import apply_column_rules, clean_cells
 from cleaner.rules.date_order import resolve_date_orders
 from cleaner.rules.derive import derive_columns, derived_names
-from cleaner.rules.email import apply_email_domains
+from cleaner.rules.company import apply_company_groups
+from cleaner.rules.email import apply_email_domains, apply_email_typos
 from cleaner.rules.percent import apply_percent
 from cleaner.rules.spelling import apply_canonical
 from cleaner.settings.load import safe_client_name
@@ -70,15 +72,23 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
         cleaned, changes, findings = apply_reference(cleaned, renamed, changes, settings, reference)
     cleaned, changes = apply_percent(cleaned, renamed, changes, settings)
     cleaned, changes = apply_email_domains(cleaned, renamed, changes, settings)
+    cleaned, changes = apply_email_typos(cleaned, renamed, changes, settings)
+    cleaned, changes = apply_company_groups(cleaned, renamed, changes, settings)
     if settings.get("derive"):
         cleaned = add_derived_columns(cleaned, settings, notes)
     held, price_ignored = {}, set()
     if inv:
         cleaned, changes = fill_missing_skus(cleaned, changes, inv)
         cleaned, changes, mismatches = inventory_names(cleaned, renamed, changes, inv)
-    rejects, reviews, flags = validate_rows(cleaned, settings)
+    cleaned, changes, merged_away, conflicts = merge_duplicate_rows(cleaned, renamed, changes, settings)
+    active = cleaned.drop(index=list(merged_away)) if merged_away else cleaned
+    rejects, reviews, flags = validate_rows(active, settings)
     add_reference_checks(findings, rejects, reviews, flags)
-    run_checks(cleaned, settings, rejects, reviews, flags)
+    run_checks(active, settings, rejects, reviews, flags)
+    for row, why in merged_away.items():
+        rejects[row].append(why)
+    for row, why in conflicts.items():
+        reviews[row].append(why)
     if inv:
         add_inventory_checks(cleaned, inv, mismatches, rejects, reviews, flags, held, price_ignored)
     processed, review, errors = build_results(cleaned, renamed, settings, rejects, reviews, flags)

@@ -8,6 +8,10 @@ from decimal import Decimal, ROUND_HALF_UP
 GROUPED_NUMBER = re.compile(r"[+-]?(\d{1,3}(,\d{3})+|\d{1,2}(,\d{2})*,\d{3})(\.\d+)?")
 
 
+SUFFIXED = re.compile(r"(?i)[+-]?\d+(\.\d+)?\s*(k|m|mn|mm|b|bn)")
+SUFFIX_FACTOR = {"k": 1000, "m": 1000000, "mn": 1000000, "mm": 1000000, "b": 1000000000, "bn": 1000000000}
+
+
 CURRENCY = re.compile(r"(?i)^([+-]?)\s*(?:৳|\$|€|£|₹|tk\.?|bdt|usd)\s*|\s*(?:৳|\$|€|£|₹|/-|tk\.?|bdt|usd)$")
 
 
@@ -17,6 +21,8 @@ def read_number_text(value):
     if GROUPED_NUMBER.fullmatch(text):
         text = text.replace(",", "")
     if text != value and re.fullmatch(r"[+-]?\d+(\.\d+)?", text):
+        return text
+    if text != value and SUFFIXED.fullmatch(text):  # $634k, 1.2M: the suffix is read next
         return text
     return value
 
@@ -33,11 +39,12 @@ TENS = {w: 10 * (i + 2) for i, w in enumerate("twenty thirty forty fifty sixty s
 
 
 def expand_k(value):
-    """'1.25k' -> '1250'. Anything else is left alone."""
-    match = re.fullmatch(r"([+-]?\d+(?:\.\d+)?)\s*[kK]", value)
+    """'1.25k' -> '1250', '$2M' is read as 2000000 (k, m, mn, mm, b, bn). Anything else is left alone."""
+    match = SUFFIXED.fullmatch(value.strip())
     if not match:
         return value
-    return format((Decimal(match.group(1)) * 1000).normalize(), "f")
+    number = re.match(r"[+-]?\d+(?:\.\d+)?", value.strip()).group(0)
+    return format((Decimal(number) * SUFFIX_FACTOR[match.group(2).lower()]).normalize(), "f")
 
 
 def drop_zero_fraction(value):

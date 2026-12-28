@@ -12,6 +12,9 @@ import pandas as pd
 from cleaner.constants import DEFAULT_NULL_WORDS, EMAIL_PATTERN
 from cleaner.io.readers import GARBLED, normalize_header
 from cleaner.io.writers import new_run_folder, write_excel_report
+from cleaner.rules.email_kinds import is_disposable, is_role
+from cleaner.rules.geo import format_state, is_state, to_iso2
+from cleaner.rules.web import clean_url, is_url
 from cleaner.rules.dates import NUMERIC_DATE, date_format_list, detect_date_order, split_time, standard_date, excel_serial_to_date
 from cleaner.rules.numbers import BANGLA_DIGITS, number_from_words, read_number_text
 from cleaner.rules.phone import BD_PHONE, bd_phone
@@ -25,6 +28,13 @@ ID_NAME = re.compile(r"(^|_)(id|code|sku|ref|no|number|zip|postcode|pin)$|^(id|c
 PHONE_NAME = re.compile(r"phone|mobile|tel|contact|whatsapp|cell")
 DATE_NAME = re.compile(r"date|time|_at$|^dob|birth|created|updated")
 NAME_NAME = re.compile(r"(^|_)(name|customer|client|contact_person|supplier|vendor|company)($|_)")
+COUNTRY_NAME = re.compile(r"(^|_)(country|nation|country_code|country_name)($|_)")
+URL_NAME = re.compile(r"url|website|web|site|link|homepage|linkedin")
+POSTAL_NAME = re.compile(r"zip|postal|postcode|post_code")
+STATE_NAME = re.compile(r"(^|_)(state|province|region|county)($|_)")
+COMPANY_NAME = re.compile(r"company|organi[sz]ation|employer|business|firm|account_name")
+JOB_NAME = re.compile(r"job|title|position|designation|role")
+PERSON_NAME = re.compile(r"(^|_)(first_name|last_name|firstname|lastname|full_name|given_name|surname|family_name|fname|lname)($|_)")
 PLACE_NAME = re.compile(r"city|district|division|area|country|state|region|thana|upazila")
 
 
@@ -111,6 +121,31 @@ def profile_column(name, series, total_rows):
             issue(f"{len(bad)} value(s) are not valid emails", bad)
         if unique_ratio > 0.8:
             spec["duplicate"] = "review"
+        spec.update(email_typos=True)
+        roles = [(r, v) for r, v in filled if re.match(EMAIL_PATTERN, v) and is_role(v)]
+        throwaway = [(r, v) for r, v in filled if re.match(EMAIL_PATTERN, v) and is_disposable(v)]
+        if roles:
+            spec["role_email"] = "flag"
+            issue(f"{len(roles)} shared mailbox address(es) (info@, sales@ ...), not a person", roles)
+        if throwaway:
+            spec["disposable_email"] = "review"
+            issue(f"{len(throwaway)} throw-away email address(es) (mailinator, yopmail ...)", throwaway)
+    elif URL_NAME.search(key) and _ratio(sum(1 for v in sample if is_url(clean_url(v)) or is_url(clean_url(v), "domain")), n) >= 0.6:
+        info["kind"] = "web address"
+        spec.update(url="linkedin" if "linkedin" in key else "clean", invalid="flag")
+        written = Counter(("www" if "www." in v.lower() else "") + ("http" if v.lower().startswith("http:") else "") +
+                          ("slash" if v.endswith("/") else "") + ("utm" if "utm_" in v else "") for v in values)
+        if len(written) > 1:
+            issue(f"Web addresses are written in {len(written)} different ways (www, http, trailing slash, tracking parameters)")
+    elif COUNTRY_NAME.search(key) and _ratio(sum(1 for v in sample if to_iso2(v)), n) >= 0.7:
+        info["kind"] = "country"
+        spec.update(country="iso2", invalid="review")
+        styles = len(Counter(len(v) == 2 for v in values))
+        wrong = [(r, v) for r, v in filled if not to_iso2(v)]
+        if styles > 1 or len({v.casefold() for v in values}) > 0.5 * len(values) or any(len(v) > 3 for v in values):
+            issue("Countries are written in different ways (names, codes, abbreviations)")
+        if wrong:
+            issue(f"{len(wrong)} value(s) are not a country", wrong)
     elif _ratio(bd, n) >= 0.5 or (PHONE_NAME.search(key) and _ratio(bd, n) >= 0.3):
         info["kind"] = "phone (Bangladesh)"
         spec.update(phone="bd", invalid="review")
@@ -125,7 +160,12 @@ def profile_column(name, series, total_rows):
             spec["duplicate"] = "review"
     elif PHONE_NAME.search(key) and _ratio(intl, n) >= 0.6:
         info["kind"] = "phone"
-        spec.update(phone=True)
+        spec.update(phone=True, invalid="review")
+        info["international"] = _ratio(sum(1 for v in sample if v.startswith(("+", "00"))), n) >= 0.6
+        shapes = Counter(_shape(v) for v in values)
+        if len(shapes) > 1:
+            issue(f"The phone numbers are written in {len(shapes)} different styles, e.g. " +
+                  ", ".join(repr(next(v for v in values if _shape(v) == sh)) for sh, _ in shapes.most_common(3)))
     elif _ratio(dated, n) >= 0.7 and not (not DATE_NAME.search(key) and all(re.fullmatch(r"\d+", v) for v in sample[:20])):
         info["kind"] = "date"
         spec.update(type="date", standardise=True, invalid="review")
@@ -168,7 +208,7 @@ def profile_column(name, series, total_rows):
         info["kind"] = "whole number" if whole else "number"
         spec.update(type="whole_number" if whole else "number", invalid="review")
         raw = [(r, v) for r, v in filled if _as_number(v) is None]
-        units = sorted({m.group(1).lower() for _, v in raw for m in [UNIT_NUMBER.fullmatch(v)] if m})
+        units = sorted({m.group(1).lower() for _, v in raw for m in [UNIT_NUMBER.fullmatch(v)] if m} - {"k", "m", "mn", "mm", "b", "bn"})
         if units:
             spec["units"] = units
             issue(f"Numbers carry unit words: {units}")
@@ -213,6 +253,24 @@ def profile_column(name, series, total_rows):
             info["kind"] = "id (text)"
             spec["duplicate"] = "review"
         letters = [v for v in sample if any(c.isalpha() for c in v)]
+        if POSTAL_NAME.search(key) and not letters or POSTAL_NAME.search(key) and _ratio(len(letters), n) < 0.5:
+            info["kind"] = "postal code"
+            spec["postal_code"] = True
+            spec.pop("duplicate", None)
+        elif STATE_NAME.search(key) and _ratio(sum(1 for v in sample if any(is_state(format_state(v, 'abbr', c), c) for c in ('US', 'CA', 'AU'))), n) >= 0.6:
+            info["kind"] = "state / province"
+            spec["state"] = "abbr"
+        elif COMPANY_NAME.search(key) and not PERSON_NAME.search(key) and letters:
+            info["kind"] = "company"
+            spec.update(company=True, company_group=len(values) >= 50)
+        elif JOB_NAME.search(key) and letters and info["unique"] <= 0.6 * len(values) + 10:
+            info["kind"] = "job title"
+            spec["case"] = "job_title"
+        elif PERSON_NAME.search(key) and letters:
+            info["kind"] = "person name"
+            spec.update(case="name", strip_titles=True)
+        if info["kind"] != "text":
+            letters = []
         if letters:
             styles = Counter("lower" if v == v.lower() else "UPPER" if v == v.upper() else "Title" if v == v.title() else "mixed"
                              for v in letters)
@@ -223,7 +281,7 @@ def profile_column(name, series, total_rows):
                 if styles.most_common(1)[0][0] in ("Title", "lower", "UPPER", "mixed") and len(ascii_styles) >= 1:
                     spec["case"] = "title"
         limit = max(30, int(0.05 * total_rows))
-        if info["unique"] <= limit and info["unique"] <= 0.5 * len(values) and len(values) >= 30 and not ID_NAME.search(key):
+        if info["kind"] == "text" and info["unique"] <= limit and info["unique"] <= 0.5 * len(values) and len(values) >= 30 and not ID_NAME.search(key):
             info["kind"] = "category"
             spec["canonical"] = "auto"
             top = Counter(v.casefold() for v in values)
@@ -269,6 +327,15 @@ def suggest_settings(profile, df=None):
             settings["columns"][column["key"]] = {"required_column": False}
             continue
         settings["columns"][column["key"]] = dict(column["spec"])
+    country = next((c["key"] for c in profile["columns"] if c["kind"] == "country"), None)
+    for column in profile["columns"]:
+        spec = settings["columns"].get(column["key"], {})
+        if column["kind"] == "phone" and (country or column.get("international")):
+            spec.update(phone="intl", **({"country_column": country} if country else {}))
+        if column["kind"] in ("postal code", "state / province") and country:
+            spec["country_column"] = country
+        elif column["kind"] == "postal code":
+            spec.pop("postal_code", None)  # postal codes differ by country: no country column, no rule
     if any(c.get("odd") or c.get("garbled") for c in profile["columns"]):
         settings["unicode_cleanup"] = True
     read = {}
@@ -280,7 +347,13 @@ def suggest_settings(profile, df=None):
         settings["read"] = read
     names = [c for c in profile["columns"] if NAME_NAME.search(c["key"]) and c["kind"] == "text"]
     contacts = [c["key"] for c in profile["columns"] if c["kind"] in ("email", "phone (Bangladesh)", "phone")]
-    if names and contacts:
+    first = next((c["key"] for c in profile["columns"] if re.search(r"first|given|fname", c["key"]) and c["kind"] == "person name"), None)
+    last = next((c["key"] for c in profile["columns"] if re.search(r"last|sur|family|lname", c["key"]) and c["kind"] == "person name"), None)
+    if first and last and contacts and "full_name" not in settings["columns"]:
+        settings["columns"]["full_name"] = {}
+        settings["derive"] = [{"type": "concat", "column": "full_name", "from": [first, last], "separator": " "}]
+        settings["duplicate_groups"] = [{"columns": ["full_name"], "similar": 0.85, "same_any": contacts, "action": "review"}]
+    elif names and contacts:
         # Same name written a little differently AND the same phone or email: very few false alarms
         settings["duplicate_groups"] = [{"columns": [names[0]["key"]], "similar": 0.85, "same_any": contacts,
                                          "action": "review"}]

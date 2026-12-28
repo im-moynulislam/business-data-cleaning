@@ -1,4 +1,5 @@
 pandas>=2.0
 numpy
 openpyxl
+phonenumbers>=8.13
 streamlit>=1.40

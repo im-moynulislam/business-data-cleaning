@@ -9,7 +9,7 @@ NUMBER_TYPES = ("number", "whole_number")
 ACTIONS = ["reject", "review", "flag", "ignore"]
 
 
-CASES = ["keep", "title", "lower", "upper"]
+CASES = ["keep", "title", "name", "job_title", "lower", "upper"]
 
 
 COMPARE = ["ignore_case", "exact", "digits_only"]
@@ -22,7 +22,7 @@ DEFAULT_NULL_WORDS = ["n/a", "null", "none", "nan", "-", "#n/a", "<na>",
                       "#ref!", "#value!", "#div/0!", "#name?", "#num!", "#null!"]
 
 
-EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+EMAIL_PATTERN = r"^[^@\s,;:<>()\[\]\\\"]+@[^@\s,;:<>()\[\]\\\"]+\.[^@\s,;:<>()\[\]\\\"]+$"
 
 
 ROW, FLAGS, REASON = "_source_row", "_flags", "_error_reason"

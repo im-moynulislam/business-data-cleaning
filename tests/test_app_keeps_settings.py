@@ -75,3 +75,28 @@ def test_study_button_shows_problems_and_offers_settings(tmp_path, monkeypatch):
     next(b for b in app.button if b.label == "Study the file").click()
     app.run()
     assert not app.exception and not app.error
+
+
+def test_saving_keeps_international_column_settings_and_merge_groups(tmp_path, monkeypatch):
+    testing = pytest.importorskip("streamlit.testing.v1")
+    settings = {"columns": {
+        "first_name": {"case": "name", "strip_titles": True}, "email": {"type": "email", "email_typos": True, "role_email": "flag", "disposable_email": "review"},
+        "phone": {"phone": "intl", "country_column": "country", "phone_format": "international"}, "company": {"company": True, "company_group": True, "keep_caps": ["BMW"]},
+        "website": {"url": "https"}, "state": {"state": "abbr", "country_column": "country"}, "zip": {"postal_code": True, "country_column": "country"},
+        "country": {"country": "iso2"}},
+        "duplicate_groups": [{"columns": ["email"], "action": "merge", "survivor": "most_complete", "on_conflict": "review", "ignore_columns": ["phone"]}]}
+    clients = tmp_path / "clients"
+    clients.mkdir()
+    (clients / "intl.json").write_text(json.dumps(settings), encoding="utf-8")
+    data = b"first_name,email,phone,company,website,state,zip,country\nAnn,a@x.com,+14155552671,Acme,x.com,CA,94105,US\n"
+    monkeypatch.chdir(tmp_path)
+    app = testing.AppTest.from_function(form_script, args=(str(ROOT / "app.py"), "intl.csv", data), default_timeout=60).run()
+    app.selectbox[0].select("intl").run()
+    next(b for b in app.button if "Save settings only" in b.label).click()
+    app.run()
+    assert not app.exception and not app.error, [e.value for e in app.error]
+    saved = json.loads((clients / "intl.json").read_text(encoding="utf-8"))
+    for column, spec in settings["columns"].items():
+        for key, value in spec.items():
+            assert saved["columns"][column].get(key) == value, (column, key)
+    assert saved["duplicate_groups"][0] == settings["duplicate_groups"][0]

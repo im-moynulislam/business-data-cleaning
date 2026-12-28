@@ -27,6 +27,13 @@ from cleaner.rules.dates import DATE_FORMATS, TIME_12, TIME_24, TIME_AT_END, exc
 from cleaner.rules.date_order import resolve_date_orders
 from cleaner.rules.derive import derive_columns, derived_names, find_place
 from cleaner.rules.email import apply_email_domains
+from cleaner.rules.company import company_name, consolidate, split_ending
+from cleaner.rules.email_kinds import domain_fixes, is_disposable, is_role
+from cleaner.rules.geo import format_country, format_postal, format_state, is_postal, to_iso2
+from cleaner.rules.intl_phone import format_phone, is_valid_phone, phone_region
+from cleaner.rules.names import job_title_case, name_case, strip_honorific
+from cleaner.rules.web import clean_url, is_url
+from cleaner.checks.merge import merge_duplicate_rows
 from cleaner.rules.ids import format_id, id_regex
 from cleaner.rules.numbers import BANGLA_DIGITS, CURRENCY, GROUPED_NUMBER, ONES, TENS, drop_zero_fraction, expand_k, number_from_words, read_number_text, round_half_up, strip_units
 from cleaner.rules.percent import PERCENT, apply_percent
@@ -39,6 +46,26 @@ from cleaner.settings.validate import INV_CHOICES, INV_COLUMN_KEYS, ORDER_COLUMN
 from cleaner import paths
 
 __all__ = [
+    "company_name",
+    "consolidate",
+    "split_ending",
+    "domain_fixes",
+    "is_disposable",
+    "is_role",
+    "format_country",
+    "format_postal",
+    "format_state",
+    "is_postal",
+    "to_iso2",
+    "format_phone",
+    "is_valid_phone",
+    "phone_region",
+    "job_title_case",
+    "name_case",
+    "strip_honorific",
+    "clean_url",
+    "is_url",
+    "merge_duplicate_rows",
     "normalise",
     "similar_groups",
     "similarity",

@@ -47,8 +47,14 @@ def apply_canonical(cleaned, original, changes, settings):
             for value in filled:
                 groups[spelling_key(value)][value] += 1
             floor = max(3, 0.01 * len(filled))
-            known = {k: sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
-                     for k, c in groups.items() if sum(c.values()) >= floor and k}
+            ranked = sorted(((k, c) for k, c in groups.items() if sum(c.values()) >= floor and k),
+                            key=lambda kc: (-sum(kc[1].values()), kc[0]))
+            known = {}
+            for k, c in ranked:  # a frequent misspelling (Partnr) is not a correct value when a much commoner one is close
+                near = closest_key(k, known)
+                if near is not None and sum(groups[near].values()) >= 3 * sum(c.values()):
+                    continue
+                known[k] = sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
         else:
             known = {spelling_key(c): c.strip() for c in canon}
         if not known:

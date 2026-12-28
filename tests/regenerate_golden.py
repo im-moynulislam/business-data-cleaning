@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import cleaner.api as cc  # noqa: E402
 
-for name in ("customers", "inventory", "sales", "contacts"):
+for name in ("customers", "inventory", "sales", "contacts", "leads"):
     folder = ROOT / "samples" / "projects" / name
     os.chdir(folder)
     settings = json.loads((folder / "settings.json").read_text(encoding="utf-8"))

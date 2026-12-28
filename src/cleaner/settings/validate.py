@@ -26,18 +26,23 @@ def check_settings(settings):
         units = spec.get("units")
         if units is not None and not (isinstance(units, list) and all(isinstance(u, str) and u.strip() for u in units)):
             raise CleanerError(f"Column '{column}': units must be a list of words, e.g. [\"pcs\", \"nos\"].")
-        for problem in ("missing", "invalid", "duplicate", "negative"):
+        check_international_column_settings(column, spec, columns)
+        for problem in ("missing", "invalid", "duplicate", "negative", "role_email", "disposable_email"):
             if spec.get(problem, "ignore") not in ACTIONS:
                 raise CleanerError(f"Column '{column}': {problem} must be one of {ACTIONS}")
         check_order_column_settings(column, spec, columns)
     for group in settings.get("duplicate_groups", []):
-        if group.get("action", "flag") not in ACTIONS:
-            raise CleanerError(f"duplicate_groups: action must be one of {ACTIONS}")
+        if group.get("action", "flag") not in ACTIONS + ["merge"]:
+            raise CleanerError(f"duplicate_groups: action must be one of {ACTIONS + ['merge']}")
+        if group.get("survivor", "most_complete") not in ("most_complete", "first", "last"):
+            raise CleanerError('duplicate_groups: survivor must be "most_complete", "first" or "last".')
+        if group.get("on_conflict", "review") not in ("review", "keep"):
+            raise CleanerError('duplicate_groups: on_conflict must be "review" or "keep".')
         similar = group.get("similar")
         if similar is not None and (isinstance(similar, bool) or not isinstance(similar, (int, float))
                                     or not 0.5 <= similar <= 1):
             raise CleanerError('duplicate_groups: "similar" must be a number from 0.5 to 1, e.g. 0.9.')
-        for key in ("same", "same_any", "ignore_words"):
+        for key in ("same", "same_any", "ignore_words", "ignore_columns"):
             if key in group and not (isinstance(group[key], list) and all(isinstance(v, str) for v in group[key])):
                 raise CleanerError(f'duplicate_groups: "{key}" must be a list.')
         if ("same" in group or "same_any" in group or "ignore_words" in group) and not similar:
@@ -55,6 +60,31 @@ def check_settings(settings):
     check_order_settings(settings)
     check_orders_report_settings(settings)
     check_inventory_settings(settings)
+
+
+def check_international_column_settings(column, spec, columns):
+    from cleaner.rules.geo import to_iso2
+    where = f"Column '{column}'"
+    if spec.get("phone_format", "e164") not in ("e164", "international"):
+        raise CleanerError(f'{where}: phone_format must be "e164" or "international".')
+    if "default_country" in spec and not to_iso2(str(spec["default_country"])):
+        raise CleanerError(f'{where}: default_country "{spec["default_country"]}" is not a country. Use a name or a code such as "US".')
+    if "country_column" in spec and spec["country_column"] not in columns:
+        raise CleanerError(f'{where}: country_column "{spec["country_column"]}" is not listed under "columns".')
+    choices = {"country": ("iso2", "iso3", "name"), "state": ("abbr", "name"), "url": ("domain", "clean", "https", "linkedin")}
+    for key, allowed in choices.items():
+        if key in spec and spec[key] not in allowed:
+            raise CleanerError(f"{where}: {key} must be one of {list(allowed)}.")
+    for key in ("company", "company_group", "email_typos", "postal_code", "strip_titles", "drop_the"):
+        if key in spec and not isinstance(spec[key], bool):
+            raise CleanerError(f"{where}: {key} must be true or false.")
+    if "keep_caps" in spec and not (isinstance(spec["keep_caps"], list) and all(isinstance(w, str) for w in spec["keep_caps"])):
+        raise CleanerError(f"{where}: keep_caps must be a list of words, e.g. [\"BMW\", \"IBM\"].")
+    if spec.get("postal_code") and not (spec.get("country_column") or spec.get("default_country")):
+        raise CleanerError(f"{where}: postal_code needs country_column or default_country, because postal codes differ by country.")
+    for key in ("role_email", "disposable_email", "email_typos"):
+        if key in spec and spec.get("type") != "email":
+            raise CleanerError(f'{where}: {key} needs "type": "email".')
 
 
 def check_read_settings(options):
@@ -200,8 +230,8 @@ def check_inventory_settings(settings, columns_in_file=None):
 
 def check_order_column_settings(column, spec, columns):
     where = f"Column '{column}'"
-    if spec.get("phone") not in (None, False, True, "bd"):
-        raise CleanerError(f'{where}: phone must be true, false or "bd".')
+    if spec.get("phone") not in (None, False, True, "bd", "intl"):
+        raise CleanerError(f'{where}: phone must be true, false, "bd" or "intl".')
     fmt = spec.get("id_format")
     if fmt is not None and not (isinstance(fmt, dict) and isinstance(fmt.get("prefix"), str)
                                 and isinstance(fmt.get("digits"), int) and not isinstance(fmt["digits"], bool)

@@ -9,11 +9,15 @@ import pandas as pd
 from cleaner.checks.fuzzy import similar_groups
 from cleaner.constants import EMAIL_PATTERN, NUMBER_TYPES
 from cleaner.rules.dates import is_standard_date
+from cleaner.rules.email_kinds import is_disposable, is_role
+from cleaner.rules.geo import is_country, is_postal, is_state, to_iso2
 from cleaner.rules.ids import id_regex
+from cleaner.rules.intl_phone import is_valid_phone
 from cleaner.rules.phone import BD_PHONE
+from cleaner.rules.web import is_url
 
 
-def find_invalid(series, spec):
+def find_invalid(series, spec, countries=None):
     kind = spec.get("type", "text")
     bad = pd.Series(False, index=series.index)
     if kind in NUMBER_TYPES:
@@ -40,6 +44,17 @@ def find_invalid(series, spec):
         bad |= ~series.str.casefold().isin([a.casefold() for a in spec["allowed"]])
     if spec.get("phone") == "bd":
         bad |= ~series.str.fullmatch(BD_PHONE)
+    elif spec.get("phone") == "intl":
+        bad |= ~series.map(is_valid_phone).astype(bool)
+    if spec.get("url"):
+        bad |= ~series.map(lambda v: is_url(v, spec["url"])).astype(bool)
+    if spec.get("country"):
+        bad |= ~series.map(lambda v: is_country(v, spec["country"])).astype(bool)
+    if countries is not None and spec.get("postal_code"):
+        bad |= pd.Series([not is_postal(v, c) if c else False for v, c in zip(series, countries)], index=series.index)
+    if countries is not None and spec.get("state"):
+        bad |= pd.Series([c in ("US", "CA", "AU") and not is_state(v, c) and spec["state"] == "abbr"
+                          for v, c in zip(series, countries)], index=series.index)
     if spec.get("id_format"):
         bad |= ~series.str.fullmatch(id_regex(spec["id_format"]))
     if spec.get("pattern"):
@@ -70,8 +85,21 @@ def validate_rows(df, settings):
 
     for column, spec in present.items():
         record(df.index[df[column] == ""], f"Missing {column}", spec.get("missing", "ignore"))
-        record(df.index[find_invalid(df[column], spec)], f"Invalid {column}",
+        countries = None
+        if spec.get("country_column") in df.columns or spec.get("default_country"):
+            fallback = to_iso2(spec.get("default_country", ""))
+            countries = (df[spec["country_column"]].str.strip().map(to_iso2).replace("", fallback)
+                         if spec.get("country_column") in df.columns else pd.Series(fallback, index=df.index))
+        record(df.index[find_invalid(df[column], spec, countries)], f"Invalid {column}",
                spec.get("invalid", "ignore"))
+        if spec.get("role_email", "ignore") != "ignore":
+            looks = df[column].str.contains("@", regex=False)
+            record(df.index[looks & df[column].map(is_role)], f"Role-based email address in {column} (a shared mailbox, not a person)",
+                   spec["role_email"])
+        if spec.get("disposable_email", "ignore") != "ignore":
+            looks = df[column].str.contains("@", regex=False)
+            record(df.index[looks & df[column].map(is_disposable)], f"Disposable email domain in {column}",
+                   spec["disposable_email"])
         if spec.get("type") in NUMBER_TYPES:
             numbers = pd.to_numeric(df[column], errors="coerce").astype(float)
             record(df.index[(numbers < 0) & np.isfinite(numbers)],
@@ -80,6 +108,8 @@ def validate_rows(df, settings):
     checks = [([c], s.get("duplicate", "ignore"), f"Duplicate {c}", None) for c, s in present.items()]
     for group in settings.get("duplicate_groups", []):
         cols = group["columns"]
+        if group.get("action") == "merge":
+            continue  # done before the checks, see checks/merge.py
         if all(c in present for c in cols) and all(c in present for c in group.get("same", []) + group.get("same_any", [])):
             if group.get("similar"):
                 label = f"Possible duplicate (similar {' + '.join(cols)}" + (
