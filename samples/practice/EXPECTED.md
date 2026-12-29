@@ -33,4 +33,6 @@ All names, companies, phones, and reserved `example.*` emails are invented.
 - Rule: `300 input rows = cleaned + review + errors`.
 
 ## Found problems
-- None. `tests/test_practice_jobs.py` passes (checked on Linux, Python 3.13).
+- **File B, German country names:** `Frankreich` and `Spanien` are not recognised, so about 136 of the 300 rows go to
+  `review` with `Invalid country`. Their values are kept unchanged. `Deutschland`, `Österreich` and `Schweiz` work.
+  The program was not changed; see the strict `xfail` test in `tests/test_review_wave2.py`.

@@ -32,13 +32,11 @@ def _read_csv(path):
 
 
 def _count_categories(series, split_semi=False):
-    """Count privacy-safe categories across a pandas Series."""
+    """Count rows per privacy-safe category: a row counts once, however many columns differ."""
     counts = Counter()
     for raw in series:
-        for part in (str(raw).split("; ") if split_semi else (str(raw),)):
-            cat = categorise_text(part)
-            if cat:
-                counts[cat] += 1
+        parts = str(raw).split("; ") if split_semi else (str(raw),)
+        counts.update({categorise_text(part) for part in parts} - {""})
     return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
 
 
@@ -149,6 +147,9 @@ def main(argv=None):
         out_path = build_client_report(args.run_folder, client_name=args.client_name)
     except (CleanerError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    except ValueError as exc:  # a damaged or re-saved run file; no file content is shown
+        print(f"Error: could not read a run file ({type(exc).__name__}).", file=sys.stderr)
         return 1
     print(f"Wrote {out_path}")
     return 0

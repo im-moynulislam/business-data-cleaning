@@ -56,8 +56,8 @@ Options found in `cleaner.crm_job`:
 - `--file NAME`: pick one file inside `input\` if there are multiple files
 
 What this single command runs, in order:
-1. `verify_inputs` — confirms every file in `input\` still matches `job.json`
-2. `select_input` — picks the single input file (or `--file`)
+1. `verify_inputs` — confirms every file added with `jobs add` still matches `job.json`
+2. `select_input` — picks the single input file (or `--file`); it must have been added with `jobs add`
 3. `clean_file` — cleans into `output\<run_folder>\`
 4. `check_run` — verifies counts, original values in errors, and logged changes (**stops immediately if any problem is found**)
 5. `merge_review` — writes `output\<run_folder>\merge_review.csv`
@@ -115,6 +115,8 @@ First confirm the exact folder name:
 python -m cleaner.jobs list
 ```
 
+If you made the job with `--root`, list it with the same `--root`.
+
 Then delete it (you must type the folder name to confirm, or pass `--yes <folder_name>`):
 
 ```powershell
@@ -135,6 +137,13 @@ Note: normal deletion does not securely erase a disk; copies saved elsewhere are
 - **`This Excel file is password protected`**: Ask the client to remove the password in Excel and resend; never attempt to crack a password.
 - **`This Excel file is not a valid zip archive` / `compresses too much`**: Ask the client to re-export as a clean `.xlsx` or `.csv`.
 - **`This text file contains NUL bytes and is not UTF-16`**: The file is corrupted or binary (not CSV); ask the client for a fresh UTF-8 CSV or `.xlsx` export.
+- **`A run file was changed or removed after the job`**: Do not edit or re-save files in the run folder (only `merge_review.csv`). Run step 4 again.
+- **`The last run did not finish successfully`**: Fix what step 4 reported, run it again, then approve.
+- **`No settings for client`**: Check the `--client` name against the files in `clients\`.
+- **`merge_review.csv lost its columns`** or **`Cannot read merge_review.csv`**: Save it from Excel as **CSV UTF-8** with commas. If columns are gone, run step 4 again.
+- **`merge rows are missing`**: Rows were deleted from `merge_review.csv`. Run step 4 again and mark a bad merge `wrong`.
+- **`The input file was not added with 'jobs add'`**: Do not copy files into `input\` by hand. Use `jobs add`.
+- **`deliver/ could not be filled`**: Send nothing. Close Excel and any program using the job files, then run `--approve` again.
 - **`Not everything could be deleted`**: Close Excel or any other program holding a file open, then run `delete` again.
 
 ## Final checklist

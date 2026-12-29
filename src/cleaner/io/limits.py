@@ -1,5 +1,6 @@
 """Safety limits and pre-read checks for untrusted client input files."""
 
+import codecs
 import zipfile
 from pathlib import Path
 
@@ -52,10 +53,11 @@ def check_excel_zip(path):
 def _looks_like_utf16(raw, encoding):
     """Return True if raw bytes are declared or detected as UTF-16."""
     enc = str(encoding or "auto").lower()
-    if enc.startswith("utf-16"):
-        return True
     if enc != "auto":
-        return False
+        try:  # "utf16", "UTF_16" and "utf-16-le" are all the same family
+            return codecs.lookup(enc).name.startswith("utf-16")
+        except LookupError:
+            return False
     if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
         return True
     # Same BOM-less UTF-16-LE check used by cleaner.io.sniff.decode_bytes.

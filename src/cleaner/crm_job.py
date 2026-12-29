@@ -19,6 +19,8 @@ from cleaner.pipeline import clean_file
 from cleaner.settings.load import load_client
 
 CSV_ENCODING = "utf-8-sig"
+# Error texts after these words can list cells of the input (a file without a header row).
+HIDE_AFTER = ("Columns in the file:", "more than once:")
 
 
 def _select_input_file(job_dir, filename=None):
@@ -31,7 +33,8 @@ def _select_input_file(job_dir, filename=None):
         if target.parent != input_dir.resolve() or not target.is_file():
             raise CleanerError(f"Requested input file not found in input/: {filename}")
         return target
-    files = sorted(p for p in input_dir.iterdir() if p.is_file())
+    files = sorted(p for p in input_dir.iterdir()
+                   if p.is_file() and not p.name.startswith("~$"))  # Excel lock files
     if len(files) != 1:
         raise CleanerError(f"Expected 1 file in input/, found {len(files)}. Use --file to pick one.")
     return files[0]
@@ -50,11 +53,28 @@ def _load_custom_map(map_file):
     return data
 
 
+def _no_values(text):
+    for mark in HIDE_AFTER:
+        if mark in text:
+            text = text.split(mark)[0].rstrip() + " (not shown: check the header row of the input file)"
+    return text
+
+
 def run_crm_job(job_folder, client_name, target, map_file=None, filename=None):
+    """Run every step; a step that raises is named as FAILED."""
+    step = ["verify_inputs"]
+    try:
+        return _run_steps(step, job_folder, client_name, target, map_file, filename)
+    except Exception:
+        print(f"{step[0]}: FAILED")
+        raise
+
+
+def _run_steps(step, job_folder, client_name, target, map_file, filename):
     """Execute verify -> clean -> check -> merge_review -> export -> client_report."""
     if target not in DEFAULT_MAPS:
         raise CleanerError(f"Unknown target '{target}'. Choose 'hubspot' or 'salesforce'.")
-    job_dir, _ = _load_job(job_folder)
+    job_dir, job = _load_job(job_folder)
 
     clear_marker(job_dir)  # an unfinished run must never be approvable
     problems = check_job(job_dir)
@@ -63,9 +83,13 @@ def run_crm_job(job_folder, client_name, target, map_file=None, filename=None):
         return 1
     print("verify_inputs: OK")
 
+    step[0] = "select_input"
     input_file = _select_input_file(job_dir, filename)
+    if input_file.name not in {entry.get("name") for entry in job["files"]}:
+        raise CleanerError("The input file was not added with 'jobs add', so it cannot be verified.")
     print("select_input: OK (1 file)")
 
+    step[0] = "clean_file"
     settings = load_client(client_name)
     custom_map = _load_custom_map(map_file)
     result = clean_file(input_file, settings, client_name, output_folder=job_dir / "output")
@@ -75,18 +99,22 @@ def run_crm_job(job_folder, client_name, target, map_file=None, filename=None):
     e_n = len(result.get("errors", ()))
     print(f"clean_file: OK (cleaned={c_n}, review={r_n}, errors={e_n})")
 
+    step[0] = "check_run"
     check_problems = check_run(input_file, settings, run_folder)
     if check_problems:
         print(f"check_run: FAILED ({len(check_problems)} problem(s))")
         return 1
     print("check_run: OK (0 problems)")
 
+    step[0] = "merge_review"
     _, group_count, row_count = build_merge_review(run_folder)
     print(f"merge_review: OK (groups={group_count}, rows={row_count})")
 
+    step[0] = "export"
     exp = export_run(run_folder, target, custom_map)
     print(f"export: OK (exported={exp['exported']}, skipped={exp['skipped']})")
 
+    step[0] = "client_report"
     build_client_report(run_folder, client_name=client_name)
     print("client_report: OK (1 file)")
     write_marker(job_dir, run_folder, target)
@@ -111,7 +139,10 @@ def main(argv=None):
             parser.error("--client and --target are required unless using --approve.")
         return run_crm_job(args.job_folder, args.client, args.target, args.map_file, args.filename)
     except (CleanerError, OSError) as exc:
-        print(f"FAILED: {exc}", file=sys.stderr)
+        print(f"FAILED: {_no_values(str(exc))}", file=sys.stderr)
+        return 1
+    except Exception as exc:  # the text of an unexpected error could hold client values
+        print(f"FAILED: unexpected error ({type(exc).__name__}). Nothing can be approved.", file=sys.stderr)
         return 1
 
 

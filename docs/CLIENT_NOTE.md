@@ -10,7 +10,7 @@
   - a cleaned file ready for import (plus optional HubSpot or Salesforce import format),
   - a review file showing rows that need a person to check them,
   - a rejected file keeping the original values and the reason each row was held back,
-  - a full change log listing every automatic change made, and
+  - a change log of automatic corrections to values in the cleaned and review files (newly derived columns and some number formatting are not listed), and
   - a one-page summary report (`client_report.html`) containing counts and categories only (no record values).
 
 ## What this service does not do

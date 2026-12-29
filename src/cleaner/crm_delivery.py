@@ -1,6 +1,6 @@
 """Copy the files of the last successful CRM job into deliver/, after the owner's checks."""
 
-import json, shutil
+import contextlib, json, re, shutil
 from pathlib import Path
 
 import pandas as pd
@@ -40,8 +40,15 @@ def _check_merge_decisions(run_dir):
         table = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
     except (UnicodeDecodeError, pd.errors.ParserError) as exc:
         raise CleanerError(f"Cannot read {OUTPUT_NAME}. Save it as 'CSV UTF-8'.") from exc
-    if not {"group", "decision"} <= set(table.columns):
+    if not {"group", "role", "_source_row", "decision"} <= set(table.columns):
         raise CleanerError(f"{OUTPUT_NAME} lost its columns. Save it as a comma-separated CSV UTF-8.")
+    errors = pd.read_csv(next(run_dir.glob("*_errors.csv")), dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    merged = {row for row, why in zip(errors["_source_row"], errors["_error_reason"])
+              if re.search(r"Merged into row \d+", why)}
+    lost = merged - set(table.loc[table["role"].str.strip() == "removed", "_source_row"].str.strip())
+    if lost:
+        raise CleanerError(f"Approve refused: {len(lost)} merge rows are missing from {OUTPUT_NAME}. "
+                           "Mark a bad merge 'wrong' instead of deleting it. Run the job again.")
     rows = table[table["group"].str.strip() != ""]
     bad = sum(rows["decision"].str.strip().str.casefold() != "correct")
     if bad:
@@ -58,17 +65,24 @@ def approve_job(job_folder):
     except (OSError, json.JSONDecodeError) as exc:
         raise CleanerError("The last run did not finish successfully. Run the job first.") from exc
     run_dir = job_dir / data["run"]
-    checked = _check_merge_decisions(run_dir)
     sources = [run_dir / name for name in data["files"]]
     if any(not p.is_file() or _sha256(p) != data["files"][p.name] for p in sources):
         raise CleanerError("A run file was changed or removed after the job. Run the job again.")
+    checked = _check_merge_decisions(run_dir)
     print(f"merge_review_check: OK ({checked} row(s) approved)")
 
     deliver_dir = job_dir / "deliver"
     deliver_dir.mkdir(exist_ok=True)
-    for old in _deliverables(deliver_dir):  # never mix with files of an earlier run
-        old.unlink()
-    for source in sources:
-        shutil.copy2(source, deliver_dir / source.name)
+    try:
+        for old in _deliverables(deliver_dir):  # never mix with files of an earlier run
+            old.unlink()
+        for source in sources:
+            shutil.copy2(source, deliver_dir / source.name)
+    except OSError as exc:  # usually a file that is open in Excel: leave no half delivery behind
+        for partial in _deliverables(deliver_dir):
+            with contextlib.suppress(OSError):
+                partial.unlink()
+        raise CleanerError("deliver/ could not be filled. Send nothing from it. Close Excel and any program "
+                           "using these files, then run --approve again.") from exc
     print(f"deliver: OK ({len(sources)} file(s) copied)")
     return len(sources)

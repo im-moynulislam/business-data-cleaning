@@ -35,12 +35,24 @@ FIXED_CATEGORIES = (
     ("disposable email", "Disposable email domain"), ("missing required", "Missing required value"),
     ("duplicate", "Duplicate record"), ("test record", "Test or placeholder record"),
     ("removed commas / currency symbol", "Commas or currency symbols removed"),
-    ("trimmed spaces", "Extra spaces removed"), ("converted to lowercase", "Converted to lowercase"),
+    ("trimmed spaces", "Extra spaces removed"), ("converted to lowercase", "Converted to lowercase"), ("converted to uppercase", "Converted to uppercase"),
     ("removed unit text", "Unit words removed from numbers"), ("k written as", "Short number written in full"),
     ("excel date number", "Excel date number written as a date"),
     ("removed hidden", "Hidden characters removed"), ("title", "Title removed from name"),
     ("missing", "Missing value"), ("role-based email", "Shared mailbox email"),
     ("possible duplicate", "Possible duplicate"), ("negative", "Negative number"),
+    ("null-like value", "Placeholder cleared"), ("standardised capitalisation", "Capitals and spaces tidied"),
+    ("phone number written", "Phone number formatted"), ("id written in the usual form", "ID formatted"),
+    ("bangla digits", "Bangla digits converted"), ("number written in words", "Number words written as digits"),
+    ("replaced using client", "Replaced using your rule"), ("removed phone separators", "Phone number formatted"),
+    ("empty value replaced by the default", "Default value filled in"),
+    ("kept from the duplicate", "Kept from a duplicate row"), ("email domain corrected", "Email domain corrected"),
+    ("percent turned into an amount", "Percent turned into an amount"),
+    ("company name written like", "Company name made consistent"),
+    ("code filled in", "Filled from your reference list"), ("code written as in", "Matched to your reference list"),
+    ("empty value filled in from the reference", "Filled from your reference list"),
+    ("sku identified", "Product code identified"), ("product name changed", "Product name made consistent"),
+    ("invalid", "Invalid value"),  # after the more exact "invalid ..." lines
 )
 
 
@@ -51,6 +63,8 @@ def categorise_text(raw):
         return ""
     if VALUE_PAIR_RE.search(text):  # "column: 'a' vs 'b' (row N)"
         return "Conflicting values across duplicates"
+    if text.casefold() == "removed .0":
+        return "Trailing .0 removed"
     head = QUOTED_RE.sub(" ", CUT_RE.split(text, maxsplit=1)[0])
     head = re.sub(r"\s+", " ", DIGITS_RE.sub(" ", head).casefold()).strip(" -.,;")
     for prefix, label in FIXED_CATEGORIES:
