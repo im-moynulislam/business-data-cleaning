@@ -44,8 +44,8 @@ def apply_canonical(cleaned, original, changes, settings):
         filled = cleaned[column][cleaned[column] != ""]
         if canon == "auto":
             groups = defaultdict(Counter)
-            for value in filled:
-                groups[spelling_key(value)][value] += 1
+            for value, count in Counter(filled).items():
+                groups[spelling_key(value)][value] += count
             floor = max(3, 0.01 * len(filled))
             ranked = sorted(((k, c) for k, c in groups.items() if sum(c.values()) >= floor and k),
                             key=lambda kc: (-sum(kc[1].values()), kc[0]))
@@ -59,11 +59,16 @@ def apply_canonical(cleaned, original, changes, settings):
             known = {spelling_key(c): c.strip() for c in canon}
         if not known:
             continue
+        answers, changed = {}, {}  # the answer depends only on the value, and values repeat a lot
         for row, value in filled.items():
-            hit = closest_key(spelling_key(value), known)
-            if hit is not None and known[hit] != value:
-                cleaned.at[row, column] = known[hit]
-                updates.append((row, column, known[hit], f"changed to the usual spelling: {value} -> {known[hit]}"))
+            if value not in answers:
+                hit = closest_key(spelling_key(value), known)
+                answers[value] = known[hit] if hit is not None and known[hit] != value else None
+            if answers[value] is not None:
+                changed[row] = answers[value]
+                updates.append((row, column, answers[value], f"changed to the usual spelling: {value} -> {answers[value]}"))
+        if changed:  # one write per column: single-cell writes into a big table are very slow
+            cleaned.loc[list(changed), column] = list(changed.values())
     return cleaned, merge_changes(changes, updates, original)
 
 

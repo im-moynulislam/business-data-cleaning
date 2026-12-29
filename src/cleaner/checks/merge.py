@@ -48,37 +48,45 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
     cleaned[MERGED_FROM] = ""
     data_columns = [c for c in cleaned.columns if not c.startswith("_")]
     order = {row: i for i, row in enumerate(cleaned.index)}
+    # Read and write plain arrays: single-cell access on a big table is very slow.
+    # Edited columns are put back into the table once per group, so the next group sees them.
+    data = {c: cleaned[c].to_numpy(dtype=object, copy=True) for c in [*data_columns, MERGED_FROM]}
     merged_away, conflicts, updates = {}, {}, []
     for group in groups:
         active = cleaned.drop(index=list(merged_away))
         match_columns = (set(group["columns"]) | set(group.get("same", [])) | set(group.get("same_any", []))
                          | set(group.get("ignore_columns", [])))
         match_columns |= {c for c in data_columns if c == "id" or c.endswith("_id")}  # identifiers differ by nature
+        touched = {MERGED_FROM}
         for rows in _clusters(active, group, present):
             rows = sorted(rows, key=order.get)
-            filled = {r: sum(1 for c in data_columns if cleaned.at[r, c] != "") for r in rows}
+            filled = {r: sum(1 for c in data_columns if data[c][order[r]] != "") for r in rows}
             how = group.get("survivor", "most_complete")
             survivor = (rows[0] if how == "first" else rows[-1] if how == "last"
                         else max(rows, key=lambda r: (filled[r], -order[r])))
             others = sorted((r for r in rows if r != survivor), key=lambda r: (-filled[r], order[r]))
             clash = []
             for column in data_columns:
-                mine = cleaned.at[survivor, column]
+                mine = data[column][order[survivor]]
                 for other in others:
-                    theirs = cleaned.at[other, column]
+                    theirs = data[column][order[other]]
                     if theirs == "":
                         continue
                     if mine == "":
-                        cleaned.at[survivor, column] = mine = theirs
+                        data[column][order[survivor]] = mine = theirs
+                        touched.add(column)
                         updates.append((survivor, column, theirs, f"filled from the duplicate on row {other}"))
                     elif _norm(mine) != _norm(theirs) and column not in match_columns:
                         clash.append(f"{column}: '{mine}' vs '{theirs}' (row {other})")
             label = ", ".join(map(str, others))
-            cleaned.at[survivor, MERGED_FROM] = (cleaned.at[survivor, MERGED_FROM] + ", " if cleaned.at[survivor, MERGED_FROM] else "") + label
+            merged = data[MERGED_FROM]
+            merged[order[survivor]] = (merged[order[survivor]] + ", " if merged[order[survivor]] else "") + label
             for other in others:
                 merged_away[other] = f"Merged into row {survivor} (same {' + '.join(group['columns'])})"
-                if cleaned.at[other, MERGED_FROM]:  # that row had absorbed others earlier
-                    cleaned.at[survivor, MERGED_FROM] += ", " + cleaned.at[other, MERGED_FROM]
+                if merged[order[other]]:  # that row had absorbed others earlier
+                    merged[order[survivor]] += ", " + merged[order[other]]
             if clash and group.get("on_conflict", "review") == "review":
                 conflicts[survivor] = f"Merged rows {label}; the values differ: " + "; ".join(clash[:4])
+        for column in touched:
+            cleaned[column] = data[column]
     return cleaned, merge_changes(changes, updates, original), merged_away, conflicts

@@ -1,5 +1,6 @@
 pandas>=2.0
 numpy
 openpyxl
+xlsxwriter
 phonenumbers>=8.13
 streamlit>=1.40
