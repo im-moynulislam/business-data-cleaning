@@ -28,7 +28,7 @@ DEFAULT_MAPS = {
 }
 # Same consent/suppression terms used by cleaner.checks.merge.
 CONSENT_TERMS = (
-    "unsub", "opt_out", "optout", "opted_out", "do_not", "donot",
+    "unsub", "opt_out", "optout", "opted_out", "optedout", "opted_in", "optedin", "do_not", "donot",
     "no_contact", "dnc", "bounce", "opt_in", "optin", "consent", "subscribed",
 )
 SAFE_NUM_OR_PHONE = re.compile(r"[+-](?:\d+(?:[.,]\d+)?|\s*\d[\d\s().\-]*(?:;ext=\d+)?)\Z")
@@ -62,13 +62,15 @@ def _safe_cell(value):
     return text, False
 
 
-def _skip_reason(row, target):
+def _skip_reason(row, target, mapping):
     """Return a reason string if required fields for target are missing, else ''."""
+    def has(field):  # any column that fills that CRM field counts, whatever --map calls it
+        headers = {DEFAULT_MAPS[target][field], mapping.get(field)} - {None, ""}
+        return any(row.get(c, "").strip() for c, header in mapping.items() if header in headers)
+
     if target == "hubspot":
-        has_email = bool(row.get("email", "").strip())
-        has_name = bool(row.get("first_name", "").strip() or row.get("last_name", "").strip())
-        return "" if (has_email or has_name) else "Missing email and name"
-    missing = [col for col in ("last_name", "company") if not row.get(col, "").strip()]
+        return "" if (has("email") or has("first_name") or has("last_name")) else "Missing email and name"
+    missing = [col for col in ("last_name", "company") if not has(col)]
     return f"Missing {', '.join(missing)}" if missing else ""
 
 
@@ -102,6 +104,8 @@ def export_run(run_folder, target, custom_map=None):
     kept_pairs = [(c, mapping[c]) for c in data_cols if mapping.get(c)]
     dropped_cols = [c for c in data_cols if not mapping.get(c)]
     out_headers = [header for _, header in kept_pairs]
+    if len(set(out_headers)) != len(out_headers):
+        raise CleanerError("Two columns are mapped to the same CRM header. Map one of them to null in --map.")
 
     out_path = folder / f"export_{target}.csv"
     skipped_path = folder / f"export_{target}_skipped.csv"
@@ -112,11 +116,11 @@ def export_run(run_folder, target, custom_map=None):
         skipped_path.open("w", encoding="utf-8", newline="") as skip_f,
     ):
         out_w, skip_w = csv.writer(out_f), csv.writer(skip_f)
-        out_w.writerow(out_headers)
-        skip_w.writerow([*data_cols, "skip_reason"])
+        out_w.writerow([_safe_cell(h)[0] for h in out_headers])
+        skip_w.writerow([*(_safe_cell(c)[0] for c in data_cols), "skip_reason"])
 
         for rec in df.to_dict(orient="records"):
-            reason = _skip_reason(rec, target)
+            reason = _skip_reason(rec, target, mapping)
             if reason:
                 row_vals = []
                 for col in data_cols:
@@ -161,6 +165,9 @@ def main(argv=None):
         res = export_run(args.run_folder, args.target, custom_map)
     except (CleanerError, OSError, json.JSONDecodeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    except ValueError as exc:  # a damaged or re-saved file; no file content is shown
+        print(f"Error: could not read a file ({type(exc).__name__}).", file=sys.stderr)
         return 1
 
     print(f"Exported {res['exported']} row(s), skipped {res['skipped']} row(s) "

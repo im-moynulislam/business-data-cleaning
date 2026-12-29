@@ -1,5 +1,7 @@
 """Hidden and look-alike characters that copy-paste and web forms leave in cells."""
 
+import unicodedata
+
 import re
 
 # Zero-width space, word joiner, byte-order mark, soft hyphen. The zero-width joiners
@@ -23,3 +25,10 @@ def tidy_unicode(text):
         return text
     text = HIDDEN.sub("", text).translate(TRANSLATE)
     return re.sub("[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text)
+
+
+def words_only(text):
+    """Punctuation becomes a space. Vowel signs (Bangla, Hindi ...) are part of the word and stay."""
+    text = unicodedata.normalize("NFC", text)
+    return "".join(ch if ch.isalnum() or ch.isspace() or unicodedata.category(ch)[0] == "M" else " "
+                   for ch in text if unicodedata.category(ch) != "Cf")  # Cf: invisible joiners
