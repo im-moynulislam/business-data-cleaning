@@ -25,6 +25,11 @@ src/cleaner/
   results.py            builds the cleaned / review / errors tables
   pipeline.py           clean_file: runs all of the above in order
   cli.py                the command line
+  check_run.py          proves a finished run lost and invented nothing
+  merge_review.py       side-by-side sheet for checking every merge by hand
+  exports.py            import files for HubSpot and Salesforce (see EXPORTS.md)
+  jobs.py               one private folder per client job
+  job_delete.py         safe deletion that never follows links
 tests/                  one file per topic, golden tests, structure tests
 samples/                small files to try, samples/projects/* with expected outputs
 clients/                one settings file per client (your own files are not uploaded)
