@@ -55,6 +55,15 @@ def add_note(notes, text):
 
 # ---------------------------------------------------------------- text files
 
+def _first_lines(text, count=60):
+    """A start of the text that holds its first `count` lines whole, which is all
+    sniff_delimiter looks at. Given everything, it would copy the whole file."""
+    size = 65536
+    while size < len(text) and len(text[:size].splitlines()) <= count:
+        size *= 2
+    return text[:size]
+
+
 def read_csv_rows(path, options=None, notes=None):
     """Return [(line number in the file, [values])], skipping blank lines.
     The encoding (UTF-8, UTF-16, Windows-1252 ...) and the separator (, ; tab |) are detected."""
@@ -63,17 +72,24 @@ def read_csv_rows(path, options=None, notes=None):
     text, encoding, note = decode_bytes(path.read_bytes(), options.get("encoding", "auto"))
     if note:
         add_note(notes, note)
-    delimiter = sniff_delimiter(text, options.get("delimiter", "auto"), path.suffix.lower())
+    delimiter = sniff_delimiter(_first_lines(text), options.get("delimiter", "auto"), path.suffix.lower())
     if delimiter != ",":
         add_note(notes, f"The columns are separated by a {DELIMITER_NAMES.get(delimiter, delimiter)}, not a comma. Read correctly.")
+    # Read from UTF-8 bytes: io.StringIO would hold a copy with 4 bytes per character.
+    # "surrogatepass" keeps the lone surrogates that a chosen encoding (e.g. UTF-7) can produce.
+    data = text.encode("utf-8", "surrogatepass")
+    del text
+    stream = io.TextIOWrapper(io.BytesIO(data), encoding="utf-8", errors="surrogatepass", newline="")
+    del data
     rows = []
-    reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True)
+    seen = {}  # each repeated cell value is stored once
+    reader = csv.reader(stream, delimiter=delimiter, strict=True)
     try:
         start = 1
         for values in reader:
             # Only truly blank lines are skipped. A row like ",,," is real and gets checked.
             if len(values) > 1 or (values and values[0].strip()):
-                rows.append((start, values))
+                rows.append((start, [seen.setdefault(value, value) for value in values]))
             start = reader.line_num + 1
     except csv.Error as error:
         raise CleanerError(f"The CSV is broken near line {reader.line_num}: {error}")
