@@ -16,6 +16,7 @@ import pandas as pd
 from openpyxl import load_workbook
 
 from cleaner.errors import CleanerError
+from cleaner.io.limits import check_excel_zip, check_file_size, check_text_file
 from cleaner.io.sniff import DELIMITER_NAMES, decode_bytes, sniff_delimiter
 
 EXCEL_SUFFIXES = (".xlsx", ".xlsm")
@@ -99,6 +100,7 @@ def read_csv_rows(path, options=None, notes=None):
 # --------------------------------------------------------------------- Excel
 
 def _open_book(path):
+    check_excel_zip(path)
     try:
         return load_workbook(path, data_only=True)
     except Exception as error:
@@ -386,6 +388,7 @@ def _rows_for(path, sheet, options, notes):
         return read_sqlite_rows(path, sheet, notes)
     if suffix == ".pdf":
         raise CleanerError("PDF files cannot be read yet. Export the table from the PDF to Excel or CSV first.")
+    check_text_file(path, options.get("encoding", "auto"))
     return read_csv_rows(path, options, notes)
 
 
@@ -423,8 +426,11 @@ def read_table(path, sheet=None, options=None):
     options = dict(options or {})
     if not path.is_file():
         raise CleanerError(f"Could not find '{path}'.")
+    check_file_size(path)
     sheet = sheet or options.get("sheet")
     notes = []
+    if path.suffix.lower() == ".xlsm":
+        add_note(notes, "This is a macro-enabled workbook (.xlsm). Only data was read; macros were ignored.")
     if sheet == "all" and path.suffix.lower() in EXCEL_SUFFIXES:
         table = read_all_sheets(path, options, notes)
     else:

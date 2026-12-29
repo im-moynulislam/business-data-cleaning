@@ -25,6 +25,11 @@ src/cleaner/
   results.py            builds the cleaned / review / errors tables
   pipeline.py           clean_file: runs all of the above in order
   cli.py                the command line
+  crm_job.py            runs a whole CRM job in one command
+  crm_delivery.py       fills deliver/ after the owner's approval
+  client_report.py      one-page report for the client
+  report_categories.py  fixed categories, so the report shows no client values
+  io/limits.py          refuses dangerous or oversized input files
   check_run.py          proves a finished run lost and invented nothing
   merge_review.py       side-by-side sheet for checking every merge by hand
   exports.py            import files for HubSpot and Salesforce (see EXPORTS.md)

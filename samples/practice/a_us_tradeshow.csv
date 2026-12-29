@@ -1,0 +1,303 @@
+﻿RowMend Practice - US Trade Show Leads
+Synthetic data only; reserved example.* domains
+lead_id,first_name,last_name,company,email,phone,state,country,unsubscribed,created_date
+US-0001,Ada,Lovelace,Acme Labs Inc,ada.lovelace@example.com,(415) 555-0101,CA,US,yes,2025-03-10
+US-0002,Ada,Lovelace,Acme Labs Inc,ada.lovelace@example.com,415.555.0101,California,USA,no,2025-03-11
+US-0003,Grace,Hopper,Northstar Freight,not-an-email,(212) 555-0102,NY,US,no,2025-03-12
+,Alan,Turing,Harbor Tools,alan.turing@example.org,(312) 555-0103,IL,US,no,2025-03-13
+US-0005,Maya,Patel,Cedar Analytics,maya.patel@example.net,123,TX,US,no,2025-03-14
+US-0006,Linus,Carter,Summit Retail,linus.carter.6@example.net,1-312-555-4105,CA,US,yes,2025-09-16
+US-0007,Alan,Hill,Cedar Analytics,alan.hill.7@example.net,(212) 555-7055,NY,US,no,2025-07-10
+US-0008,Clara,Hill,Cedar Analytics,clara.hill.8@example.net,(212) 555-6709,WA,US,no,2025-02-18
+US-0009,Omar,Hopper,Summit Retail,omar.hopper.9@example.net,312.555.2804,WA,US,no,2025-10-16
+US-0010,Clara,Hill,Northstar Freight,clara.hill.10@example.org,+1 415-555-7155,TX,US,yes,2025-11-09
+US-0011,Alan,Brooks,Summit Retail,alan.brooks.11@example.com,(617) 555-1042,IL,US,no,2025-09-05
+US-0012,Devon,Carter,Harbor Tools,devon.carter.12@example.com,(312) 555-5895,WA,US,no,2025-06-13
+US-0013,Eli,Hopper,Summit Retail,eli.hopper.13@example.com,(312) 555-3857,NY,US,yes,2025-08-07
+US-0014,Linus,Patel,Cedar Analytics,linus.patel.14@example.com,(312) 555-2512,TX,US,yes,2025-03-17
+US-0015,Grace,Reed,Summit Retail,grace.reed.15@example.org,1-512-555-3292,WA,US,yes,2025-04-11
+US-0016,Omar,Singh,Harbor Tools,omar.singh.16@example.net,+1 512-555-4705,WA,US,yes,2025-12-22
+US-0017,Eli,Lovelace,Summit Retail,eli.lovelace.17@example.org,+1 617-555-2807,CA,US,yes,2025-08-11
+US-0018,Maya,Singh,Northstar Freight,maya.singh.18@example.com,(512) 555-4037,NY,US,no,2025-09-10
+US-0019,Maya,Lovelace,Harbor Tools,maya.lovelace.19@example.com,512.555.3677,CA,US,yes,2025-09-26
+US-0020,Devon,Carter,Acme Labs,devon.carter.20@example.net,(512) 555-1216,CA,US,yes,2025-11-12
+US-0021,Omar,Patel,Acme Labs,omar.patel.21@example.org,(312) 555-1048,TX,US,no,2025-10-04
+US-0022,Maya,Reed,Cedar Analytics,maya.reed.22@example.net,(617) 555-3852,NY,US,no,2025-03-06
+US-0023,Grace,Singh,Northstar Freight,grace.singh.23@example.net,1-312-555-8496,CA,US,yes,2025-01-03
+US-0024,Grace,Hill,Cedar Analytics,grace.hill.24@example.com,415.555.3179,IL,US,no,2025-05-08
+US-0025,Nadia,Lovelace,Cedar Analytics,nadia.lovelace.25@example.org,312.555.6610,CA,US,yes,2025-03-25
+US-0026,Alan,Reed,Acme Labs,alan.reed.26@example.org,1-512-555-1240,WA,US,yes,2025-03-02
+US-0027,Omar,Hill,Acme Labs,omar.hill.27@example.org,312.555.7415,TX,US,no,2025-11-23
+US-0028,Alan,Patel,Cedar Analytics,alan.patel.28@example.net,512.555.4731,IL,US,no,2025-02-04
+US-0029,Ada,Lovelace,Harbor Tools,ada.lovelace.29@example.com,415.555.1766,CA,US,yes,2025-10-02
+US-0030,Alan,Brooks,Harbor Tools,alan.brooks.30@example.org,1-415-555-2704,NY,US,no,2025-04-22
+US-0031,Omar,Brooks,Northstar Freight,omar.brooks.31@example.org,1-415-555-2622,CA,US,yes,2025-04-01
+US-0032,Grace,Lovelace,Northstar Freight,grace.lovelace.32@example.net,312.555.5089,NY,US,no,2025-06-12
+US-0033,Maya,Turing,Acme Labs,maya.turing.33@example.com,+1 212-555-4932,WA,US,no,2025-02-05
+US-0034,Linus,Brooks,Harbor Tools,linus.brooks.34@example.net,(312) 555-3154,WA,US,no,2025-06-02
+US-0035,Clara,Carter,Northstar Freight,clara.carter.35@example.net,+1 212-555-2734,WA,US,yes,2025-08-13
+US-0036,Grace,Nguyen,Cedar Analytics,grace.nguyen.36@example.net,(212) 555-7842,NY,US,yes,2025-05-16
+US-0037,Devon,Carter,Acme Labs,devon.carter.37@example.net,+1 212-555-3473,NY,US,yes,2025-12-27
+US-0038,Maya,Brooks,Acme Labs,maya.brooks.38@example.org,1-312-555-9861,CA,US,no,2025-12-07
+US-0039,Maya,Reed,Summit Retail,maya.reed.39@example.org,1-512-555-2971,IL,US,yes,2025-02-05
+US-0040,Linus,Hill,Northstar Freight,linus.hill.40@example.com,+1 212-555-1429,TX,US,yes,2025-04-05
+US-0041,Alan,Hopper,Acme Labs,alan.hopper.41@example.com,415.555.9596,CA,US,yes,2025-12-25
+US-0042,Linus,Brooks,Summit Retail,linus.brooks.42@example.org,1-212-555-5440,NY,US,no,2025-04-17
+US-0043,Alan,Lovelace,Acme Labs,alan.lovelace.43@example.com,+1 512-555-5818,TX,US,yes,2025-02-06
+US-0044,Grace,Brooks,Acme Labs,grace.brooks.44@example.com,212.555.6432,CA,US,yes,2025-02-20
+US-0045,Maya,Hopper,Cedar Analytics,maya.hopper.45@example.com,512.555.7703,CA,US,no,2025-02-27
+US-0046,Maya,Reed,Summit Retail,maya.reed.46@example.org,312.555.3742,WA,US,no,2025-03-11
+US-0047,Linus,Singh,Harbor Tools,linus.singh.47@example.com,(512) 555-7357,IL,US,no,2025-12-18
+US-0048,Ada,Patel,Northstar Freight,ada.patel.48@example.com,(212) 555-6037,CA,US,no,2025-06-16
+US-0049,Devon,Turing,Harbor Tools,devon.turing.49@example.net,1-415-555-2771,TX,US,yes,2025-12-01
+US-0050,Alan,Reed,Acme Labs,alan.reed.50@example.com,+1 312-555-1286,WA,US,no,2025-01-20
+US-0051,Nadia,Reed,Cedar Analytics,nadia.reed.51@example.net,+1 512-555-7111,WA,US,no,2025-09-12
+US-0052,Ada,Hopper,Cedar Analytics,ada.hopper.52@example.org,(212) 555-3045,NY,US,no,2025-01-09
+US-0053,Nadia,Hill,Summit Retail,nadia.hill.53@example.com,(212) 555-5780,WA,US,no,2025-04-01
+US-0054,Eli,Hopper,Northstar Freight,eli.hopper.54@example.net,1-415-555-9273,IL,US,yes,2025-08-23
+US-0055,Omar,Hill,Summit Retail,omar.hill.55@example.net,(212) 555-8113,TX,US,no,2025-04-06
+US-0056,Eli,Singh,Harbor Tools,eli.singh.56@example.org,+1 312-555-1831,TX,US,no,2025-09-10
+US-0057,Omar,Hopper,Harbor Tools,omar.hopper.57@example.com,617.555.1268,TX,US,no,2025-07-27
+US-0058,Devon,Carter,Summit Retail,devon.carter.58@example.org,1-212-555-2640,WA,US,no,2025-04-18
+US-0059,Clara,Hopper,Cedar Analytics,clara.hopper.59@example.com,1-617-555-3318,CA,US,yes,2025-07-20
+US-0060,Ada,Singh,Acme Labs,ada.singh.60@example.com,1-512-555-5189,WA,US,no,2025-09-24
+US-0061,Devon,Singh,Harbor Tools,devon.singh.61@example.org,512.555.7576,NY,US,no,2025-04-04
+US-0062,Nadia,Reed,Cedar Analytics,nadia.reed.62@example.net,+1 512-555-7123,WA,US,yes,2025-06-22
+US-0063,Alan,Reed,Northstar Freight,alan.reed.63@example.net,+1 212-555-8096,WA,US,no,2025-02-24
+US-0064,Omar,Reed,Northstar Freight,omar.reed.64@example.net,(415) 555-1780,NY,US,yes,2025-04-08
+US-0065,Eli,Patel,Acme Labs,eli.patel.65@example.com,1-312-555-3764,WA,US,yes,2025-12-24
+US-0066,Clara,Singh,Acme Labs,clara.singh.66@example.net,+1 415-555-4916,WA,US,yes,2025-06-22
+US-0067,Maya,Patel,Summit Retail,maya.patel.67@example.org,212.555.6773,WA,US,yes,2025-06-22
+US-0068,Eli,Turing,Northstar Freight,eli.turing.68@example.org,1-312-555-8839,WA,US,yes,2025-08-08
+US-0069,Eli,Hopper,Northstar Freight,eli.hopper.69@example.com,+1 512-555-6915,CA,US,yes,2025-08-25
+US-0070,Omar,Nguyen,Summit Retail,omar.nguyen.70@example.org,(312) 555-5359,IL,US,no,2025-06-02
+US-0071,Omar,Patel,Cedar Analytics,omar.patel.71@example.net,+1 415-555-4571,TX,US,yes,2025-02-15
+US-0072,Ada,Hopper,Summit Retail,ada.hopper.72@example.com,(512) 555-2732,WA,US,no,2025-08-08
+US-0073,Ada,Nguyen,Northstar Freight,ada.nguyen.73@example.com,415.555.3364,IL,US,yes,2025-12-19
+US-0074,Nadia,Carter,Cedar Analytics,nadia.carter.74@example.org,1-415-555-3352,NY,US,no,2025-11-07
+US-0075,Eli,Hopper,Harbor Tools,eli.hopper.75@example.org,1-312-555-6897,IL,US,yes,2025-05-18
+US-0076,Nadia,Lovelace,Harbor Tools,nadia.lovelace.76@example.net,(415) 555-5159,IL,US,no,2025-01-22
+US-0077,Alan,Reed,Harbor Tools,alan.reed.77@example.org,+1 212-555-2794,NY,US,no,2025-12-26
+US-0078,Maya,Reed,Northstar Freight,maya.reed.78@example.org,312.555.1002,NY,US,no,2025-06-17
+US-0079,Alan,Brooks,Harbor Tools,alan.brooks.79@example.org,(415) 555-5390,WA,US,no,2025-05-16
+US-0080,Linus,Hopper,Cedar Analytics,linus.hopper.80@example.org,1-617-555-9236,WA,US,no,2025-02-15
+US-0081,Alan,Singh,Summit Retail,alan.singh.81@example.net,+1 212-555-7314,NY,US,yes,2025-06-19
+US-0082,Devon,Hopper,Acme Labs,devon.hopper.82@example.com,415.555.1543,NY,US,yes,2025-06-07
+US-0083,Clara,Hill,Northstar Freight,clara.hill.83@example.org,1-617-555-1170,TX,US,no,2025-06-01
+US-0084,Clara,Brooks,Acme Labs,clara.brooks.84@example.com,(617) 555-3510,TX,US,yes,2025-02-28
+US-0085,Ada,Brooks,Harbor Tools,ada.brooks.85@example.net,+1 512-555-9541,TX,US,no,2025-04-09
+US-0086,Linus,Brooks,Acme Labs,linus.brooks.86@example.com,1-617-555-5091,IL,US,no,2025-02-08
+US-0087,Omar,Hopper,Northstar Freight,omar.hopper.87@example.org,(415) 555-7529,TX,US,no,2025-03-21
+US-0088,Grace,Brooks,Harbor Tools,grace.brooks.88@example.net,512.555.6573,NY,US,yes,2025-12-01
+US-0089,Alan,Singh,Cedar Analytics,alan.singh.89@example.org,1-312-555-8093,IL,US,no,2025-04-01
+US-0090,Devon,Turing,Summit Retail,devon.turing.90@example.com,+1 512-555-5113,WA,US,yes,2025-07-19
+US-0091,Grace,Singh,Cedar Analytics,grace.singh.91@example.net,+1 512-555-4861,TX,US,no,2025-04-12
+US-0092,Alan,Brooks,Harbor Tools,alan.brooks.92@example.com,+1 312-555-2526,IL,US,yes,2025-06-06
+US-0093,Devon,Brooks,Harbor Tools,devon.brooks.93@example.org,1-415-555-8974,IL,US,no,2025-11-15
+US-0094,Eli,Lovelace,Cedar Analytics,eli.lovelace.94@example.net,+1 617-555-4966,TX,US,no,2025-01-10
+US-0095,Eli,Hopper,Harbor Tools,eli.hopper.95@example.com,+1 617-555-1303,TX,US,no,2025-02-07
+US-0096,Omar,Turing,Harbor Tools,omar.turing.96@example.net,+1 212-555-2772,TX,US,yes,2025-06-24
+US-0097,Omar,Patel,Acme Labs,omar.patel.97@example.org,(512) 555-1373,NY,US,no,2025-11-01
+US-0098,Eli,Hill,Northstar Freight,eli.hill.98@example.net,1-512-555-9869,NY,US,yes,2025-08-20
+US-0099,Nadia,Patel,Cedar Analytics,nadia.patel.99@example.com,1-512-555-5545,IL,US,yes,2025-06-17
+US-0100,Linus,Hopper,Summit Retail,linus.hopper.100@example.org,+1 512-555-3689,NY,US,yes,2025-05-04
+US-0101,Omar,Patel,Summit Retail,omar.patel.101@example.net,+1 212-555-3065,WA,US,yes,2025-03-13
+US-0102,Eli,Hopper,Cedar Analytics,eli.hopper.102@example.com,+1 512-555-9595,CA,US,no,2025-09-26
+US-0103,Nadia,Hill,Cedar Analytics,nadia.hill.103@example.org,415.555.6288,NY,US,yes,2025-07-10
+US-0104,Alan,Lovelace,Cedar Analytics,alan.lovelace.104@example.com,+1 617-555-4302,TX,US,no,2025-01-02
+US-0105,Alan,Brooks,Northstar Freight,alan.brooks.105@example.com,+1 415-555-7357,TX,US,no,2025-03-14
+US-0106,Nadia,Carter,Northstar Freight,nadia.carter.106@example.org,(212) 555-3835,IL,US,no,2025-08-06
+US-0107,Nadia,Lovelace,Acme Labs,nadia.lovelace.107@example.net,+1 512-555-4974,NY,US,yes,2025-06-03
+US-0108,Alan,Carter,Northstar Freight,alan.carter.108@example.com,212.555.8293,CA,US,no,2025-05-08
+US-0109,Clara,Carter,Acme Labs,clara.carter.109@example.net,1-212-555-4810,NY,US,no,2025-06-05
+US-0110,Alan,Patel,Acme Labs,alan.patel.110@example.net,312.555.4265,WA,US,no,2025-10-14
+US-0111,Ada,Nguyen,Cedar Analytics,ada.nguyen.111@example.com,+1 617-555-4953,NY,US,yes,2025-04-16
+US-0112,Linus,Lovelace,Summit Retail,linus.lovelace.112@example.com,1-512-555-4188,TX,US,yes,2025-04-03
+US-0113,Linus,Brooks,Cedar Analytics,linus.brooks.113@example.net,+1 415-555-2682,IL,US,no,2025-02-04
+US-0114,Ada,Turing,Cedar Analytics,ada.turing.114@example.org,312.555.7996,TX,US,yes,2025-01-05
+US-0115,Devon,Hill,Cedar Analytics,devon.hill.115@example.com,(617) 555-1656,TX,US,no,2025-04-03
+US-0116,Nadia,Carter,Summit Retail,nadia.carter.116@example.com,617.555.6290,CA,US,no,2025-12-02
+US-0117,Clara,Brooks,Harbor Tools,clara.brooks.117@example.net,1-415-555-8897,NY,US,yes,2025-03-25
+US-0118,Nadia,Brooks,Harbor Tools,nadia.brooks.118@example.org,1-415-555-2854,WA,US,no,2025-10-18
+US-0119,Omar,Patel,Cedar Analytics,omar.patel.119@example.com,(617) 555-6613,WA,US,no,2025-09-24
+US-0120,Omar,Patel,Northstar Freight,omar.patel.120@example.com,312.555.5372,IL,US,no,2025-01-24
+US-0121,Linus,Hopper,Summit Retail,linus.hopper.121@example.com,1-312-555-6213,NY,US,no,2025-01-02
+US-0122,Ada,Nguyen,Cedar Analytics,ada.nguyen.122@example.com,617.555.5317,WA,US,no,2025-10-04
+US-0123,Omar,Turing,Harbor Tools,omar.turing.123@example.org,(212) 555-5882,IL,US,no,2025-05-12
+US-0124,Omar,Singh,Northstar Freight,omar.singh.124@example.org,512.555.5507,NY,US,no,2025-04-01
+US-0125,Eli,Hill,Acme Labs,eli.hill.125@example.org,(312) 555-3285,NY,US,no,2025-07-23
+US-0126,Linus,Hopper,Harbor Tools,linus.hopper.126@example.org,(415) 555-2611,TX,US,no,2025-07-28
+US-0127,Nadia,Reed,Acme Labs,nadia.reed.127@example.net,1-212-555-2644,NY,US,yes,2025-08-19
+US-0128,Linus,Singh,Cedar Analytics,linus.singh.128@example.com,(415) 555-8427,WA,US,no,2025-04-22
+US-0129,Omar,Brooks,Northstar Freight,omar.brooks.129@example.com,+1 415-555-1603,TX,US,no,2025-09-02
+US-0130,Alan,Hill,Acme Labs,alan.hill.130@example.com,+1 415-555-8045,WA,US,yes,2025-11-15
+US-0131,Maya,Patel,Northstar Freight,maya.patel.131@example.com,212.555.6218,NY,US,no,2025-07-01
+US-0132,Ada,Patel,Harbor Tools,ada.patel.132@example.net,(415) 555-7651,NY,US,yes,2025-04-13
+US-0133,Clara,Turing,Summit Retail,clara.turing.133@example.org,617.555.1753,WA,US,yes,2025-02-23
+US-0134,Alan,Hill,Northstar Freight,alan.hill.134@example.net,617.555.2183,CA,US,no,2025-08-15
+US-0135,Devon,Lovelace,Northstar Freight,devon.lovelace.135@example.com,415.555.9389,IL,US,yes,2025-05-12
+US-0136,Clara,Hopper,Summit Retail,clara.hopper.136@example.com,1-415-555-1194,IL,US,no,2025-11-01
+US-0137,Ada,Nguyen,Summit Retail,ada.nguyen.137@example.com,415.555.6195,WA,US,yes,2025-09-09
+US-0138,Clara,Carter,Summit Retail,clara.carter.138@example.net,+1 415-555-3254,TX,US,no,2025-04-03
+US-0139,Grace,Nguyen,Cedar Analytics,grace.nguyen.139@example.org,415.555.5195,WA,US,no,2025-01-12
+US-0140,Alan,Singh,Harbor Tools,alan.singh.140@example.org,(212) 555-8927,IL,US,no,2025-03-22
+US-0141,Maya,Singh,Cedar Analytics,maya.singh.141@example.org,(415) 555-3797,TX,US,yes,2025-02-12
+US-0142,Alan,Hill,Northstar Freight,alan.hill.142@example.net,(617) 555-4050,WA,US,yes,2025-05-17
+US-0143,Nadia,Reed,Acme Labs,nadia.reed.143@example.net,+1 617-555-5027,WA,US,no,2025-01-28
+US-0144,Ada,Brooks,Cedar Analytics,ada.brooks.144@example.com,1-617-555-7539,WA,US,yes,2025-08-07
+US-0145,Maya,Singh,Cedar Analytics,maya.singh.145@example.net,+1 312-555-4640,NY,US,yes,2025-05-03
+US-0146,Maya,Nguyen,Summit Retail,maya.nguyen.146@example.net,1-415-555-9817,WA,US,yes,2025-09-08
+US-0147,Eli,Turing,Summit Retail,eli.turing.147@example.com,+1 415-555-4901,TX,US,no,2025-11-18
+US-0148,Nadia,Carter,Harbor Tools,nadia.carter.148@example.net,1-415-555-4971,TX,US,no,2025-11-13
+US-0149,Alan,Hopper,Northstar Freight,alan.hopper.149@example.org,617.555.7919,CA,US,yes,2025-01-09
+US-0150,Eli,Reed,Acme Labs,eli.reed.150@example.org,+1 512-555-8376,IL,US,yes,2025-02-02
+US-0151,Devon,Hopper,Northstar Freight,devon.hopper.151@example.com,+1 415-555-8924,WA,US,no,2025-01-11
+US-0152,Nadia,Lovelace,Harbor Tools,nadia.lovelace.152@example.org,1-512-555-6131,TX,US,no,2025-01-20
+US-0153,Maya,Lovelace,Harbor Tools,maya.lovelace.153@example.org,(415) 555-6678,IL,US,yes,2025-05-13
+US-0154,Clara,Patel,Northstar Freight,clara.patel.154@example.net,312.555.2574,NY,US,yes,2025-11-05
+US-0155,Grace,Nguyen,Acme Labs,grace.nguyen.155@example.com,(512) 555-5689,WA,US,yes,2025-12-19
+US-0156,Omar,Hopper,Summit Retail,omar.hopper.156@example.net,1-415-555-2918,NY,US,yes,2025-07-26
+US-0157,Linus,Patel,Summit Retail,linus.patel.157@example.org,617.555.2968,IL,US,yes,2025-04-16
+US-0158,Eli,Turing,Cedar Analytics,eli.turing.158@example.org,1-617-555-5903,WA,US,yes,2025-05-04
+US-0159,Omar,Reed,Acme Labs,omar.reed.159@example.net,+1 617-555-2340,NY,US,yes,2025-03-01
+US-0160,Ada,Brooks,Summit Retail,ada.brooks.160@example.org,512.555.5386,TX,US,no,2025-07-25
+US-0161,Omar,Turing,Harbor Tools,omar.turing.161@example.net,+1 512-555-7363,TX,US,yes,2025-01-04
+US-0162,Ada,Patel,Summit Retail,ada.patel.162@example.org,1-617-555-5905,TX,US,no,2025-10-12
+US-0163,Maya,Brooks,Harbor Tools,maya.brooks.163@example.org,+1 212-555-3788,CA,US,yes,2025-06-28
+US-0164,Ada,Lovelace,Acme Labs,ada.lovelace.164@example.net,415.555.8418,CA,US,yes,2025-12-03
+US-0165,Devon,Reed,Cedar Analytics,devon.reed.165@example.com,1-312-555-6160,CA,US,yes,2025-12-14
+US-0166,Maya,Turing,Summit Retail,maya.turing.166@example.org,+1 512-555-9565,IL,US,no,2025-04-09
+US-0167,Eli,Lovelace,Harbor Tools,eli.lovelace.167@example.com,617.555.1985,IL,US,yes,2025-10-09
+US-0168,Omar,Hill,Cedar Analytics,omar.hill.168@example.org,617.555.1642,WA,US,no,2025-12-19
+US-0169,Nadia,Hopper,Cedar Analytics,nadia.hopper.169@example.com,(617) 555-9758,NY,US,yes,2025-04-26
+US-0170,Nadia,Singh,Cedar Analytics,nadia.singh.170@example.com,415.555.2366,TX,US,no,2025-11-06
+US-0171,Maya,Reed,Harbor Tools,maya.reed.171@example.org,1-617-555-9839,IL,US,no,2025-11-16
+US-0172,Clara,Hill,Acme Labs,clara.hill.172@example.org,617.555.1061,NY,US,no,2025-02-05
+US-0173,Eli,Hill,Cedar Analytics,eli.hill.173@example.net,1-312-555-5651,NY,US,yes,2025-10-12
+US-0174,Linus,Patel,Northstar Freight,linus.patel.174@example.org,1-617-555-7477,IL,US,yes,2025-10-22
+US-0175,Nadia,Nguyen,Summit Retail,nadia.nguyen.175@example.net,617.555.7316,TX,US,yes,2025-04-27
+US-0176,Clara,Patel,Harbor Tools,clara.patel.176@example.org,(312) 555-8521,TX,US,yes,2025-09-16
+US-0177,Maya,Reed,Cedar Analytics,maya.reed.177@example.com,+1 312-555-3372,WA,US,no,2025-04-19
+US-0178,Clara,Brooks,Northstar Freight,clara.brooks.178@example.net,+1 617-555-8523,TX,US,yes,2025-11-25
+US-0179,Alan,Singh,Harbor Tools,alan.singh.179@example.net,312.555.8268,CA,US,no,2025-07-03
+US-0180,Eli,Patel,Acme Labs,eli.patel.180@example.org,(415) 555-1316,CA,US,no,2025-03-17
+US-0181,Devon,Brooks,Cedar Analytics,devon.brooks.181@example.com,1-312-555-1930,NY,US,yes,2025-06-18
+US-0182,Omar,Nguyen,Summit Retail,omar.nguyen.182@example.org,(312) 555-5194,TX,US,yes,2025-01-10
+US-0183,Nadia,Lovelace,Acme Labs,nadia.lovelace.183@example.com,1-212-555-5269,IL,US,no,2025-02-23
+US-0184,Grace,Turing,Acme Labs,grace.turing.184@example.com,1-415-555-3073,IL,US,no,2025-09-13
+US-0185,Devon,Singh,Harbor Tools,devon.singh.185@example.com,+1 312-555-6114,IL,US,yes,2025-04-01
+US-0186,Linus,Lovelace,Cedar Analytics,linus.lovelace.186@example.net,+1 212-555-7938,NY,US,yes,2025-05-24
+US-0187,Ada,Hill,Northstar Freight,ada.hill.187@example.com,+1 312-555-8549,IL,US,yes,2025-02-13
+US-0188,Alan,Hopper,Summit Retail,alan.hopper.188@example.com,212.555.2109,NY,US,yes,2025-11-24
+US-0189,Omar,Turing,Acme Labs,omar.turing.189@example.org,1-212-555-7320,WA,US,no,2025-03-06
+US-0190,Alan,Carter,Acme Labs,alan.carter.190@example.net,+1 312-555-4509,CA,US,no,2025-11-16
+US-0191,Clara,Patel,Summit Retail,clara.patel.191@example.net,512.555.5339,TX,US,no,2025-01-17
+US-0192,Alan,Turing,Cedar Analytics,alan.turing.192@example.com,1-312-555-9476,IL,US,yes,2025-05-24
+US-0193,Eli,Brooks,Summit Retail,eli.brooks.193@example.org,+1 512-555-1992,IL,US,yes,2025-04-17
+US-0194,Linus,Carter,Summit Retail,linus.carter.194@example.com,1-415-555-3808,NY,US,yes,2025-09-23
+US-0195,Maya,Hill,Harbor Tools,maya.hill.195@example.net,(512) 555-6709,CA,US,no,2025-12-07
+US-0196,Omar,Nguyen,Harbor Tools,omar.nguyen.196@example.net,415.555.3672,NY,US,yes,2025-05-11
+US-0197,Grace,Singh,Northstar Freight,grace.singh.197@example.net,415.555.8282,CA,US,no,2025-11-27
+US-0198,Devon,Hill,Acme Labs,devon.hill.198@example.com,512.555.5318,NY,US,yes,2025-09-02
+US-0199,Nadia,Hopper,Summit Retail,nadia.hopper.199@example.com,312.555.1505,WA,US,yes,2025-07-09
+US-0200,Alan,Hopper,Northstar Freight,alan.hopper.200@example.org,212.555.6323,IL,US,no,2025-08-20
+US-0201,Clara,Carter,Summit Retail,clara.carter.201@example.net,(312) 555-7039,CA,US,no,2025-11-28
+US-0202,Omar,Hill,Harbor Tools,omar.hill.202@example.com,(312) 555-8118,IL,US,yes,2025-08-19
+US-0203,Alan,Hill,Cedar Analytics,alan.hill.203@example.net,512.555.4420,NY,US,yes,2025-07-09
+US-0204,Linus,Singh,Acme Labs,linus.singh.204@example.net,512.555.9956,CA,US,no,2025-03-24
+US-0205,Devon,Reed,Cedar Analytics,devon.reed.205@example.net,+1 617-555-9184,WA,US,yes,2025-07-20
+US-0206,Clara,Hill,Harbor Tools,clara.hill.206@example.org,312.555.6425,WA,US,no,2025-02-04
+US-0207,Nadia,Carter,Harbor Tools,nadia.carter.207@example.org,(512) 555-9425,WA,US,no,2025-09-24
+US-0208,Linus,Patel,Summit Retail,linus.patel.208@example.net,1-212-555-3732,NY,US,yes,2025-05-20
+US-0209,Linus,Carter,Harbor Tools,linus.carter.209@example.org,512.555.7124,IL,US,no,2025-10-04
+US-0210,Omar,Singh,Northstar Freight,omar.singh.210@example.com,1-212-555-1060,WA,US,no,2025-10-02
+US-0211,Nadia,Nguyen,Northstar Freight,nadia.nguyen.211@example.net,312.555.9597,NY,US,no,2025-01-26
+US-0212,Devon,Carter,Summit Retail,devon.carter.212@example.net,(212) 555-1583,CA,US,no,2025-11-06
+US-0213,Maya,Carter,Cedar Analytics,maya.carter.213@example.com,(415) 555-2195,CA,US,no,2025-05-08
+US-0214,Omar,Hill,Acme Labs,omar.hill.214@example.com,1-617-555-4781,WA,US,no,2025-05-17
+US-0215,Linus,Reed,Cedar Analytics,linus.reed.215@example.org,212.555.4855,TX,US,no,2025-06-02
+US-0216,Eli,Hopper,Northstar Freight,eli.hopper.216@example.com,1-415-555-3467,TX,US,yes,2025-01-17
+US-0217,Ada,Carter,Cedar Analytics,ada.carter.217@example.com,+1 212-555-7873,IL,US,no,2025-03-02
+US-0218,Maya,Lovelace,Harbor Tools,maya.lovelace.218@example.com,+1 512-555-7701,NY,US,no,2025-03-10
+US-0219,Linus,Hopper,Northstar Freight,linus.hopper.219@example.net,(212) 555-7237,WA,US,no,2025-10-05
+US-0220,Clara,Lovelace,Northstar Freight,clara.lovelace.220@example.com,+1 212-555-8055,NY,US,yes,2025-11-09
+US-0221,Grace,Nguyen,Summit Retail,grace.nguyen.221@example.org,(312) 555-3527,CA,US,no,2025-05-28
+US-0222,Ada,Turing,Northstar Freight,ada.turing.222@example.org,1-415-555-1958,CA,US,yes,2025-01-07
+US-0223,Eli,Reed,Acme Labs,eli.reed.223@example.org,+1 212-555-9560,TX,US,no,2025-04-12
+US-0224,Omar,Carter,Acme Labs,omar.carter.224@example.com,(312) 555-4536,TX,US,no,2025-11-22
+US-0225,Clara,Nguyen,Summit Retail,clara.nguyen.225@example.com,(512) 555-3400,WA,US,no,2025-02-20
+US-0226,Devon,Singh,Cedar Analytics,devon.singh.226@example.net,+1 512-555-3314,WA,US,yes,2025-03-14
+US-0227,Clara,Patel,Summit Retail,clara.patel.227@example.com,1-415-555-7605,CA,US,no,2025-01-17
+US-0228,Clara,Brooks,Harbor Tools,clara.brooks.228@example.com,+1 212-555-4519,WA,US,yes,2025-04-16
+US-0229,Alan,Nguyen,Cedar Analytics,alan.nguyen.229@example.net,1-312-555-3055,CA,US,no,2025-06-10
+US-0230,Alan,Reed,Harbor Tools,alan.reed.230@example.net,+1 512-555-3391,CA,US,yes,2025-12-03
+US-0231,Alan,Nguyen,Harbor Tools,alan.nguyen.231@example.org,(415) 555-2696,TX,US,yes,2025-04-05
+US-0232,Omar,Reed,Cedar Analytics,omar.reed.232@example.org,(312) 555-7094,TX,US,no,2025-01-14
+US-0233,Linus,Carter,Cedar Analytics,linus.carter.233@example.com,(415) 555-5147,TX,US,yes,2025-04-16
+US-0234,Nadia,Brooks,Acme Labs,nadia.brooks.234@example.net,(312) 555-7118,NY,US,no,2025-06-10
+US-0235,Linus,Reed,Cedar Analytics,linus.reed.235@example.com,(415) 555-3416,IL,US,yes,2025-03-27
+US-0236,Omar,Hill,Summit Retail,omar.hill.236@example.net,+1 617-555-8558,TX,US,no,2025-09-26
+US-0237,Alan,Lovelace,Summit Retail,alan.lovelace.237@example.com,1-512-555-6389,IL,US,yes,2025-12-19
+US-0238,Devon,Lovelace,Harbor Tools,devon.lovelace.238@example.net,(512) 555-2902,WA,US,yes,2025-04-24
+US-0239,Clara,Brooks,Acme Labs,clara.brooks.239@example.com,(512) 555-8945,CA,US,no,2025-01-21
+US-0240,Omar,Brooks,Cedar Analytics,omar.brooks.240@example.org,1-617-555-2886,IL,US,yes,2025-10-04
+US-0241,Alan,Lovelace,Northstar Freight,alan.lovelace.241@example.net,1-212-555-8144,NY,US,yes,2025-07-03
+US-0242,Clara,Carter,Acme Labs,clara.carter.242@example.org,1-212-555-5023,NY,US,no,2025-12-01
+US-0243,Nadia,Reed,Harbor Tools,nadia.reed.243@example.net,+1 415-555-3080,NY,US,no,2025-04-22
+US-0244,Devon,Reed,Acme Labs,devon.reed.244@example.com,512.555.1500,NY,US,yes,2025-04-17
+US-0245,Devon,Hopper,Acme Labs,devon.hopper.245@example.com,415.555.6017,CA,US,no,2025-12-18
+US-0246,Clara,Hill,Harbor Tools,clara.hill.246@example.org,+1 212-555-7956,CA,US,no,2025-12-12
+US-0247,Clara,Carter,Acme Labs,clara.carter.247@example.org,415.555.5984,WA,US,no,2025-06-18
+US-0248,Grace,Singh,Acme Labs,grace.singh.248@example.com,(415) 555-9843,NY,US,no,2025-02-24
+US-0249,Nadia,Reed,Northstar Freight,nadia.reed.249@example.net,+1 617-555-5205,TX,US,no,2025-07-18
+US-0250,Omar,Nguyen,Northstar Freight,omar.nguyen.250@example.org,(415) 555-1426,WA,US,yes,2025-08-26
+US-0251,Alan,Brooks,Summit Retail,alan.brooks.251@example.net,1-212-555-4979,WA,US,yes,2025-03-15
+US-0252,Eli,Lovelace,Harbor Tools,eli.lovelace.252@example.com,312.555.6624,WA,US,no,2025-05-07
+US-0253,Clara,Turing,Northstar Freight,clara.turing.253@example.org,1-512-555-4972,TX,US,yes,2025-07-18
+US-0254,Maya,Lovelace,Harbor Tools,maya.lovelace.254@example.net,(617) 555-7383,TX,US,no,2025-02-23
+US-0255,Omar,Reed,Acme Labs,omar.reed.255@example.org,+1 312-555-7163,NY,US,no,2025-05-21
+US-0256,Grace,Singh,Summit Retail,grace.singh.256@example.org,312.555.3987,TX,US,yes,2025-02-11
+US-0257,Devon,Turing,Summit Retail,devon.turing.257@example.net,1-415-555-7767,CA,US,no,2025-07-12
+US-0258,Linus,Reed,Harbor Tools,linus.reed.258@example.org,(617) 555-6679,CA,US,yes,2025-08-24
+US-0259,Linus,Patel,Harbor Tools,linus.patel.259@example.net,(617) 555-6366,WA,US,yes,2025-12-23
+US-0260,Ada,Carter,Summit Retail,ada.carter.260@example.net,512.555.2972,WA,US,yes,2025-08-20
+US-0261,Ada,Hopper,Northstar Freight,ada.hopper.261@example.com,312.555.8677,WA,US,yes,2025-09-16
+US-0262,Alan,Brooks,Summit Retail,alan.brooks.262@example.net,1-512-555-7186,NY,US,no,2025-08-04
+US-0263,Maya,Carter,Harbor Tools,maya.carter.263@example.org,1-212-555-7773,NY,US,no,2025-02-06
+US-0264,Ada,Hopper,Cedar Analytics,ada.hopper.264@example.org,(312) 555-8073,IL,US,no,2025-02-01
+US-0265,Maya,Turing,Northstar Freight,maya.turing.265@example.net,415.555.4982,TX,US,yes,2025-11-28
+US-0266,Maya,Turing,Harbor Tools,maya.turing.266@example.com,312.555.1268,CA,US,yes,2025-07-11
+US-0267,Ada,Hill,Summit Retail,ada.hill.267@example.net,1-312-555-5541,IL,US,no,2025-01-25
+US-0268,Nadia,Hill,Summit Retail,nadia.hill.268@example.org,512.555.9298,WA,US,yes,2025-11-08
+US-0269,Nadia,Lovelace,Harbor Tools,nadia.lovelace.269@example.com,(415) 555-3296,CA,US,yes,2025-01-18
+US-0270,Nadia,Turing,Harbor Tools,nadia.turing.270@example.net,(312) 555-1928,TX,US,yes,2025-12-05
+US-0271,Maya,Patel,Cedar Analytics,maya.patel.271@example.com,312.555.1890,WA,US,no,2025-07-04
+US-0272,Devon,Hill,Northstar Freight,devon.hill.272@example.org,(512) 555-7839,TX,US,no,2025-04-22
+US-0273,Maya,Turing,Acme Labs,maya.turing.273@example.net,(617) 555-1851,NY,US,no,2025-09-07
+US-0274,Nadia,Lovelace,Acme Labs,nadia.lovelace.274@example.org,(512) 555-9031,WA,US,yes,2025-01-14
+US-0275,Nadia,Reed,Acme Labs,nadia.reed.275@example.com,212.555.6104,TX,US,no,2025-01-15
+US-0276,Devon,Carter,Acme Labs,devon.carter.276@example.net,(212) 555-1215,TX,US,no,2025-07-03
+US-0277,Clara,Nguyen,Summit Retail,clara.nguyen.277@example.com,312.555.1620,CA,US,yes,2025-04-13
+US-0278,Eli,Hopper,Acme Labs,eli.hopper.278@example.com,+1 617-555-8453,IL,US,yes,2025-02-03
+US-0279,Linus,Patel,Northstar Freight,linus.patel.279@example.org,312.555.8580,IL,US,no,2025-06-08
+US-0280,Grace,Brooks,Northstar Freight,grace.brooks.280@example.net,415.555.3211,CA,US,yes,2025-12-11
+US-0281,Linus,Carter,Acme Labs,linus.carter.281@example.com,+1 212-555-4917,CA,US,no,2025-02-01
+US-0282,Clara,Brooks,Summit Retail,clara.brooks.282@example.com,1-312-555-2513,IL,US,no,2025-10-14
+US-0283,Linus,Lovelace,Summit Retail,linus.lovelace.283@example.org,1-312-555-5020,NY,US,no,2025-10-02
+US-0284,Grace,Patel,Acme Labs,grace.patel.284@example.org,(312) 555-7380,TX,US,yes,2025-11-12
+US-0285,Devon,Reed,Summit Retail,devon.reed.285@example.org,+1 415-555-4063,CA,US,no,2025-12-22
+US-0286,Alan,Carter,Cedar Analytics,alan.carter.286@example.com,212.555.8530,TX,US,yes,2025-12-05
+US-0287,Omar,Singh,Summit Retail,omar.singh.287@example.com,(617) 555-2383,CA,US,no,2025-01-17
+US-0288,Ada,Carter,Northstar Freight,ada.carter.288@example.com,(512) 555-2460,IL,US,yes,2025-11-24
+US-0289,Ada,Hill,Cedar Analytics,ada.hill.289@example.net,+1 312-555-5654,TX,US,yes,2025-07-02
+US-0290,Devon,Nguyen,Acme Labs,devon.nguyen.290@example.net,+1 415-555-4638,WA,US,yes,2025-01-22
+US-0291,Omar,Hopper,Summit Retail,omar.hopper.291@example.net,1-617-555-3224,TX,US,no,2025-03-19
+US-0292,Eli,Reed,Harbor Tools,eli.reed.292@example.com,1-415-555-5005,TX,US,no,2025-10-18
+US-0293,Eli,Lovelace,Acme Labs,eli.lovelace.293@example.org,+1 512-555-6423,TX,US,yes,2025-05-27
+US-0294,Maya,Patel,Acme Labs,maya.patel.294@example.org,+1 617-555-1540,NY,US,yes,2025-08-13
+US-0295,Grace,Brooks,Harbor Tools,grace.brooks.295@example.com,617.555.5151,NY,US,no,2025-09-17
+US-0296,Linus,Brooks,Cedar Analytics,linus.brooks.296@example.net,(212) 555-9369,WA,US,yes,2025-08-06
+US-0297,Linus,Patel,Acme Labs,linus.patel.297@example.com,312.555.5124,TX,US,no,2025-04-15
+US-0298,Alan,Hill,Cedar Analytics,alan.hill.298@example.org,(415) 555-5310,WA,US,yes,2025-05-19
+US-0299,Clara,Turing,Summit Retail,clara.turing.299@example.com,(617) 555-4467,CA,US,yes,2025-10-07
+US-0300,Omar,Turing,Northstar Freight,omar.turing.300@example.org,512.555.9003,NY,US,no,2025-01-28
