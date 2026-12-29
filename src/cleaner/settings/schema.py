@@ -56,6 +56,7 @@ COLUMN_KEYS = {
     "pattern": ("regular expression", "The whole value must match, otherwise it is invalid."),
     "date_order": ("dmy / mdy / auto", "Dates: which comes first in 03/04/2025. dmy = day first (default), mdy = month first, auto = decided from the column (a 25 can only be a day). Needs standardise."),
     "email_domains": ("list", 'Emails: "gmial.com" becomes "gmail.com" when exactly one listed domain is close.'),
+    "merge_wins": ("yes / no / off", 'With merge: keep a winning value when merging duplicates. "yes" (block flag): yes, y, true, 1, x, unsubscribed, opted out, do not contact or bounced wins; "no" (consent flag): no, n, false, 0, unsubscribed or opted out wins; "off": normal merge. Defaults are guessed from the column name.'),
 }
 
 # Settings of the whole file, next to "columns"
