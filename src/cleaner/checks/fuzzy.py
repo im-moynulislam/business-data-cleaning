@@ -1,8 +1,9 @@
 """Finding rows that are the same person or company written a little differently."""
 
-import re
 from collections import defaultdict
 from difflib import SequenceMatcher
+
+from cleaner.rules.unicode import words_only
 
 # Words that do not tell two names apart. "Md" and "Mohammad" are written in many ways in Bangladesh.
 TITLES = {"md", "mohd", "mohammad", "mohammed", "muhammad", "mohamed", "mr", "mrs", "ms", "miss", "dr", "prof",
@@ -14,7 +15,7 @@ BLOCK_LIMIT = 400
 
 def normalise(text, extra=()):
     """Lower case, no punctuation, no titles or company endings, words in alphabetical order."""
-    text = re.sub(r"[^\w\s]|_", " ", text.casefold())
+    text = words_only(text.casefold())
     skip = TITLES | COMPANY | {w.casefold() for w in extra}
     words = [w for w in text.split() if w not in skip]
     return " ".join(sorted(words)) if words else " ".join(sorted(text.split()))

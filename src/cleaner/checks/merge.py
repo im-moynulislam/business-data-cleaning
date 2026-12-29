@@ -8,11 +8,12 @@ import pandas as pd
 from cleaner.checks.fuzzy import similar_groups
 from cleaner.checks.validate import comparison_key
 from cleaner.rules.changes import merge_changes
+from cleaner.rules.unicode import words_only
 
 MERGED_FROM = "_merged_from"
 TITLES = {"mr", "mrs", "ms", "miss", "dr", "prof", "sir", "md", "mx"}
-BLOCK_TERMS = ("unsub", "opt_out", "optout", "opted_out", "do_not", "donot", "no_contact", "dnc", "bounce")
-CONSENT_TERMS = ("opt_in", "optin", "consent", "subscribed")
+BLOCK_TERMS = ("unsub", "opt_out", "optout", "opted_out", "optedout", "do_not", "donot", "no_contact", "dnc", "bounce")
+CONSENT_TERMS = ("opt_in", "optin", "opted_in", "optedin", "consent", "subscribed")
 BLOCKED = {"yes", "y", "true", "1", "x", "unsubscribed", "opted out", "do not contact", "bounced"}
 NOT_BLOCKED = {"no", "n", "false", "0"}
 REFUSED = {"no", "n", "false", "0", "unsubscribed", "opted out"}
@@ -36,8 +37,9 @@ def _clusters(df, group, present):
 
 def _norm(text):
     """Values that differ only by capitals, punctuation, a middle initial or a title count as the same."""
-    words = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in text.casefold()).split()
-    return " ".join(w for w in words if w not in TITLES and (len(w) > 1 or len(words) == 1))
+    words = words_only(text.casefold()).split()
+    # Only a single LETTER is an initial: the 1 in "House 1" is a real difference.
+    return " ".join(w for w in words if w not in TITLES and (len(w) > 1 or not w.isalpha() or len(words) == 1))
 
 
 def _merge_wins_mode(column, settings):
@@ -133,6 +135,8 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
                                              and _classify_flag(theirs, mode) != "unclear"):
                             clash.append(f"{column}: '{mine}' vs '{theirs}' (row {other})")
             label = ", ".join(map(str, others))
+            # A disagreement found earlier moves along when its row is folded into this one.
+            earlier = [conflicts.pop(r) for r in [survivor, *others] if r in conflicts]
             merged = data[MERGED_FROM]
             merged[order[survivor]] = (merged[order[survivor]] + ", " if merged[order[survivor]] else "") + label
             for other in others:
@@ -141,7 +145,24 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
                     merged[order[survivor]] += ", " + merged[order[other]]
             if unclear or (clash and group.get("on_conflict", "review") == "review"):
                 shown = unclear + clash if group.get("on_conflict", "review") == "review" else unclear
-                conflicts[survivor] = f"Merged rows {label}; the values differ: " + "; ".join(shown[:4])
+                earlier.append(f"Merged rows {label}; the values differ: " + "; ".join(shown[:4]))
+            if earlier:
+                conflicts[survivor] = "; ".join(earlier)
         for column in touched:
             cleaned[column] = data[column]
     return cleaned, merge_changes(changes, updates, original), merged_away, conflicts
+
+
+def review_lost_refusals(table, rejects, reviews, settings):
+    """A row rejected as a duplicate may hold a refusal that the first row lacks: a person must look."""
+    modes = {c: _merge_wins_mode(c, settings) for c in table.columns if not c.startswith("_")}
+    for row, reasons in list(rejects.items()):
+        for first in {int(n) for r in reasons for n in re.findall(r"uplicate.*, first seen on row (\d+)", r)}:
+            for column, mode in modes.items():
+                if mode == "off":
+                    continue
+                theirs, mine = table.at[row, column], table.at[first, column]
+                if (_classify_flag(theirs, mode) in ("win", "unclear") and _classify_flag(mine, mode) != "win"
+                        and theirs.strip().casefold() != mine.strip().casefold()):
+                    reviews[first].append(f"The rejected duplicate on row {row} has a different {column} - "
+                                          "it may be a refusal")

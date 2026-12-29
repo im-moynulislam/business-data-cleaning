@@ -1,20 +1,24 @@
 """Check a completed RowMend run folder against its original input file."""
 
-import argparse, json, sys
+import argparse, json, re, sys
 from collections import Counter, defaultdict
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
 
 from cleaner.columns import match_columns
-from cleaner.constants import ROW
+from cleaner.constants import NUMBER_TYPES, ROW
 from cleaner.errors import CleanerError
 from cleaner.io.readers import read_table
+from cleaner.reports.inventory import with_number_columns
 from cleaner.rules.derive import derived_names
 from cleaner.settings.load import load_client
 
 CSV_ENCODING = "utf-8-sig"
+# In text columns a leading "+" or zero is part of a phone number or a code.
+ANY_NUMBER = re.compile(r"[+-]?[0-9]+([.][0-9]+)?")  # number columns only
+PLAIN_NUMBER = re.compile(r"-?(0|[1-9][0-9]*)([.][0-9]+)?")
 
 
 def _find_one(folder, pattern):
@@ -32,17 +36,11 @@ def _read_csv(path):
     return pd.read_csv(path, dtype=str, keep_default_na=False, encoding=CSV_ENCODING)
 
 
-def _same_value(left, right):
+def _same_value(left, right, pattern=PLAIN_NUMBER):
     """Return True if two strings are identical or represent the same finite number."""
     if left == right:
         return True
-    if not left or not right:
-        return False
-    try:
-        a, b = Decimal(left), Decimal(right)
-        return a.is_finite() and b.is_finite() and a == b
-    except InvalidOperation:
-        return False
+    return bool(pattern.fullmatch(left) and pattern.fullmatch(right)) and Decimal(left) == Decimal(right)
 
 
 def _load_input(input_file, settings):
@@ -64,7 +62,9 @@ def _row_numbers(frame, label, problems):
     for idx, val in enumerate(rows, start=1):
         if not val:
             problems.append(f"{label} entry {idx}: missing '{ROW}'.")
-    return [v for v in rows if v]
+        elif not val.isdecimal():  # a damaged file may hold client data here: never print it
+            problems.append(f"{label} entry {idx}: '{ROW}' is not a row number.")
+    return [v for v in rows if v.isdecimal()]
 
 
 def check_run(input_file, settings, run_folder):
@@ -80,8 +80,7 @@ def check_run(input_file, settings, run_folder):
     changes = _read_csv(_find_one(folder, "*_changes.csv"))
     summary = _read_csv(_find_one(folder, "*_summary.csv"))
 
-    problems = []
-    # 1. Check row counts against input and summary.
+    problems = []  # 1. row counts against input and summary
     in_count, c_count, r_count, e_count = len(renamed), len(cleaned), len(review), len(errors)
     if in_count != c_count + r_count + e_count:
         problems.append(f"Count mismatch: input={in_count}, cleaned+review+errors={c_count + r_count + e_count}.")
@@ -115,7 +114,6 @@ def check_run(input_file, settings, run_folder):
             problems.append(f"Row {row_id}: appears {count} times across output files.")
     for row_id in sorted(set(seen_counts) - input_ids):
         problems.append(f"Row {row_id}: present in output but not in input.")
-
     # Compare only input columns, excluding derived and internal ('_') columns.
     ignored = set(derived_names(settings.get("derive")))
     check_cols = [c for c in renamed.columns if not str(c).startswith("_") and c not in ignored]
@@ -134,12 +132,16 @@ def check_run(input_file, settings, run_folder):
                 problems.append(f"Row {row_id}, column '{col}': errors value differs from input.")
 
     # 5. Build lookup of changes and flag any entry not in cleaned or review.
+    specs = (with_number_columns(settings) if settings.get("inventory") else settings)["columns"]
+    shapes = {c: ANY_NUMBER for c, s in specs.items() if s.get("type") in NUMBER_TYPES}
     change_map = defaultdict(list)
     allowed_rows = set(c_rows) | set(r_rows)
     for idx, rec in enumerate(changes.to_dict(orient="records"), start=1):
         row_id, col = str(rec.get("source_row", "")).strip(), str(rec.get("column", ""))
-        if not row_id:
-            problems.append(f"Changes entry {idx}: missing 'source_row'.")
+        if col not in renamed.columns and col not in cleaned.columns:
+            col = "(unknown)"
+        if not row_id.isdecimal():
+            problems.append(f"Changes entry {idx}: 'source_row' is missing or not a row number.")
         elif row_id not in allowed_rows:
             problems.append(f"Row {row_id}, column '{col}': change entry not in cleaned or review.")
         else:
@@ -158,11 +160,12 @@ def check_run(input_file, settings, run_folder):
                     continue
                 orig_val = "" if pd.isna(orig[col]) else str(orig[col])
                 out_val = str(rec[col])
-                if not _same_value(orig_val, out_val):
+                shape = shapes.get(col, PLAIN_NUMBER)
+                if not _same_value(orig_val, out_val, shape):
                     recorded = change_map.get((row_id, col), [])
                     if not recorded:
                         problems.append(f"Row {row_id}, column '{col}': changed in {label} without change entry.")
-                    elif not any(_same_value(val, out_val) for val in recorded):
+                    elif not any(_same_value(val, out_val, shape) for val in recorded):
                         problems.append(f"Row {row_id}, column '{col}': change entry new_value differs from {label}.")
 
     return problems
@@ -184,12 +187,11 @@ def main(argv=None):
     except (CleanerError, OSError, json.JSONDecodeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
-    if not problems:
-        print("OK: no problems found.")
-        return 0
-    print("\n".join(problems))
-    print(f"Found {len(problems)} problem(s).")
-    return 1
+    except ValueError as exc:  # a damaged or re-saved file; no file content is shown
+        print(f"Error: could not read a file ({type(exc).__name__}).", file=sys.stderr)
+        return 1
+    print("\n".join([*problems, f"Found {len(problems)} problem(s)."]) if problems else "OK: no problems found.")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":

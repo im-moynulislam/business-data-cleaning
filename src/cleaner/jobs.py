@@ -38,7 +38,7 @@ def _load_job(job_dir):
         raise CleanerError(f"Not a valid job folder (missing {JOB_FILE}): {path}")
     try:
         data = json.loads(meta_path.read_text(encoding="utf-8-sig"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError) as exc:  # ValueError: bad JSON or not UTF-8
         raise CleanerError(f"Invalid {JOB_FILE} in {path}: {exc}") from exc
     if (not isinstance(data, dict) or not isinstance(data.get("client"), str)
             or not isinstance(data.get("created"), str) or not isinstance(data.get("files"), list)):
@@ -174,7 +174,7 @@ def main(argv=None):
                 print("No jobs found.")
         elif args.command == "delete":
             delete_job(args.job, confirm_name=args.yes)
-    except CleanerError as exc:
+    except (CleanerError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     return 0

@@ -10,6 +10,7 @@ VALUE_PAIR_RE = re.compile(r""": ['"].*['"] vs ['"]""")
 
 # Fixed allowlist: only these categories ever appear in the HTML; anything else is "other".
 FIXED_CATEGORIES = (
+    ("the rejected duplicate on row", "Possible refusal on a rejected duplicate"),
     ("merged into row", "Merged into another record"), ("merged rows", "Merged with duplicate rows"),
     ("the values differ", "Conflicting values across duplicates"),
     ("filled from the duplicate on row", "Filled from a duplicate row"),

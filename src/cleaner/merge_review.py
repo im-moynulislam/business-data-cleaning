@@ -15,6 +15,7 @@ import pandas as pd
 
 from cleaner.constants import REASON, ROW
 from cleaner.errors import CleanerError
+from cleaner.rules.unicode import words_only
 
 MERGED_RE = re.compile(r"Merged into row (\d+)")
 # Safe signed numbers (e.g. -12.50) or phone-like text (e.g. +1 (555) 123-4567).
@@ -40,7 +41,7 @@ def _read_csv(path):
 
 def _compare_key(value):
     """Normalize a value for diffing: ignore case, spaces, and punctuation."""
-    return "".join(ch for ch in str(value).casefold() if ch.isalnum())
+    return "".join(words_only(str(value).casefold()).split())
 
 
 def _safe_cell(value):
@@ -104,7 +105,10 @@ def build_merge_review(run_folder):
     errors = _read_csv(_find_one(folder, "*_errors.csv"))
 
     data_cols = _data_columns((cleaned, review, errors))
-    out_cols = ["group", "role", "found_in", ROW, *data_cols, "differs", "decision"]
+    # A file column must not share a name with ours, or "decision" would be read from the client data.
+    own = ("group", "role", "found_in", "differs", "decision")
+    headers = [_safe_cell(f"{c} (file)" if c.strip().casefold() in own else c) for c in data_cols]
+    out_cols = ["group", "role", "found_in", ROW, *headers, "differs", "decision"]
     cleaned_map, review_map, errors_map = _index_rows(cleaned), _index_rows(review), _index_rows(errors)
 
     # Identify every error row folded into another row.
@@ -172,6 +176,10 @@ def main(argv=None):
         out_path, group_count, row_count = build_merge_review(args.run_folder)
     except CleanerError as exc:
         print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    except (OSError, ValueError) as exc:  # open in Excel, damaged file ... no file content is shown
+        print(f"Error: could not read or write a run file ({type(exc).__name__}). Close Excel and try again.",
+              file=sys.stderr)
         return 1
 
     if group_count == 0:
