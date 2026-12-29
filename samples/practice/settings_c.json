@@ -1,0 +1,19 @@
+{
+  "read": {
+    "sheet": "Leads",
+    "header_row": 1,
+    "header_rows": 2,
+    "fill_merged": true,
+    "drop_total_rows": true
+  },
+  "unicode_cleanup": true,
+  "columns": {
+    "lead_id": {"type": "text", "aliases": ["Lead lead_id"], "missing": "reject", "duplicate": "ignore"},
+    "first_name": {"case": "name", "aliases": ["Contact first_name"], "missing": "flag"},
+    "last_name": {"case": "name", "aliases": ["Contact last_name"], "missing": "flag"},
+    "email": {"type": "email", "case": "lower", "aliases": ["Contact email"], "invalid": "review", "missing": "flag"},
+    "company": {"company": true, "aliases": ["Company company"], "missing": "flag"},
+    "postal_code": {"postal_code": true, "default_country": "US", "aliases": ["Company postal_code"], "invalid": "flag"},
+    "notes": {"type": "text", "aliases": ["Company notes"]}
+  }
+}

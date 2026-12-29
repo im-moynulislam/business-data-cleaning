@@ -1,0 +1,25 @@
+{
+  "read": {
+    "header_row": "auto"
+  },
+  "unicode_cleanup": true,
+  "columns": {
+    "lead_id": {"type": "text", "missing": "reject", "duplicate": "ignore"},
+    "first_name": {"case": "name", "missing": "flag"},
+    "last_name": {"case": "name", "missing": "flag"},
+    "company": {"company": true, "missing": "flag"},
+    "email": {"type": "email", "case": "lower", "invalid": "review", "missing": "flag"},
+    "phone": {"phone": "intl", "country_column": "country", "invalid": "review", "missing": "flag"},
+    "state": {"state": "abbr"},
+    "country": {"country": "iso2", "invalid": "review", "missing": "flag"},
+    "unsubscribed": {"merge_wins": "yes"},
+    "created_date": {"type": "date", "standardise": true, "date_order": "auto", "invalid": "flag"},
+    "full_name": {}
+  },
+  "derive": [
+    {"type": "concat", "column": "full_name", "from": ["first_name", "last_name"], "separator": " "}
+  ],
+  "duplicate_groups": [
+    {"columns": ["full_name"], "similar": 0.85, "same_any": ["email", "phone"], "action": "merge"}
+  ]
+}

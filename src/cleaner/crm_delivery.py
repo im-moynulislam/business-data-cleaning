@@ -1,0 +1,74 @@
+"""Copy the files of the last successful CRM job into deliver/, after the owner's checks."""
+
+import json, shutil
+from pathlib import Path
+
+import pandas as pd
+
+from cleaner.errors import CleanerError
+from cleaner.jobs import _load_job, _sha256
+from cleaner.merge_review import OUTPUT_NAME
+
+MARKER = "last_run.json"
+PATTERNS = ("*_cleaned.csv", "*_review.csv", "*_errors.csv", "*_changes.csv", "export_*.csv",
+            "client_report.html")
+
+
+def _deliverables(folder):
+    """Files that may go to the client. merge_review.csv is internal."""
+    return sorted(p for pattern in PATTERNS for p in folder.glob(pattern)
+                  if p.is_file() and p.name != OUTPUT_NAME)
+
+
+def clear_marker(job_dir):
+    (job_dir / "output" / MARKER).unlink(missing_ok=True)
+
+
+def write_marker(job_dir, run_dir, target):
+    """Remember which run passed every step, and the fingerprint of each file."""
+    data = {"run": Path(run_dir).resolve().relative_to(job_dir.resolve()).as_posix(), "target": target,
+            "files": {p.name: _sha256(p) for p in _deliverables(Path(run_dir))}}
+    (job_dir / "output" / MARKER).write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def _check_merge_decisions(run_dir):
+    """Every merge row must say 'correct'. Returns the number of rows checked."""
+    path = run_dir / OUTPUT_NAME
+    if not path.is_file():
+        raise CleanerError(f"Missing {OUTPUT_NAME}. Run the job again.")
+    try:
+        table = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    except (UnicodeDecodeError, pd.errors.ParserError) as exc:
+        raise CleanerError(f"Cannot read {OUTPUT_NAME}. Save it as 'CSV UTF-8'.") from exc
+    if not {"group", "decision"} <= set(table.columns):
+        raise CleanerError(f"{OUTPUT_NAME} lost its columns. Save it as a comma-separated CSV UTF-8.")
+    rows = table[table["group"].str.strip() != ""]
+    bad = sum(rows["decision"].str.strip().str.casefold() != "correct")
+    if bad:
+        raise CleanerError(f"Approve refused: {bad} row(s) in {OUTPUT_NAME} have an empty or 'wrong' "
+                           "decision (each row must say correct).")
+    return len(rows)
+
+
+def approve_job(job_folder):
+    """Fill deliver/ from the last successful run; never copies job.json or input files."""
+    job_dir, _ = _load_job(job_folder)
+    try:
+        data = json.loads((job_dir / "output" / MARKER).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise CleanerError("The last run did not finish successfully. Run the job first.") from exc
+    run_dir = job_dir / data["run"]
+    checked = _check_merge_decisions(run_dir)
+    sources = [run_dir / name for name in data["files"]]
+    if any(not p.is_file() or _sha256(p) != data["files"][p.name] for p in sources):
+        raise CleanerError("A run file was changed or removed after the job. Run the job again.")
+    print(f"merge_review_check: OK ({checked} row(s) approved)")
+
+    deliver_dir = job_dir / "deliver"
+    deliver_dir.mkdir(exist_ok=True)
+    for old in _deliverables(deliver_dir):  # never mix with files of an earlier run
+        old.unlink()
+    for source in sources:
+        shutil.copy2(source, deliver_dir / source.name)
+    print(f"deliver: OK ({len(sources)} file(s) copied)")
+    return len(sources)

@@ -1,0 +1,148 @@
+# RowMend CRM Job Guide (Windows PowerShell)
+
+Use this step-by-step guide to run one client CRM cleaning job safely from start to finish.
+
+**Security rules before you start**
+- Turn on **Windows disk encryption** (BitLocker or Device Encryption in Windows Settings).
+- Keep all job folders **outside cloud-sync folders** (do not use OneDrive, Dropbox, Google Drive, or iCloud). `cleaner.jobs` blocks those folders and git repositories automatically.
+- Never copy client data into chat tools, emails with unapproved recipients, or public folders.
+
+## 1. Open PowerShell in the RowMend folder
+
+```powershell
+Set-Location "C:\path\to\business-data-cleaning-main"
+$env:PYTHONPATH = "src"
+```
+
+Confirm you have a client settings file in `clients\<name>.json` (for example, `clients\acme.json`).
+
+## 2. Create a private job folder
+
+```powershell
+python -m cleaner.jobs new "Acme"
+```
+
+This creates a dated folder under `C:\Users\<You>\RowMendJobs\YYYY-MM-DD_acme\` with three subfolders:
+- `input\` — untouched copy of the client's original file
+- `output\` — cleaning runs and reports
+- `deliver\` — empty until you approve delivery
+
+(Optional: pass `--root "C:\SafeJobs"` to use a different local folder outside cloud sync.)
+
+## 3. Add the client's file (with integrity hash)
+
+```powershell
+python -m cleaner.jobs add "$HOME\RowMendJobs\2026-12-29_acme" "C:\path\to\client_leads.csv"
+```
+
+This copies the file into `input\` without changing or overwriting it, and records its size and SHA-256 hash in `job.json`.
+
+To verify the input hash later:
+
+```powershell
+python -m cleaner.jobs check "$HOME\RowMendJobs\2026-12-29_acme"
+```
+
+## 4. Run the whole CRM job
+
+```powershell
+python -m cleaner.crm_job "$HOME\RowMendJobs\2026-12-29_acme" --client acme --target hubspot
+```
+
+Options found in `cleaner.crm_job`:
+- `--client NAME`: settings file name in `clients\<name>.json`
+- `--target hubspot|salesforce`: CRM export format
+- `--map FILE`: optional JSON file overriding column mappings
+- `--file NAME`: pick one file inside `input\` if there are multiple files
+
+What this single command runs, in order:
+1. `verify_inputs` — confirms every file in `input\` still matches `job.json`
+2. `select_input` — picks the single input file (or `--file`)
+3. `clean_file` — cleans into `output\<run_folder>\`
+4. `check_run` — verifies counts, original values in errors, and logged changes (**stops immediately if any problem is found**)
+5. `merge_review` — writes `output\<run_folder>\merge_review.csv`
+6. `export` — writes `export_<target>.csv` and `export_<target>_skipped.csv`
+7. `client_report` — writes printable, privacy-safe `client_report.html`
+
+Each step prints `OK` or `FAILED` with counts only—never client values. Nothing is copied to `deliver\` yet.
+
+## 5. Check `merge_review.csv`
+
+Open `output\<run_folder>\merge_review.csv` in Excel (close it after saving so it is not locked).
+
+- Each duplicate group has a `kept` row and one or more `removed` rows, separated by a blank line.
+- Check the `differs` column to see which values disagreed between rows.
+- Type `correct` in the `decision` column of every non-blank row, after checking it.
+- Save as **CSV UTF-8**. Do not edit any other file in the run folder, or approval is refused.
+- If a merge is incorrect, write `wrong` (do not approve delivery until resolved).
+- **Important:** `--approve` refuses to run if `merge_review.csv` has any non-blank row whose `decision` is not `correct`, or if the last run did not finish.
+
+## 6. Check the review file and client report
+
+1. Open `*_review.csv` and read `_review_reason` for every row. Decide whether to leave it for the client to check or note questions for them.
+2. Open `client_report.html` in a browser and confirm:
+   - Row counts add up: `clean + to review + rejected = rows received`.
+   - No client record values appear anywhere in the HTML.
+   - You can print to PDF from the browser (`Ctrl+P` → Save as PDF) if the client wants a PDF copy.
+
+## 7. Approve and fill `deliver\`
+
+Only after checking `merge_review.csv`, `*_review.csv`, and `client_report.html`:
+
+```powershell
+python -m cleaner.crm_job "$HOME\RowMendJobs\2026-12-29_acme" --approve
+```
+
+This copies only these files into `deliver\`:
+- `*_cleaned.csv`
+- `*_review.csv`
+- `*_errors.csv`
+- `*_changes.csv`
+- `export_*.csv` (and `export_*_skipped.csv`)
+- `client_report.html`
+
+It never copies `job.json`, the original input file, or `merge_review.csv`.
+
+## 8. Send files to the client
+
+Send only the approved files from `deliver\` (using the agreed secure delivery method). Do not send `input\`, `job.json`, or `merge_review.csv`.
+
+## 9. Delete the job folder after the agreed retention period
+
+First confirm the exact folder name:
+
+```powershell
+python -m cleaner.jobs list
+```
+
+Then delete it (you must type the folder name to confirm, or pass `--yes <folder_name>`):
+
+```powershell
+python -m cleaner.jobs delete "$HOME\RowMendJobs\2026-12-29_acme"
+```
+
+Note: normal deletion does not securely erase a disk; copies saved elsewhere are not touched.
+
+## Common errors and what to do
+
+- **`Refusing root inside cloud-sync folder` / `inside a git repository`**: Pass `--root` pointing to a plain local folder outside OneDrive/Dropbox/Google Drive/iCloud and outside any git repo.
+- **`verify_inputs: FAILED`**: A file in `input\` was missing or altered after `add`. Do not proceed; re-confirm the original file with the client and start a new job folder.
+- **`Expected 1 file in input/, found N`**: Pass `--file <filename>` to choose which input file to clean.
+- **`Consent/suppression column(s) are not mapped`**: Make a small map file, for example `{"unsubscribed": "Unsubscribed"}` (use `null` instead of the name only to leave it out on purpose), and run the job again with `--map map.json`. Make sure your CRM import actually honours that column.
+- **`check_run: FAILED`**: Stop immediately and deliver nothing. Inspect the run folder using `python -m cleaner.check_run <input_file> <run_folder> --client <name>` to see the mismatch before fixing settings or reporting a bug.
+- **`Approve refused: merge_review.csv has an empty or 'wrong' decision`**: Open `merge_review.csv`, finish checking every group, save, and rerun `--approve`.
+- **`This file is too large (over 500 MB)`**: Ask the client to split the file into smaller parts.
+- **`This Excel file is password protected`**: Ask the client to remove the password in Excel and resend; never attempt to crack a password.
+- **`This Excel file is not a valid zip archive` / `compresses too much`**: Ask the client to re-export as a clean `.xlsx` or `.csv`.
+- **`This text file contains NUL bytes and is not UTF-16`**: The file is corrupted or binary (not CSV); ask the client for a fresh UTF-8 CSV or `.xlsx` export.
+- **`Not everything could be deleted`**: Close Excel or any other program holding a file open, then run `delete` again.
+
+## Final checklist
+
+- [ ] Windows disk encryption is on.
+- [ ] Job folder is outside cloud-sync folders and git repos.
+- [ ] `verify_inputs: OK` and `check_run: OK` both passed.
+- [ ] Every row in `merge_review.csv` is reviewed and has a valid decision (no blanks, no `wrong`).
+- [ ] `*_review.csv` and `client_report.html` checked; counts add up.
+- [ ] Only approved files from `deliver\` were sent (no `job.json`, no `input\`).
+- [ ] Job folder deleted with `python -m cleaner.jobs delete` after the agreed retention period.

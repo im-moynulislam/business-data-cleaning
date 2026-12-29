@@ -1,0 +1,17 @@
+{
+  "read": {
+    "delimiter": "auto",
+    "encoding": "auto"
+  },
+  "unicode_cleanup": true,
+  "columns": {
+    "lead_id": {"type": "text", "missing": "reject", "duplicate": "ignore"},
+    "first_name": {"case": "name", "missing": "flag"},
+    "last_name": {"case": "name", "missing": "flag"},
+    "company": {"company": true, "missing": "flag"},
+    "email": {"type": "email", "case": "lower", "disposable_email": "review", "invalid": "review", "missing": "flag"},
+    "phone": {"phone": "intl", "country_column": "country", "invalid": "flag", "missing": "flag"},
+    "country": {"country": "iso2", "invalid": "review", "missing": "flag"},
+    "created_date": {"type": "date", "standardise": true, "date_order": "dmy", "invalid": "flag"}
+  }
+}
