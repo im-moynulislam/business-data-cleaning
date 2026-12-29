@@ -19,6 +19,8 @@ def check_settings(settings):
             raise CleanerError(f"Column '{column}': compare must be one of {COMPARE}")
         if spec.get("case", "keep") not in CASES:
             raise CleanerError(f"Column '{column}': case must be one of {CASES}")
+        if spec.get("merge_wins", "off") not in ("yes", "no", "off"):
+            raise CleanerError(f'Column \'{column}\': merge_wins must be "yes", "no" or "off".')
         canon = spec.get("canonical")
         if canon is not None and canon != "auto" and not (
                 isinstance(canon, list) and canon and all(isinstance(c, str) and c.strip() for c in canon)):
