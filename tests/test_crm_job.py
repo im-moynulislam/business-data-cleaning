@@ -1,7 +1,6 @@
 """Tests for cleaner.crm_job using small synthetic data and tmp_path only."""
 
 import csv
-from pathlib import Path
 
 import pytest
 

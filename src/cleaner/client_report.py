@@ -4,7 +4,7 @@ Usage:
     python -m cleaner.client_report <run_folder> [--name "Client name"]
 """
 
-import argparse, html, re, sys
+import argparse, html, sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
