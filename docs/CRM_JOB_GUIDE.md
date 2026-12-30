@@ -67,6 +67,30 @@ What this single command runs, in order:
 
 Each step prints `OK` or `FAILED` with counts only—never client values. Nothing is copied to `deliver\` yet.
 
+At the end, under **Your files**, the screen shows the full path of each file:
+- **Rows to review** (`*_review.csv`): rows a person must check.
+- **Merges to check** (`merge_review.csv`): rows that were joined together. It says `no merges, nothing to check` when there are none.
+- **CRM import file**, **Rows left out of the import** and **Client report**.
+
+## Opening CSV files in Excel without damage
+
+Do **not** double-click a CSV file, and do not use File → Open. Excel then changes values: a long phone number becomes `4.42E+11`, and leading zeros disappear. If you save, the damage stays in the file.
+
+Open it like this (button names can differ a little between Excel versions):
+
+1. Open Excel with a new blank workbook.
+2. Click **Data** → **From Text/CSV**, choose the file and click **Import**.
+3. Set **File Origin** to **65001: Unicode (UTF-8)** and **Delimiter** to **Comma**.
+4. Click **Transform Data** (not Load).
+5. On the right, under **Applied Steps**, delete **Changed Type** if it is there.
+6. If the top row shows `Column1`, `Column2`, ..., click **Home** → **Use First Row as Headers**, then delete the new **Changed Type** step.
+7. Click the first column heading, hold **Shift** and click the last one. Then click **Transform** → **Data Type** → **Text**.
+8. Click **Home** → **Close & Load**.
+
+**Never save over a CSV file.** To only look, close Excel and answer **Don't Save**. To keep your notes, use **Save As** with a new name, as an Excel Workbook (`.xlsx`), outside the run folder but inside the job folder.
+
+The one exception is `merge_review.csv` (step 5), where you must save your decisions. Open it with the steps above, type only in the `decision` column, then **Save As** → **CSV UTF-8** over `merge_review.csv`.
+
 ### If the export fails or warns
 
 `export: FAILED` means there is nothing to import, and the job cannot be approved. The screen shows a `python -m cleaner.export_map ...` command:
@@ -79,7 +103,7 @@ A `WARNING` about skipped rows (more than 20%) does not stop the job. Open `expo
 
 ## 5. Check `merge_review.csv`
 
-Open `output\<run_folder>\merge_review.csv` in Excel (close it after saving so it is not locked).
+Open `output\<run_folder>\merge_review.csv` using [the steps for CSV files](#opening-csv-files-in-excel-without-damage), with all columns as Text (close it after saving so it is not locked).
 
 - Each duplicate group has a `kept` row and one or more `removed` rows, separated by a blank line.
 - Check the `differs` column to see which values disagreed between rows.
@@ -90,7 +114,7 @@ Open `output\<run_folder>\merge_review.csv` in Excel (close it after saving so i
 
 ## 6. Check the review file and client report
 
-1. Open `*_review.csv` and read `_review_reason` for every row. Decide whether to leave it for the client to check or note questions for them.
+1. Open `*_review.csv` (import it as Text, as shown above, and do not save over it) and read `_review_reason` for every row. Decide whether to leave it for the client to check or note questions for them.
 2. Open `client_report.html` in a browser and confirm:
    - Row counts add up: `clean + to review + rejected = rows received`.
    - No client record values appear anywhere in the HTML.

@@ -1,17 +1,27 @@
 """Spelling keys and closest-value matching for canonical lists."""
 
 import os
-import re
+import unicodedata
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 
 from cleaner.rules.changes import merge_changes
+from cleaner.rules.unicode import keeps_meaning, marked_parts
 
 
 def spelling_key(text):
-    """Capitals, extra spaces, dashes and dots do not matter: 'A.B.C  Traders' -> 'abc traders'."""
-    text = str(text).casefold().replace("-", " ").replace("_", " ").replace("&", " and ")
-    return " ".join(re.sub(r"[^\w\s]", "", text).split())
+    """Capitals, extra spaces, dashes and dots do not matter: 'A.B.C  Traders' -> 'abc traders'.
+    Vowel signs, accents and symbols such as C# or C++ do matter."""
+    text = unicodedata.normalize("NFC", str(text).casefold())
+    out = []
+    for i, ch in enumerate(text):
+        if ch.isalnum() or ch.isspace() or unicodedata.category(ch)[0] == "M" or keeps_meaning(text, i):
+            out.append(ch)
+        elif ch in "-_":
+            out.append(" ")
+        elif ch == "&":
+            out.append(" and ")
+    return " ".join("".join(out).split())
 
 
 def closest_key(key, known, cutoff=0.8, margin=0.05):
@@ -21,6 +31,8 @@ def closest_key(key, known, cutoff=0.8, margin=0.05):
         return key
     scores = []
     for other in known:
+        if marked_parts(other) != marked_parts(key):
+            continue
         score = SequenceMatcher(None, key, other).ratio()
         shorter = min(len(key), len(other))
         common = len(os.path.commonprefix([key, other]))
@@ -57,6 +69,8 @@ def _is_clear_one_letter_typo(key, other, min_len=5):
     """True for a change of spacing only, or one wrong or swapped letter in a longer word, with no negation change."""
     if key.replace(" ", "") == other.replace(" ", "") and not {"no", "not"} & set(f"{key} {other}".split()):
         return True
+    if marked_parts(key) != marked_parts(other):  # a vowel sign, accent or symbol is not a typo
+        return False
     if _changes_negation(key, other) or min(len(key), len(other)) < min_len or not (lev(key, other) == 1 or _swapped(key, other)):
         return False
     wa, wb = key.split(), other.split()
@@ -121,7 +135,7 @@ def apply_canonical(cleaned, original, changes, settings):
 
 
 def _words(value):
-    return " ".join(str(value).split()).casefold()
+    return unicodedata.normalize("NFC", " ".join(str(value).split()).casefold())
 
 
 def lev(a, b):

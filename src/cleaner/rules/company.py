@@ -5,6 +5,7 @@ import unicodedata
 from collections import Counter
 
 from cleaner.rules.changes import merge_changes
+from cleaner.rules.unicode import words_only
 
 # canonical ending -> other ways it is written (lower case, without dots)
 ENDINGS = {
@@ -104,7 +105,7 @@ def company_name(value, keep_caps=(), drop_the=False):
 def company_key(value):
     """What makes two spellings of a company the same company."""
     name, ending = split_ending(" ".join(re.sub(r"[,;]+", " ", value).split()))
-    key = re.sub(r"[^\w\s&]", " ", name.casefold()).replace("&", " and ")
+    key = words_only(name.casefold().replace("&", " and "))
     # the legal ending is part of the identity: Apex Industries Pvt Ltd and Apex Industries GmbH are two companies
     return " ".join(w for w in key.split() if w not in ("the",)) + "|" + ending
 

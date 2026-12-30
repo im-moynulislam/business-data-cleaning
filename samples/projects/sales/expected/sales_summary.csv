@@ -1,2 +1,2 @@
 ﻿Client,Rows Read,Cleaned Records,Needs Review,Rejected Records,Flagged Records,Automatic Fixes,Flagged Records Means,Net Sales,Return Rate,Cancellation Rate,Average Order Value
-sales,400,258,138,4,142,1650,"Records with at least one validation problem (review, rejected or flagged)",575992.0,0.0738,0.1287,4241.9
+sales,400,258,138,4,142,1646,"Records with at least one validation problem (review, rejected or flagged)",575992.0,0.0738,0.1287,4241.9

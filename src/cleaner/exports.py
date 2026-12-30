@@ -214,7 +214,7 @@ def print_skips(res, command):
 def export_run(run_folder, target, custom_map=None, records="contacts"):
     """Build export_<target>.csv (or parts for HubSpot) and export_<target>_skipped.csv."""
     defaults = maps_for(target, records)
-    folder = Path(run_folder)
+    folder = Path(run_folder).resolve()  # so every printed path is a full path
     if not folder.exists() or not folder.is_dir():
         raise CleanerError(f"Run folder does not exist or is not a folder: {folder}")
 
@@ -335,6 +335,8 @@ def main(argv=None):
         return 1
 
     target_label = f"{res['parts']} part(s)" if res["parts"] > 1 else str(res["export_path"])
+    if res["parts"] > 1:
+        target_label += ": " + ", ".join(map(str, res["export_paths"]))
     print(f"Exported {res['exported']} row(s), skipped {res['skipped']} row(s) "
           f"(total {res['total']}) -> {target_label}")
     print(f"Skipped rows file: {res['skipped_path']}")

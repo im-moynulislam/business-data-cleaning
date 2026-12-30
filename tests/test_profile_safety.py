@@ -134,7 +134,7 @@ def test_canonical_only_for_capital_or_spacing_variants():
 
 
 def test_canonical_that_would_also_change_spelling_is_asked(tmp_path):
-    columns = {"kind": ["C++", "C#", "c++", "c++"]}
+    columns = {"kind": ["A.B.", "AB", "ab", "ab"]}  # auto would also change the dots
     assert "canonical" not in _suggest(**columns)["kind"]
     assert "canonical" in _report(tmp_path, columns)
 
