@@ -1,7 +1,8 @@
 """Run a full RowMend CRM job in one command, with gated delivery via --approve.
 
 Usage:
-    python -m cleaner.crm_job <job_folder> --client NAME --target hubspot|salesforce [--map FILE] [--file NAME]
+    python -m cleaner.crm_job <job_folder> --client NAME --target hubspot|salesforce
+        [--records contacts|companies] [--map FILE] [--file NAME]
     python -m cleaner.crm_job <job_folder> --approve
 """
 
@@ -12,7 +13,8 @@ from cleaner.check_run import check_run
 from cleaner.client_report import build_client_report
 from cleaner.crm_delivery import approve_job, clear_marker, write_marker
 from cleaner.errors import CleanerError
-from cleaner.exports import DEFAULT_MAPS, export_run
+from cleaner.exports import (DEFAULT_MAPS, RECORD_TYPES, export_run, map_command, nothing_exported,
+                             print_skips)
 from cleaner.jobs import _load_job, check_job
 from cleaner.merge_map import build_merge_map
 from cleaner.merge_review import build_merge_review
@@ -47,7 +49,7 @@ def _load_custom_map(map_file):
         return None
     try:
         data = json.loads(Path(map_file).read_text(encoding=CSV_ENCODING))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise CleanerError(f"Could not read --map file: {exc}") from exc
     if not isinstance(data, dict):
         raise CleanerError("--map must be a JSON object.")
@@ -61,17 +63,17 @@ def _no_values(text):
     return text
 
 
-def run_crm_job(job_folder, client_name, target, map_file=None, filename=None):
+def run_crm_job(job_folder, client_name, target, map_file=None, filename=None, records="contacts"):
     """Run every step; a step that raises is named as FAILED."""
     step = ["verify_inputs"]
     try:
-        return _run_steps(step, job_folder, client_name, target, map_file, filename)
+        return _run_steps(step, job_folder, client_name, target, map_file, filename, records)
     except Exception:
         print(f"{step[0]}: FAILED")
         raise
 
 
-def _run_steps(step, job_folder, client_name, target, map_file, filename):
+def _run_steps(step, job_folder, client_name, target, map_file, filename, records):
     """Execute verify -> clean -> check -> merge_review -> export -> client_report."""
     if target not in DEFAULT_MAPS:
         raise CleanerError(f"Unknown target '{target}'. Choose 'hubspot' or 'salesforce'.")
@@ -116,7 +118,20 @@ def _run_steps(step, job_folder, client_name, target, map_file, filename):
     print(f"merge_map: OK (rows={map_count})")
 
     step[0] = "export"
-    exp = export_run(run_folder, target, custom_map)
+    command = map_command(run_folder, target, records, job_dir)
+    next_step = f"Next, make a column map, check it, then run this job again with --map:\n  {command}"
+    try:
+        exp = export_run(run_folder, target, custom_map, records)
+    except CleanerError:
+        print(next_step)
+        raise
+    print_skips(exp, command)
+    if exp["dropped_columns"]:
+        print(f"Columns left out of the export (not mapped): {len(exp['dropped_columns'])}")
+    if nothing_exported(exp):
+        print(f"export: FAILED (exported=0, skipped={exp['skipped']}). Nothing can be approved.")
+        print(next_step)
+        return 1
     print(f"export: OK (exported={exp['exported']}, skipped={exp['skipped']})")
 
     step[0] = "client_report"
@@ -133,6 +148,8 @@ def main(argv=None):
     parser.add_argument("--client", help="Client settings name in clients/<name>.json.")
     parser.add_argument("--target", choices=sorted(DEFAULT_MAPS), help="CRM export target.")
     parser.add_argument("--map", dest="map_file", help="Optional JSON column map override.")
+    parser.add_argument("--records", default="contacts", choices=RECORD_TYPES,
+                        help="'companies' for lists of organisations without person names.")
     parser.add_argument("--file", dest="filename", help="Input filename inside input/ when several exist.")
     parser.add_argument("--approve", action="store_true", help="Copy approved files into deliver/.")
     args = parser.parse_args(argv)
@@ -142,7 +159,8 @@ def main(argv=None):
             return 0
         if not args.client or not args.target:
             parser.error("--client and --target are required unless using --approve.")
-        return run_crm_job(args.job_folder, args.client, args.target, args.map_file, args.filename)
+        return run_crm_job(args.job_folder, args.client, args.target, args.map_file, args.filename,
+                           args.records)
     except (CleanerError, OSError) as exc:
         print(f"FAILED: {_no_values(str(exc))}", file=sys.stderr)
         return 1

@@ -36,6 +36,7 @@ src/cleaner/
   check_run.py          proves a finished run lost and invented nothing
   merge_review.py       side-by-side sheet for checking every merge by hand
   exports.py            import files for HubSpot and Salesforce (see EXPORTS.md)
+  export_map.py         suggests a column map for the export (see EXPORTS.md)
   jobs.py               one private folder per client job
   job_delete.py         safe deletion that never follows links
 tests/                  one file per topic, golden tests, structure tests

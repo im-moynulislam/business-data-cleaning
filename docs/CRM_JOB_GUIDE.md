@@ -52,6 +52,7 @@ python -m cleaner.crm_job "$HOME\RowMendJobs\2026-12-29_acme" --client acme --ta
 Options found in `cleaner.crm_job`:
 - `--client NAME`: settings file name in `clients\<name>.json`
 - `--target hubspot|salesforce`: CRM export format
+- `--records contacts|companies`: use `companies` for a list of organisations with no person names (default `contacts`)
 - `--map FILE`: optional JSON file overriding column mappings
 - `--file NAME`: pick one file inside `input\` if there are multiple files
 
@@ -65,6 +66,16 @@ What this single command runs, in order:
 7. `client_report` — writes printable, privacy-safe `client_report.html`
 
 Each step prints `OK` or `FAILED` with counts only—never client values. Nothing is copied to `deliver\` yet.
+
+### If the export fails or warns
+
+`export: FAILED` means there is nothing to import, and the job cannot be approved. The screen shows a `python -m cleaner.export_map ...` command:
+
+1. Run that command exactly as shown.
+2. Open the new map file, check every pair, and replace any `""` with a CRM column name or `null`.
+3. Run step 4 again, adding `--map "<the map file>"`. For a list of organisations, also add `--records companies`.
+
+A `WARNING` about skipped rows (more than 20%) does not stop the job. Open `export_<target>_skipped.csv` and find out why before you approve.
 
 ## 5. Check `merge_review.csv`
 
@@ -130,6 +141,7 @@ Note: normal deletion does not securely erase a disk; copies saved elsewhere are
 - **`Refusing root inside cloud-sync folder` / `inside a git repository`**: Pass `--root` pointing to a plain local folder outside OneDrive/Dropbox/Google Drive/iCloud and outside any git repo.
 - **`verify_inputs: FAILED`**: A file in `input\` was missing or altered after `add`. Do not proceed; re-confirm the original file with the client and start a new job folder.
 - **`Expected 1 file in input/, found N`**: Pass `--file <filename>` to choose which input file to clean.
+- **`Approve refused: the export files hold no data row`**: There is nothing to import. Fix the export (see "If the export fails or warns") and run step 4 again.
 - **`Consent/suppression column(s) are not mapped`**: Make a small map file, for example `{"unsubscribed": "Unsubscribed"}` (use `null` instead of the name only to leave it out on purpose), and run the job again with `--map map.json`. Make sure your CRM import actually honours that column.
 - **`check_run: FAILED`**: Stop immediately and deliver nothing. Inspect the run folder using `python -m cleaner.check_run <input_file> <run_folder> --client <name>` to see the mismatch before fixing settings or reporting a bug.
 - **`Approve refused: merge_review.csv has an empty or 'wrong' decision`**: Open `merge_review.csv`, finish checking every group, save, and rerun `--approve`.

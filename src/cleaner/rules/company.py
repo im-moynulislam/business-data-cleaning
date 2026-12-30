@@ -23,6 +23,10 @@ for _canon, _others in ENDINGS.items():
         ENDING_OF[_other] = _canon
 ENDING_OF.update({k.replace(" ", ""): v for k, v in list(ENDING_OF.items()) if " " in k and len(k.replace(" ", "")) <= 4})
 MAX_WORDS = 3  # the longest ending, "limited liability company"
+# Ordinary two-letter words. Any other two-letter word in an ALL CAPS name (AR, XO) stays in capitals.
+TWO_LETTER_WORDS = {"of", "de", "du", "la", "le", "et", "to", "in", "on", "at", "by", "or", "an", "da", "di", "el", "al", "co"}
+# Dotted initials: J.C. or A.B.C
+INITIALS = re.compile(r"(?<![^\W\d_])(?:[^\W\d_]\.){2,}(?:[^\W\d_](?![^\W\d_]))?")
 SMALL_WORDS = {"and", "of", "the", "for", "de", "du", "la", "le", "von", "van", "der", "&", "y", "e", "und", "et"}
 ACRONYMS_UPPER = {"USA", "UK", "IT", "HR", "AI", "BMW", "IBM", "HP", "SAP", "GM", "UPS", "TV", "PR", "DNA", "KFC", "BBC", "AT&T"}
 
@@ -32,26 +36,52 @@ def _tokens(text):
 
 
 def split_ending(text):
-    """('Acme Industries', 'Inc') for 'ACME Industries, Inc.'. ending is '' when there is none."""
-    cleaned = re.sub(r"[,;]+", " ", text).strip()
+    """('Acme Industries', 'Inc') for 'ACME Industries, Inc.'. ending is '' when there is none.
+    Only the comma directly before the ending is removed; other commas and semicolons stay."""
+    cleaned = text.strip()
+    head, comma, last = cleaned.rpartition(",")
+    if comma and last[:1].strip() and _ending(last):  # 'Acme,Inc.' has no space to split on
+        cleaned = f"{head}, {last}"
     words = cleaned.split()
     for size in range(min(MAX_WORDS + 1, len(words) - 1), 0, -1):
         tail = " ".join(words[-size:])
-        key = re.sub(r"[.\s]+", " ", tail.lower()).strip()
-        compact = re.sub(r"[.\s]+", "", tail.lower())
-        for found in (key, compact):
-            if found in ENDING_OF:
-                return " ".join(words[:-size]).strip(" ,"), ENDING_OF[found]
+        found = "" if re.search(r"[,;]", tail) else _ending(tail)
+        if found:
+            name = " ".join(words[:-size]).strip()
+            # 'BEGUM, S. A.' may be a person's initials, not the ending SA: leave it as written
+            if name.endswith(",") and found != "Co" and len(re.sub(r"[.\s]", "", tail)) == 2:
+                return cleaned, ""
+            return (name[:-1].rstrip() if name.endswith(",") else name), found
     return cleaned, ""
 
 
+def _ending(tail):
+    """The usual spelling of a legal ending, or '' when the text is not one."""
+    key = re.sub(r"[.\s]+", " ", tail.lower()).strip()
+    compact = re.sub(r"[.\s]+", "", tail.lower())
+    return ENDING_OF.get(key) or ENDING_OF.get(compact) or ""
+
+
 def _case_word(word, keep_caps):
+    core = word.strip(".,;:()[]\"'")
+    if core != word and core:  # case the word, put its punctuation back
+        start = word.index(core)
+        if not INITIALS.search(word):
+            return word[:start] + _case_word(core, keep_caps) + word[start + len(core):]
+    if INITIALS.search(word):
+        if re.search(r"\.[^\W\d_]{2,}", word):
+            return word  # 'J.C.MECHANICAL': unsure, left as written
+        cased = word[:1].upper() + word[1:].lower()
+        return INITIALS.sub(lambda m: m.group().upper(), cased)
+    if len(word) == 2 and word.isalpha() and word.isupper() and word.lower() not in TWO_LETTER_WORDS:
+        return word
     if word.upper() in keep_caps:
         return word.upper()
     if re.fullmatch(r"[^aeiouAEIOU\W\d_]{2,4}", word) and word.isupper() and word.lower() not in SMALL_WORDS:
         return word  # HP, SKF, BMW: no vowels, kept as written
     if "'" in word or "-" in word:
-        return re.sub(r"(^|[-'])([^\W\d_])", lambda m: m.group(1) + m.group(2).upper(), word.lower())
+        # a capital after ' only before two letters: O'Brien, but Bob's
+        return re.sub(r"(^|-|'(?=[^\W\d_]{2}))([^\W\d_])", lambda m: m.group(1) + m.group(2).upper(), word.lower())
     return word[:1].upper() + word[1:].lower()
 
 
@@ -64,45 +94,44 @@ def company_name(value, keep_caps=(), drop_the=False):
     name = re.sub(r"\s*&\s*", " & ", name).strip()
     if name and (name == name.upper() or name == name.lower()):
         words = name.split()
-        name = " ".join(w.lower() if (i and w.lower() in SMALL_WORDS) else _case_word(w, keep) for i, w in enumerate(words))
+        name = " ".join(w.lower() if (i and w.strip(",;").lower() in SMALL_WORDS) else _case_word(w, keep) for i, w in enumerate(words))
     return f"{name} {ending}".strip() if ending else name
 
 
 def company_key(value):
     """What makes two spellings of a company the same company."""
-    name, ending = split_ending(" ".join(value.split()))
+    name, ending = split_ending(" ".join(re.sub(r"[,;]+", " ", value).split()))
     key = re.sub(r"[^\w\s&]", " ", name.casefold()).replace("&", " and ")
     # the legal ending is part of the identity: Apex Industries Pvt Ltd and Apex Industries GmbH are two companies
     return " ".join(w for w in key.split() if w not in ("the",)) + "|" + ending
 
 
+def _spelling_key(value):
+    """Spellings may replace each other only when words, legal ending and comma-separated parts all match.
+    A leading "The" is not counted, as before."""
+    name, ending = split_ending(" ".join(value.split()))
+    name = re.sub(r"(?i)^the\s+(?=\S)", "", name)
+    parts = []
+    for part in re.split(r"[,;]", name):
+        words = re.sub(r"[^\w\s&]", " ", part.casefold()).replace("&", " and ")
+        parts.append(" ".join(words.split()))
+    return tuple(parts), ending
+
+
 def consolidate(values):
     """{row: spelling} for the rows whose spelling differs from the most common spelling of the same company.
-    A name without a legal ending (e.g. 'Acme') joins a full form (e.g. 'Acme Inc') only when
-    exactly one legal ending exists for that base name in the file."""
+    A name is never given a legal ending, a word or a comma it did not have."""
     groups = {}
     for row, value in values.items():
         if value:
-            groups.setdefault(company_key(value), []).append((row, value))
+            groups.setdefault(_spelling_key(value), []).append((row, value))
     changes = {}
-    by_base = {}
-    for key, members in groups.items():
+    for members in groups.values():
         counts = Counter(v for _, v in members)
         best = max(counts, key=lambda v: (counts[v], v == company_name(v), -len(v)))
-        base, ending = key.rsplit("|", 1)
-        if base and ending:
-            by_base.setdefault(base, []).append(best)
-        if len(counts) >= 2:
-            for row, value in members:
-                if value != best:
-                    changes[row] = best
-    for key, members in groups.items():
-        base, ending = key.rsplit("|", 1)
-        if not ending and base in by_base and len(by_base[base]) == 1:
-            target = by_base[base][0]
-            for row, value in members:
-                if value != target:
-                    changes[row] = target
+        for row, value in members:
+            if value != best:
+                changes[row] = best
     return changes
 
 

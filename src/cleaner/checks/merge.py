@@ -24,6 +24,23 @@ CONSENTED = {"yes", "y", "true", "1", "x", "subscribed", "opted in"}
 PHONE_COL_RE = re.compile(r"(^|_)(phone|mobile|tel|telephone|whatsapp|cell|phone_number|contact_number)($|_)", re.I)
 COMPANY_COL_RE = re.compile(r"(^|_)(company|org|organization|organisation|employer|business|firm|account_name|company_name)($|_)", re.I)
 EMAIL_COL_RE = re.compile(r"(^|_)(e?mail|work_email|contact_email|email_address)($|_)", re.I)
+# Words in a column header that show it holds a person's or a company's name.
+NAME_ENDS = {"name", "surname", "fullname", "firstname", "lastname"}
+ORG_HEADERS = {"company", "organisation", "organization", "org", "business", "employer", "firm", "dba", "raison_sociale"}
+NOT_A_PARTY = {"user", "product", "item", "file", "domain", "sku", "category", "brand", "model", "plan", "campaign",
+               "city", "country", "state", "street", "district", "region", "county", "town"}
+
+
+def _is_name_col(col, spec):
+    if spec.get("type") not in (None, "text") or spec.get("phone"):
+        return False
+    if spec.get("company") or spec.get("company_group") or spec.get("strip_titles") or spec.get("case") == "name":
+        return True
+    header = re.sub(r"[\W_]+", "_", str(col).casefold()).strip("_")
+    words = header.split("_")
+    if NOT_A_PARTY & set(words):
+        return False
+    return header in ORG_HEADERS or words[-1] in NAME_ENDS or words[0] in ("nom", "prenom")
 
 
 def _is_phone_col(col, spec):
@@ -133,6 +150,11 @@ def _unsafe_reason(rows, data, order, group, present, email_cols):
     for col in cols:
         if col in email_cols and any(_is_shared_mailbox(data[col][order[r]]) for r in rows):
             return f"Not merged automatically: shared mailbox address in {col} cannot be used to merge records."
+    matched = cols + group.get("same", [])
+    if (not group.get("same_any") and all(_is_name_col(c, present.get(c, {})) for c in matched)
+            and any(len({data[c][order[r]] for r in rows}) > 1 for c in data if not c.startswith("_"))):
+        return (f"Not merged automatically: the rule matches only a name ({' + '.join(cols)}) "
+                "and the rows differ. They may be different people or companies.")
     names = [_exact_name_key(_full_name(data, order[r])) for r in rows]
     if any(is_nickname_match(a, b) for i, a in enumerate(names) for b in names[i + 1:]):
         return "Not merged automatically: nickname match requires human review."
