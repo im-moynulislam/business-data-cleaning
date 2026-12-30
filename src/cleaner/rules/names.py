@@ -10,6 +10,8 @@ ROMAN = {"ii", "iii", "iv", "vi", "vii", "viii", "ix"}
 
 
 def _word(word, first):
+    if re.search(r"[,;](?=.)", word):  # 'BEGUM,MOSAMMAT': each side of the comma is its own name
+        return "".join(p if p in ",;" else _word(p, True) for p in re.split(r"([,;])", word) if p)
     low = word.lower()
     bare = low.strip(".")
     if bare in TITLES:
@@ -18,8 +20,9 @@ def _word(word, first):
         return word.upper()
     if not first and bare in PARTICLES:
         return low
-    if re.fullmatch(r"(?:[a-z]\.)+[,;]?", low):  # initials: j.r. (also before a comma)
-        return low.upper()
+    initials = re.fullmatch(r"(\(?)((?:[a-z]\.)+)(\)?(?:'s)?[,;]?)", low)  # j.r.  (j.c.)  j.c.'s
+    if initials:
+        return initials[1] + initials[2].upper() + initials[3]
     out = []
     for piece in re.split(r"(-)", low):
         if piece == "-":

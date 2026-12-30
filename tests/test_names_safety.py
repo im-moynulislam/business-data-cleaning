@@ -127,3 +127,53 @@ def test_other_organisation_name_columns_count_as_names(tmp_path, column):
     got = _run(tmp_path, columns, [["Acme Care", "Dhaka"], ["Acme Care", "Sylhet"]],
                _merge(columns, {}, on=[column]))
     assert len(got["review"]) == 2
+
+
+@pytest.mark.parametrize("names", [
+    ["কাল ট্রেডার্স", "কাল ট্রেডার্স", "কিল ট্রেডার্স"],  # only a vowel sign differs
+    ["राम Ltd", "राम Ltd", "रोम Ltd"],
+    ["C++ Ltd", "C++ Ltd", "C# Ltd"],
+    ["A+ Care", "A+ Care", "A Care"],
+    ["***", "***", "???"],
+])
+def test_company_group_keeps_vowel_signs_and_symbols_apart(names):
+    assert consolidate(dict(enumerate(names))) == {}
+
+
+@pytest.mark.parametrize("before, after", [
+    ("BEGUM,MOSAMMAT S.", "Begum,Mosammat S."),
+    ("DOE,JANE;ROE,RICK", "Doe,Jane;Roe,Rick"),
+    ("SMITH,J.C.", "Smith,J.C."),
+    ("O'NEIL,PAT", "O'Neil,Pat"),
+])
+def test_comma_without_a_space_does_not_lower_the_next_name(before, after):
+    assert company_name(before) == after
+    assert name_case(before) == after
+
+
+@pytest.mark.parametrize("before, after", [
+    ("(J.C.) SMITH", "(J.C.) Smith"),
+    ("J.C.'S PIZZA", "J.C.'s Pizza"),
+])
+def test_person_name_case_keeps_dotted_initials(before, after):
+    assert name_case(before) == after
+
+
+@pytest.mark.parametrize("column", [
+    "BusinessName", "LocationName", "contactName", "DBAName", "Business Name 2", "name_1",
+    "Name of Provider", "Contact", "Customer", "Owner", "Licensee", "Provider",
+])
+def test_more_name_headers_are_not_merged_on_name_alone(tmp_path, column):
+    columns = [column, "city"]
+    got = _run(tmp_path, columns, [["Acme Care", "Dhaka"], ["Acme Care", "Sylhet"]],
+               _merge(columns, {}, on=[column], on_conflict="keep"))
+    assert (len(got["cleaned"]), len(got["review"])) == (0, 2)
+
+
+@pytest.mark.parametrize("column", [
+    "RecordID", "CustomerId", "AccountNo", "LicenseNumber", "record-id", "Account.No", "ID#", "uuid",
+])
+def test_spaces_in_identifiers_are_never_touched(tmp_path, column):
+    got = _run(tmp_path, [column, "note"], [["A  1", "x  y"]], {"columns": {"note": {}}})
+    row = got["cleaned"].iloc[0]
+    assert (row[column], row["note"]) == ("A  1", "x y")
