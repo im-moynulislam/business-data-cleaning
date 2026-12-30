@@ -16,7 +16,11 @@ import pandas as pd
 from openpyxl import load_workbook
 
 from cleaner.errors import CleanerError
-from cleaner.io.limits import check_excel_zip, check_file_size, check_text_file
+import zipfile
+
+from cleaner.io.limits import check_excel_zip, check_file_size, check_text_file, check_zip_limits
+from cleaner.io.other_formats import (CALAMINE_SUFFIXES, ZIP_SUFFIXES, decrypt_office_bytes, extract_single_zip_file,
+                                      read_calamine_all_sheets, read_calamine_rows)
 from cleaner.io.sniff import DELIMITER_NAMES, decode_bytes, sniff_delimiter
 
 EXCEL_SUFFIXES = (".xlsx", ".xlsm")
@@ -93,6 +97,10 @@ def read_csv_rows(path, options=None, notes=None):
                 rows.append((start, [seen.setdefault(value, value) for value in values]))
             start = reader.line_num + 1
     except csv.Error as error:
+        if "field larger than field limit" in str(error).lower():
+            raise CleanerError(
+                f"The CSV is broken near line {reader.line_num}: a cell is longer than {csv.field_size_limit()} characters."
+            )
         raise CleanerError(f"The CSV is broken near line {reader.line_num}: {error}")
     return rows
 
@@ -100,6 +108,18 @@ def read_csv_rows(path, options=None, notes=None):
 # --------------------------------------------------------------------- Excel
 
 def _open_book(path):
+    buf = decrypt_office_bytes(path)
+    if buf is not None:
+        try:
+            with zipfile.ZipFile(buf, "r") as zf:
+                check_zip_limits(zf)
+        except (zipfile.BadZipFile, OSError):
+            raise CleanerError("The decrypted Excel file is not a valid zip archive (.xlsx/.xlsm).")
+        buf.seek(0)
+        try:
+            return load_workbook(buf, data_only=True)
+        except Exception as error:
+            raise CleanerError(f"Could not open the decrypted Excel file ({error}).")
     check_excel_zip(path)
     try:
         return load_workbook(path, data_only=True)
@@ -380,8 +400,8 @@ def _rows_for(path, sheet, options, notes):
     suffix = path.suffix.lower()
     if suffix in EXCEL_SUFFIXES:
         return read_excel_rows(path, sheet, options, notes)
-    if suffix in (".xls", ".xlsb", ".ods"):
-        raise CleanerError(f"This is a {suffix} file. Open it in Excel, save it as .xlsx, and try again.")
+    if suffix in CALAMINE_SUFFIXES:
+        return read_calamine_rows(path, sheet, options, notes, add_note, cell_to_text)
     if suffix in JSON_SUFFIXES:
         return read_json_rows(path, options, notes)
     if suffix in SQLITE_SUFFIXES:
@@ -427,12 +447,17 @@ def read_table(path, sheet=None, options=None):
     if not path.is_file():
         raise CleanerError(f"Could not find '{path}'.")
     check_file_size(path)
+    if path.suffix.lower() in ZIP_SUFFIXES:
+        with extract_single_zip_file(path) as inner:
+            return read_table(inner, sheet=sheet, options=options)
     sheet = sheet or options.get("sheet")
     notes = []
     if path.suffix.lower() == ".xlsm":
         add_note(notes, "This is a macro-enabled workbook (.xlsm). Only data was read; macros were ignored.")
     if sheet == "all" and path.suffix.lower() in EXCEL_SUFFIXES:
         table = read_all_sheets(path, options, notes)
+    elif sheet == "all" and path.suffix.lower() in CALAMINE_SUFFIXES:
+        table = read_calamine_all_sheets(path, options, notes, add_note, cell_to_text, table_from_rows, pd)
     else:
         rows = _rows_for(path, sheet, options, notes)
         if not rows:

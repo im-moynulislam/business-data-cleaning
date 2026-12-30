@@ -50,7 +50,8 @@ def test_canonical_list_fixes_clear_variants_only(clean):
         ["Accessory", "kitchen", "Stationary", "Kitchenware", "Garden", "Accessories", ""])]
     result = clean(["id", "cat"], rows, columns)
     got = dict(zip(result["cleaned"]["id"], result["cleaned"]["cat"]))
-    assert got == {"0": "Accessories", "1": "Kitchen", "2": "Stationery", "3": "Kitchen",
+    # Task 20 (C-11): only one-letter typos are fixed; a different word ("Accessory", "Kitchenware") stays.
+    assert got == {"0": "Accessory", "1": "Kitchen", "2": "Stationery", "3": "Kitchenware",
                    "4": "Garden", "5": "Accessories", "6": ""}
 
 
@@ -70,11 +71,11 @@ def test_canonical_auto_learns_from_common_values(clean):
 
 def test_change_log_has_one_record_per_cell_after_canonical(clean):
     columns = {"cat": {"case": "title", "canonical": ["Accessories"]}}
-    rows = [["1", "  accessory "]]
+    rows = [["1", "  accessorie "]]  # a one-letter typo (Task 20, C-11)
     result = clean(["item_id", "cat"], rows, columns)
     log = result["changes"]
     assert len(log) == 1
-    assert log["old_value"].iloc[0] == "  accessory " and log["new_value"].iloc[0] == "Accessories"
+    assert log["old_value"].iloc[0] == "  accessorie " and log["new_value"].iloc[0] == "Accessories"
     assert log["record_id"].iloc[0] == "1"
 
 

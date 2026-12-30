@@ -111,14 +111,11 @@ def test_chain_across_two_duplicate_groups_keeps_unsubscribe():
         {"email": {}, "phone": {}, "unsubscribed": {}},
         [_group(["email"], survivor="first"), _group(["phone"], survivor="last", on_conflict="keep")],
     )
-    # Row 3 merges into row 2 (group 1), giving row 2 phone="555-1234" and unsubscribed="yes".
-    # Then row 2 merges into row 4 (group 2), so row 4 must keep unsubscribed="yes".
-    assert out.loc[4, "unsubscribed"] == "yes"
-    assert set(merged_away) == {2, 3}
-    assert conflicts == {}
-    actions = list(changes["action"])
-    assert "kept from the duplicate on row 3: unsubscribed must not be lost" in actions
-    assert "kept from the duplicate on row 2: unsubscribed must not be lost" in actions
+    # Task 19 (C-14): a phone-only rule never merges any more. Rows 2 and 4 both go to review.
+    assert out.loc[2, "unsubscribed"] == "yes"
+    assert set(merged_away) == {3}
+    assert set(conflicts) == {2, 4}
+    assert "kept from the duplicate on row 3: unsubscribed must not be lost" in set(changes["action"])
 
 
 def test_merge_wins_off_uses_normal_merge_conflict():

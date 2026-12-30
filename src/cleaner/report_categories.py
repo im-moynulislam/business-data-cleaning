@@ -52,6 +52,9 @@ FIXED_CATEGORIES = (
     ("code filled in", "Filled from your reference list"), ("code written as in", "Matched to your reference list"),
     ("empty value filled in from the reference", "Filled from your reference list"),
     ("sku identified", "Product code identified"), ("product name changed", "Product name made consistent"),
+    ("possible email typo", "Possible email typo"), ("not merged automatically", "Kept apart for a person to check"),
+    ("extra email kept", "Extra email address kept"), ("multiple phone numbers", "Several phone numbers separated"),
+    ("multiple email addresses", "Several email addresses separated"), ("country not recognised", "Country not recognised"),
     ("invalid", "Invalid value"),  # after the more exact "invalid ..." lines
 )
 

@@ -4,3 +4,7 @@ openpyxl
 xlsxwriter
 phonenumbers>=8.13
 streamlit>=1.40
+python-calamine>=0.2,<0.10; python_version < "3.11"
+python-calamine>=0.2; python_version >= "3.11"
+msoffcrypto-tool>=5.4,<6; python_version < "3.11"
+msoffcrypto-tool>=5.4; python_version >= "3.11"

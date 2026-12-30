@@ -1,3 +1,7 @@
 # the sample data is compared byte for byte: Git must not change its line endings
 samples/**/*.csv -text
 samples/projects/contacts/input.csv binary
+
+
+# The commit hook is a shell script: it needs Unix line endings, also on Windows
+.githooks/* text eol=lf

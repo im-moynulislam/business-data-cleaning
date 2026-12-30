@@ -14,6 +14,7 @@ from cleaner.crm_delivery import approve_job, clear_marker, write_marker
 from cleaner.errors import CleanerError
 from cleaner.exports import DEFAULT_MAPS, export_run
 from cleaner.jobs import _load_job, check_job
+from cleaner.merge_map import build_merge_map
 from cleaner.merge_review import build_merge_review
 from cleaner.pipeline import clean_file
 from cleaner.settings.load import load_client
@@ -109,6 +110,10 @@ def _run_steps(step, job_folder, client_name, target, map_file, filename):
     step[0] = "merge_review"
     _, group_count, row_count = build_merge_review(run_folder)
     print(f"merge_review: OK (groups={group_count}, rows={row_count})")
+
+    step[0] = "merge_map"
+    _, map_count = build_merge_map(run_folder)
+    print(f"merge_map: OK (rows={map_count})")
 
     step[0] = "export"
     exp = export_run(run_folder, target, custom_map)

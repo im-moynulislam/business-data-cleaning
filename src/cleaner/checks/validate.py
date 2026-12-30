@@ -1,5 +1,6 @@
 """Finds invalid, missing, duplicate and negative values."""
 
+import re
 import warnings
 from collections import defaultdict
 
@@ -15,6 +16,22 @@ from cleaner.rules.ids import id_regex
 from cleaner.rules.intl_phone import is_valid_phone
 from cleaner.rules.phone import BD_PHONE
 from cleaner.rules.web import is_url
+
+_EMAIL_RE = re.compile(EMAIL_PATTERN)
+
+
+def _is_valid_email_or_list(value):
+    if ";" in value:
+        parts = value.split(";")
+        return all(p and bool(_EMAIL_RE.match(p)) for p in parts)
+    return bool(_EMAIL_RE.match(value))
+
+
+def _is_valid_bd_phone_or_list(value):
+    if ";" in value:
+        parts = value.split(";")
+        return all(p and bool(BD_PHONE.fullmatch(p)) for p in parts)
+    return bool(BD_PHONE.fullmatch(value))
 
 
 def find_invalid(series, spec, countries=None):
@@ -32,7 +49,7 @@ def find_invalid(series, spec, countries=None):
         if spec.get("max") is not None:
             bad |= numbers > spec["max"]
     elif kind == "email":
-        bad = ~series.str.match(EMAIL_PATTERN)
+        bad = ~series.map(_is_valid_email_or_list).astype(bool)
     elif kind == "date" and spec.get("standardise"):
         keep = bool(spec.get("keep_time"))
         bad = ~series.map(lambda v: is_standard_date(v, keep)).astype(bool)
@@ -43,7 +60,7 @@ def find_invalid(series, spec, countries=None):
     if spec.get("allowed"):
         bad |= ~series.str.casefold().isin([a.casefold() for a in spec["allowed"]])
     if spec.get("phone") == "bd":
-        bad |= ~series.str.fullmatch(BD_PHONE)
+        bad |= ~series.map(_is_valid_bd_phone_or_list).astype(bool)
     elif spec.get("phone") == "intl":
         bad |= ~series.map(is_valid_phone).astype(bool)
     if spec.get("url"):
@@ -70,6 +87,12 @@ def comparison_key(series, how):
     return series.str.casefold().str.split().str.join(" ")
 
 
+def _resolve_country(raw, fallback):
+    """Use fallback only when raw is empty; filled unrecognised values stay ''."""
+    text = raw.strip()
+    return to_iso2(text) if text else fallback
+
+
 def validate_rows(df, settings):
     """Return (rejects, reviews, flags), each {row: [reasons]}."""
     rejects, reviews, flags = defaultdict(list), defaultdict(list), defaultdict(list)
@@ -88,8 +111,13 @@ def validate_rows(df, settings):
         countries = None
         if spec.get("country_column") in df.columns or spec.get("default_country"):
             fallback = to_iso2(spec.get("default_country", ""))
-            countries = (df[spec["country_column"]].str.strip().map(to_iso2).replace("", fallback)
+            countries = (df[spec["country_column"]].map(lambda raw: _resolve_country(raw, fallback))
                          if spec.get("country_column") in df.columns else pd.Series(fallback, index=df.index))
+        if (spec.get("phone") == "intl" and spec.get("country_column") in df.columns
+                and spec.get("invalid", "ignore") == "ignore"):  # otherwise "Invalid ..." already marks it
+            unknown = df[spec["country_column"]].map(lambda v: bool(v.strip()) and not to_iso2(v.strip()))
+            local = df[column].map(lambda v: bool(v) and not v.startswith("+"))
+            record(df.index[unknown & local], f"Country not recognised: {column} left unchanged", "flag")
         record(df.index[find_invalid(df[column], spec, countries)], f"Invalid {column}",
                spec.get("invalid", "ignore"))
         if spec.get("role_email", "ignore") != "ignore":

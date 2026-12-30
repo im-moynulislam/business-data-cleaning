@@ -10,8 +10,8 @@ from cleaner.jobs import _load_job, _sha256
 from cleaner.merge_review import OUTPUT_NAME
 
 MARKER = "last_run.json"
-PATTERNS = ("*_cleaned.csv", "*_review.csv", "*_errors.csv", "*_changes.csv", "export_*.csv",
-            "client_report.html")
+PATTERNS = ("*_cleaned.csv", "*_review.csv", "*_errors.csv", "*_changes.csv",
+            "merge_map.csv", "export_*.csv", "client_report.html")
 
 
 def _deliverables(folder):

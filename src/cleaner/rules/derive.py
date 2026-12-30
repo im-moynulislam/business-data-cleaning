@@ -4,6 +4,7 @@ import re
 from datetime import date
 
 from cleaner.rules.bd_places import NAMES
+from cleaner.rules.names import split_person_name
 
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -36,6 +37,22 @@ def date_part(text, part):
             "week": f"{day.isocalendar()[1]:02d}"}[part]
 
 
+def _pick_split(text, part, sep):
+    """Pick one part of a split cell. For space-separated first/last splits (part 1 or -1),
+    handle 'LAST, First', suffixes after a comma, and single names without duplicating."""
+    if sep == " " and part in (1, -1):
+        parsed = split_person_name(text)
+        if parsed is None:
+            return ""
+        first, last = parsed
+        return first if part == 1 else last
+    pieces = [p.strip() for p in text.split(sep)] if text.strip() else []
+    if sep == " ":
+        pieces = text.split()
+    index = part - 1 if part > 0 else part
+    return pieces[index] if pieces and -len(pieces) <= index < len(pieces) else ""
+
+
 def derive_columns(df, rules, notes=None):
     """Add the columns of the derive rules to df (a copy is returned).
     A rule whose source column is not in the file is skipped, and a note says so."""
@@ -50,14 +67,7 @@ def derive_columns(df, rules, notes=None):
             continue
         if kind == "split":
             part, sep = int(rule.get("part", 1)), rule.get("separator", " ")
-
-            def pick(text):
-                pieces = [p.strip() for p in text.split(sep)] if text.strip() else []
-                if sep == " ":
-                    pieces = text.split()
-                index = part - 1 if part > 0 else part
-                return pieces[index] if pieces and -len(pieces) <= index < len(pieces) else ""
-            df[rule["column"]] = df[source].map(pick)
+            df[rule["column"]] = df[source].map(lambda text, part=part, sep=sep: _pick_split(text, part, sep))
         elif kind == "extract":
             pattern, group = re.compile(rule["pattern"]), int(rule.get("group", 0))
 

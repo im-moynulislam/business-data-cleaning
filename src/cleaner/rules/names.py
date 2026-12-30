@@ -75,3 +75,81 @@ HONORIFIC = re.compile(r"^(?:mr|mrs|ms|miss|mx|dr|prof|sir|madam|herr|frau|sra|m
 def strip_honorific(value):
     """'Ms. Bryan' -> 'Bryan', 'DR NEDDA' -> 'NEDDA'. Only a title at the very start, followed by another word."""
     return HONORIFIC.sub("", value.strip(), count=1)
+
+
+SUFFIXES = {
+    "jr", "sr", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x",
+    "phd", "md", "do", "dds", "dvm", "jd", "esq", "mba", "msc", "bsc", "ba", "ma", "cpa", "rn",
+}
+
+
+def _is_suffix(text):
+    words = [w.strip(".").lower() for w in text.split() if w.strip(".")]
+    return bool(words) and all(w in SUFFIXES for w in words)
+
+
+def split_person_name(value):
+    """Return (first, last) without commas for a person name, or None when unsure.
+    'Smith, John' -> ('John', 'Smith'); 'John Smith, PhD' -> ('John', 'Smith');
+    'Sukarno' -> ('Sukarno', ''); 'Smith, Jr.' -> None."""
+    text = " ".join(str(value).split())
+    if not text:
+        return ("", "")
+    if "," in text:
+        parts = [p.strip() for p in text.split(",")]
+        if len(parts) == 2:
+            left, right = parts
+            if not left or not right:
+                return None
+            if _is_suffix(right):
+                left_words = left.split()
+                return (left_words[0], left_words[-1]) if len(left_words) >= 2 else None
+            return (right, left)
+        if len(parts) == 3 and _is_suffix(parts[2]) and parts[0] and parts[1] and not _is_suffix(parts[1]):
+            return (parts[1], parts[0])
+        return None
+    words = text.split()
+    if len(words) == 1:
+        return (words[0], "")
+    return (words[0], words[-1])
+
+
+NICKNAME_GROUPS = (
+    ("bob", "bobby", "rob", "robbie", "robert"),
+    ("bill", "billy", "will", "willie", "willy", "william"),
+    ("jim", "jimmy", "jamie", "james"),
+    ("jack", "john", "johnny", "jon"),
+    ("mike", "mikey", "michael"),
+    ("dave", "david"),
+    ("dan", "danny", "daniel"),
+    ("tom", "tommy", "thomas"),
+    ("joe", "joey", "joseph"),
+    ("ben", "benny", "benjamin"),
+    ("sam", "sammy", "samuel", "samantha"),
+    ("alex", "alexander", "alexandra"),
+    ("chris", "christopher", "christine", "christina"),
+    ("matt", "matthew"),
+    ("nick", "nicholas"),
+    ("steve", "steven", "stephen"),
+    ("tony", "anthony"),
+    ("dick", "rick", "ricky", "rich", "richard"),
+    ("ted", "ed", "eddie", "edward", "theodore"),
+    ("liz", "lizzy", "beth", "betty", "elizabeth"),
+    ("kate", "katie", "kathy", "katherine", "catherine"),
+    ("maggie", "meg", "peggy", "margaret"),
+    ("sue", "suzie", "susan", "susanne"),
+    ("pat", "patty", "patricia", "patrick"),
+    ("jen", "jenny", "jennifer"),
+)
+NICKNAMES = {name: frozenset(group) for group in NICKNAME_GROUPS for name in group}
+
+
+def is_nickname_match(name_a, name_b):
+    """True if two full names share the same last name and their first names
+    are known English nickname equivalents (different spellings)."""
+    wa = str(name_a).casefold().split()
+    wb = str(name_b).casefold().split()
+    if len(wa) < 2 or len(wb) < 2 or wa[0] == wb[0] or wa[1:] != wb[1:]:
+        return False
+    group = NICKNAMES.get(wa[0])
+    return bool(group and wb[0] in group)

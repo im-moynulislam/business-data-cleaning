@@ -6,24 +6,24 @@ Tested with `tests/test_crm_cases.py` on small made-up rows.
 - **WRONG**: does something harmful or different in at least one tested situation.
 - **NOT BUILT**: the feature (or part of it) is missing; nothing harmful was seen.
 
-Totals: 8 WRONG, 6 NOT BUILT, 4 PASS. An `xfail` test is a gap that is still open.
+Totals: 0 WRONG, 0 NOT BUILT, 18 PASS. An `xfail` test is a gap that is still open.
 
 | ID | Status | Evidence | Settings needed |
 |---|---|---|---|
-| C-03 | WRONG | A merge rule on email folds two people on `info@` into one, even with `role_email: review`. Similar names plus one office phone merge John Smith and Joan Smith with no review. | Safe only with `action: review`. |
-| C-15 | WRONG | With `action: merge`, similar names on one phone with different emails are merged, not reviewed. | Safe only with `action: review`. |
-| C-01 | WRONG | `j.smith@` and `m.smith@` count as equal (single letters are ignored), so one is dropped without review. Other differing emails go to review. No note column. | Merge rule on name + phone. |
-| C-11 | WRONG | `canonical` rewrites Unqualified to Qualified and Not Interested to Interested. `allowed` alone works. | Use `allowed` + `invalid: review`; do **not** add `canonical`. |
-| C-06 | WRONG | With `phone: true`, `01711111111 / 01822222222` becomes one 22-digit number. With `intl`, and for emails, several values are only sent to review. Extensions are kept. | Do not use `phone: true` where a cell can hold two numbers. |
-| C-04 | WRONG | `SMITH, JOHN` splits into first `Smith,` and last `John`; a single name fills both first and last. Titles are removed and the name column keeps single names. | `case: name`, `strip_titles`, two `split` rules. |
-| C-09 | WRONG | An unreadable country ("Untied Kingdom") gets `default_country` without a flag. Without a default, a blank country is flagged. | `phone: intl`, `country_column`, `invalid: flag`, no `default_country`. |
-| C-14 | WRONG | A merge rule on phone only or company only is carried out. An email rule leaves such rows apart. | Never write a merge rule on phone or company alone. |
-| C-02 | NOT BUILT | Bob/Robert are not recognised as one name. They reach review only when a review rule on a shared phone catches them. | Review rule on phone. |
-| C-07 | NOT BUILT | `email_typos: true` corrects and logs `gmial.com`; with it off, nothing is suggested. | `email_typos: true` to correct. |
-| C-10 | NOT BUILT | Variants with a legal ending are joined and subsidiaries stay apart, but `Acme` is not joined to `Acme Inc`. | `company`, `company_group`. |
-| C-16 | NOT BUILT | The client report does not say that a well-formed address may not exist. | None exists. |
-| C-17 | NOT BUILT | A 22 MB HubSpot export stays one file, with no warning. The 1,048,576-row limit was not tested. | None exists. |
-| C-18 | NOT BUILT | `deliver/` gets the import file, errors, changes and client report, but no merge map (`merge_review.csv` stays internal). | `crm_job`, then `--approve`. |
+| C-03 | PASS | Shared mailbox addresses (`info@`, `sales@` ...) never merge records; similar names sharing an office phone go to review instead of merging. | Merge or review rule. |
+| C-15 | PASS | With `action: merge`, similar-but-not-identical names without an identical name (ignoring case, punctuation, titles; single-letter initials kept) or shared non-shared email go to review. | Merge or review rule. |
+| C-01 | PASS | Emails are compared exactly (case and outer spaces ignored). Extra emails from merged rows are kept in `other_emails` (`; ` separated, no repeats) and logged in changes. | Merge rule. |
+| C-11 | PASS | `canonical` allows capitals, spacing, punctuation and clear one-letter typos of longer words only; values adding/removing `un`, `not`, `non`, `in`, `dis` stay unchanged so `allowed` sends them to review. | `canonical` + `allowed` + `invalid: review`. |
+| C-06 | PASS | Multiple phones or emails separated by `/ , ; \|` or `or` are never glued together: each is cleaned alone and joined with `;` (invalid parts keep the original and flag/review it). Extensions and single numbers with `/` stay one number. Export skips `;` lists. | `phone: true/bd/intl` or `type: email`. |
+| C-04 | PASS | `SMITH, JOHN` splits into first `John` and last `Smith` without commas; suffixes after a comma (`Smith, Jr.`, `John Smith, PhD`) are not treated as first names; single names go to `first` with `last` empty while the full name stays whole. | `case: name`, `strip_titles`, two `split` rules. |
+| C-09 | PASS | A filled but unrecognised country is never replaced by `default_country`; the phone is left unchanged and flagged. `default_country` is used only when the country is empty. | `phone: intl`, `country_column`, `invalid: flag`. |
+| C-14 | PASS | A merge rule whose match columns are only phone and/or company never merges automatically; matching rows go to review with a reason. | Merge or review rule. |
+| C-02 | PASS | Common English nicknames (`Bob`/`Robert`, `Bill`/`William`, ...) with the same last name and a shared phone or email go to review even in a merge rule, never merge automatically, and names stay unchanged. | Similar-name merge or review rule with `same`/`same_any`. |
+| C-07 | PASS | `email_typos: true` corrects and logs `gmial.com`; when off, the value stays unchanged, the row is flagged `possible email typo` (not rejected), and the client report shows only the category count. | `email_typos: true` to correct, or `type: email` to flag. |
+| C-10 | PASS | Variants with a legal ending are joined and subsidiaries stay apart; `Acme` joins `Acme Inc` when `company_group` is on and exactly one full form with a legal ending exists in the file. | `company`, `company_group`. |
+| C-16 | PASS | The client report states in plain words that a correctly written email address does not prove that the mailbox exists or can receive mail. | Built into `client_report.html`. |
+| C-17 | PASS | The HubSpot export is split into parts within 1,048,576 rows and 20 MB, with a warning that gives the number of parts. | `export --target hubspot` |
+| C-18 | PASS | `deliver/` also gets `merge_map.csv` (row numbers only) and every export part; `merge_review.csv` stays internal. | `crm_job`, then `--approve`. |
 | C-05 | PASS | McDonald, O'Neil, van der Berg are right; DeShawn and macKay are left alone. | `case: name`. |
 | C-08 | PASS | Role and disposable addresses go to review or are flagged as set. | `role_email`, `disposable_email`. |
 | C-12 | PASS | `unsubscribed`, `do_not_contact`, `email_bounced` = yes survive a merge whichever row is kept, and reach the export. | Flag columns named like these (or `merge_wins`); map them for export. |
@@ -31,5 +31,4 @@ Totals: 8 WRONG, 6 NOT BUILT, 4 PASS. An `xfail` test is a gap that is still ope
 
 ## Found while testing (not one of the 18 cases)
 
-A CSV file with one cell longer than 131,072 characters stops `clean_file` with a raw `_csv.Error`
-("field larger than field limit") instead of a plain message. No test covers this yet.
+Fixed: a CSV file with a cell longer than 131,072 characters (or any other `csv.Error`, including during delimiter detection) now raises a plain `CleanerError` with the line number and no cell content, without raising the field limit.

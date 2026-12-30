@@ -18,5 +18,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -r requirements-dev.txt
-      - run: python -m pyflakes src tests app.py clean_csv.py
+      - run: python tools/check_no_client_data.py --tracked
+      - run: python -m pyflakes src tests tools app.py clean_csv.py
       - run: python -m pytest -q

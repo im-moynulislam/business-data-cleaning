@@ -4,7 +4,7 @@ Usage:
     python -m cleaner.exports <run_folder> --target hubspot|salesforce [--map my_map.json]
 """
 
-import argparse, csv, json, re, sys
+import argparse, csv, io, json, re, sys
 from pathlib import Path
 
 import pandas as pd
@@ -32,6 +32,9 @@ CONSENT_TERMS = (
     "no_contact", "dnc", "bounce", "opt_in", "optin", "consent", "subscribed",
 )
 SAFE_NUM_OR_PHONE = re.compile(r"[+-](?:\d+(?:[.,]\d+)?|\s*\d[\d\s().\-]*(?:;ext=\d+)?)\Z")
+# Lower these constants in tests to verify splitting without creating huge files.
+HUBSPOT_MAX_ROWS = 1_048_575  # data rows; the header is one more line
+HUBSPOT_MAX_BYTES = 20 * 1024 * 1024
 
 
 def _find_cleaned(folder):
@@ -62,8 +65,25 @@ def _safe_cell(value):
     return text, False
 
 
+def _has_multi_value(row, target, mapping):
+    """True if an email or phone column holds a ';'-separated list (ignoring ';ext=' extensions)."""
+    for field in ("email", "phone"):
+        headers = {DEFAULT_MAPS[target][field], mapping.get(field)} - {None, ""}
+        for col, header in mapping.items():
+            if header in headers:
+                val = row.get(col, "")
+                if field == "email" and ";" in val:
+                    return True
+                if field == "phone" and re.search(r";(?!ext=)", val, re.IGNORECASE):
+                    return True
+    return False
+
+
 def _skip_reason(row, target, mapping):
-    """Return a reason string if required fields for target are missing, else ''."""
+    """Return a reason string if a row cannot be imported cleanly, else ''."""
+    if _has_multi_value(row, target, mapping):
+        return "more than one value: choose one"
+
     def has(field):  # any column that fills that CRM field counts, whatever --map calls it
         headers = {DEFAULT_MAPS[target][field], mapping.get(field)} - {None, ""}
         return any(row.get(c, "").strip() for c, header in mapping.items() if header in headers)
@@ -74,8 +94,53 @@ def _skip_reason(row, target, mapping):
     return f"Missing {', '.join(missing)}" if missing else ""
 
 
+def _csv_line_bytes(row):
+    """Return exact UTF-8 byte length of a CSV row as csv.writer writes it."""
+    buf = io.StringIO()
+    csv.writer(buf).writerow(row)
+    return len(buf.getvalue().encode("utf-8"))
+
+
+def _remove_stale_exports(folder, target):
+    """Delete prior export files for target so old parts never mix with a new export."""
+    for pattern in (f"export_{target}.csv", f"export_{target}_part*.csv", f"export_{target}_skipped.csv"):
+        for old in folder.glob(pattern):
+            if old.is_file():
+                old.unlink()
+
+
+def _write_hubspot_exports(folder, headers, rows):
+    """Write export_hubspot.csv or split into export_hubspot_partN.csv within limits."""
+    header_bytes = _csv_line_bytes(headers)
+    if header_bytes >= HUBSPOT_MAX_BYTES:
+        raise CleanerError("The HubSpot header row alone exceeds the file size limit.")
+    chunks, current, current_bytes = [], [], header_bytes
+    for row in rows:
+        row_bytes = _csv_line_bytes(row)
+        if header_bytes + row_bytes > HUBSPOT_MAX_BYTES:
+            raise CleanerError("A single row exceeds the HubSpot file size limit and cannot be split.")
+        if current and (len(current) >= HUBSPOT_MAX_ROWS or current_bytes + row_bytes > HUBSPOT_MAX_BYTES):
+            chunks.append(current)
+            current, current_bytes = [], header_bytes
+        current.append(row)
+        current_bytes += row_bytes
+    if current or not chunks:
+        chunks.append(current)
+
+    if len(chunks) == 1:
+        paths = [folder / "export_hubspot.csv"]
+    else:
+        paths = [folder / f"export_hubspot_part{i}.csv" for i in range(1, len(chunks) + 1)]
+    for path, part_rows in zip(paths, chunks):
+        with path.open("w", encoding="utf-8", newline="") as out_f:
+            writer = csv.writer(out_f)
+            writer.writerow(headers)
+            writer.writerows(part_rows)
+    return paths
+
+
 def export_run(run_folder, target, custom_map=None):
-    """Build export_<target>.csv and export_<target>_skipped.csv from *_cleaned.csv."""
+    """Build export_<target>.csv (or parts for HubSpot) and export_<target>_skipped.csv."""
     if target not in DEFAULT_MAPS:
         raise CleanerError(f"Unknown target '{target}'. Choose 'hubspot' or 'salesforce'.")
     folder = Path(run_folder)
@@ -107,18 +172,16 @@ def export_run(run_folder, target, custom_map=None):
     if len(set(out_headers)) != len(out_headers):
         raise CleanerError("Two columns are mapped to the same CRM header. Map one of them to null in --map.")
 
+    _remove_stale_exports(folder, target)
     out_path = folder / f"export_{target}.csv"
     skipped_path = folder / f"export_{target}_skipped.csv"
+    safe_headers = [_safe_cell(h)[0] for h in out_headers]
+    exported_rows = []
     exported = skipped = formula_fixed = 0
 
-    with (
-        out_path.open("w", encoding="utf-8", newline="") as out_f,
-        skipped_path.open("w", encoding="utf-8", newline="") as skip_f,
-    ):
-        out_w, skip_w = csv.writer(out_f), csv.writer(skip_f)
-        out_w.writerow([_safe_cell(h)[0] for h in out_headers])
+    with skipped_path.open("w", encoding="utf-8", newline="") as skip_f:
+        skip_w = csv.writer(skip_f)
         skip_w.writerow([*(_safe_cell(c)[0] for c in data_cols), "skip_reason"])
-
         for rec in df.to_dict(orient="records"):
             reason = _skip_reason(rec, target, mapping)
             if reason:
@@ -135,11 +198,25 @@ def export_run(run_folder, target, custom_map=None):
                     val, changed = _safe_cell(rec.get(col, ""))
                     formula_fixed += int(changed)
                     row_vals.append(val)
-                out_w.writerow(row_vals)
+                exported_rows.append(row_vals)
                 exported += 1
+
+    if target == "hubspot":
+        export_paths = _write_hubspot_exports(folder, safe_headers, exported_rows)
+        out_path = export_paths[0]
+    else:
+        with out_path.open("w", encoding="utf-8", newline="") as out_f:
+            out_w = csv.writer(out_f)
+            out_w.writerow(safe_headers)
+            out_w.writerows(exported_rows)
+        export_paths = [out_path]
+    if len(export_paths) > 1:
+        print(f"Warning: HubSpot export split into {len(export_paths)} parts to stay within limits.")
 
     return {
         "export_path": out_path,
+        "export_paths": export_paths,
+        "parts": len(export_paths),
         "skipped_path": skipped_path,
         "total": len(df),
         "exported": exported,
@@ -170,8 +247,9 @@ def main(argv=None):
         print(f"Error: could not read a file ({type(exc).__name__}).", file=sys.stderr)
         return 1
 
+    target_label = f"{res['parts']} part(s)" if res["parts"] > 1 else str(res["export_path"])
     print(f"Exported {res['exported']} row(s), skipped {res['skipped']} row(s) "
-          f"(total {res['total']}) -> {res['export_path']}")
+          f"(total {res['total']}) -> {target_label}")
     print(f"Skipped rows file: {res['skipped_path']}")
     print(f"Formula-safe cells prefixed with apostrophe: {res['formula_fixed']}")
     if res["dropped_columns"]:
