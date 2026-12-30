@@ -13,6 +13,9 @@ except ImportError:  # the package is listed in requirements.txt
 
 FORMATS = ("e164", "international")
 _EXT_SAFE_SEMI = re.compile(r";(?!ext=)", re.IGNORECASE)
+# '418 629-5363, poste 201': the number, then a French or English word for extension and 1 to 6 digits.
+_EXTENSION = re.compile(r"(?P<main>.*?\d)\s*,?\s*(?<![^\W\d_])(?:poste|post\.|extension|ext\.|ext|x|#|p\.)\s*(?P<ext>\d{1,6})",
+                        re.IGNORECASE)
 
 
 def _need_library():
@@ -25,6 +28,12 @@ def _format_one_phone(value, country="", style="e164"):
     text = value.strip()
     if re.search(r"\d[eE][+-]?\d", text):  # Excel turned it into 1.4155E+10: the digits are gone
         return value, False
+    found = _EXTENSION.fullmatch(text)
+    if found:  # the number in front must be complete and valid by itself, otherwise nothing changes
+        main, valid = _format_one_phone(found["main"], country, style)
+        if not valid or ";ext=" in main:
+            return value, False
+        return f"{main};ext={found['ext']}", True
     if text.count(".") > 1:  # +90.212.349.96.00
         text = text.replace(".", " ")
     else:

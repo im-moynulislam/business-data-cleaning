@@ -1,6 +1,7 @@
 """Turn change and reason texts into fixed categories, so no client value is shown."""
 
 import re
+import unicodedata
 
 MERGED_INTO_RE = re.compile(r"\bmerged into row\s+\d+\b", re.IGNORECASE)
 QUOTED_RE = re.compile(r"""'[^']*'|"[^"]*"|`[^`]*`""")
@@ -59,6 +60,34 @@ FIXED_CATEGORIES = (
 )
 
 
+PHONE_WORDS = {"phone", "telephone", "tel", "mobile", "cell", "telecopieur", "fax",
+               "cellphone", "homephone", "workphone", "mobilephone"}
+EMAIL_WORDS = {"email", "emails", "courriel"}
+# Words that may follow without changing what the column holds: 'Phone Number', 'mobile_work', 'email address'.
+FILLER_WORDS = {"number", "no", "num", "address", "work", "home", "office"}
+
+
+def _column_words(column):
+    """'ContactPhone2' -> ['contact', 'phone'], 'Télécopieur1' -> ['telecopieur']."""
+    text = unicodedata.normalize("NFKD", str(column))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", text).casefold()
+    words = re.findall(r"[^\W\d_]+", text)
+    while words and words[-1] in FILLER_WORDS:
+        words.pop()
+    return words
+
+
+def is_phone_column(column):
+    words = _column_words(column)
+    return bool(words) and words[-1] in PHONE_WORDS
+
+
+def is_email_column(column):
+    words = _column_words(column)
+    return bool(words) and (words[-1] in EMAIL_WORDS or words[-2:] in (["e", "mail"],))
+
+
 def categorise_text(raw):
     """Map an action or reason string to a fixed privacy-safe category or 'other'."""
     text = str(raw or "").strip()
@@ -70,6 +99,12 @@ def categorise_text(raw):
         return "Trailing .0 removed"
     head = QUOTED_RE.sub(" ", CUT_RE.split(text, maxsplit=1)[0])
     head = re.sub(r"\s+", " ", DIGITS_RE.sub(" ", head).casefold()).strip(" -.,;")
+    if head.startswith("invalid "):  # "Invalid <column name>": the name says what kind of value it is
+        column = CUT_RE.split(text, maxsplit=1)[0][len("invalid "):]
+        if is_phone_column(column):
+            return "Invalid phone number"
+        if is_email_column(column):
+            return "Invalid email address"
     for prefix, label in FIXED_CATEGORIES:
         if head == prefix or head.startswith(prefix):
             return label

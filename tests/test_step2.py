@@ -328,7 +328,7 @@ def test_profile_finds_the_kinds_of_columns():
         "empty": [""] * rows}, index=range(2, rows + 2)).astype(object)
     profile = profile_table(df)
     kinds = {c["column"]: c["kind"] for c in profile["columns"]}
-    assert kinds["customer_id"] == "id" and kinds["email"] == "email" and kinds["phone"] == "phone (Bangladesh)"
+    assert kinds["customer_id"] == "id" and kinds["email"] == "email" and kinds["phone"] == "phone"
     assert kinds["when"] == "date" and kinds["status"] == "category" and kinds["empty"] == "empty"
     spec = suggest_settings(profile)
     cc.check_settings(spec)

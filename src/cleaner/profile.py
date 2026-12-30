@@ -12,9 +12,13 @@ import pandas as pd
 from cleaner.constants import DEFAULT_NULL_WORDS, EMAIL_PATTERN
 from cleaner.io.readers import GARBLED, normalize_header
 from cleaner.io.writers import new_run_folder, write_excel_report
+from cleaner.profile_safety import (canonical_advice, is_address_part, is_bd_international, is_company_column,
+                                    is_person_contact, negative_is_wrong, never_a_number, one_case, plain_number, questions,
+                                    says_not_a_name)
 from cleaner.rules.email_kinds import is_disposable, is_role
 from cleaner.rules.geo import format_state, is_state, to_iso2
 from cleaner.rules.web import clean_url, is_url
+from cleaner.rules.company import consolidate
 from cleaner.rules.dates import NUMERIC_DATE, date_format_list, detect_date_order, split_time, standard_date, excel_serial_to_date
 from cleaner.rules.numbers import BANGLA_DIGITS, number_from_words, read_number_text
 from cleaner.rules.phone import BD_PHONE, bd_phone
@@ -53,12 +57,8 @@ def _as_number(text):
         return None
 
 
-UNIT_NUMBER = re.compile(r"[+-]?\d[\d,]*(?:\.\d+)?\s*([A-Za-z]{1,8})\.?")
-
-
-def _fixable(text):
-    """A number with a unit ("25 pcs") or written in words ("three"): True when the cleaner can read it."""
-    return bool(UNIT_NUMBER.fullmatch(text)) or number_from_words(text.lower()) != text.lower()
+# A unit is a separate word: "25 pcs". Letters stuck to digits (2B) are not a unit.
+UNIT_NUMBER = re.compile(r"[+-]?\d[\d,]*(?:\.\d+)?\s+([A-Za-z]{1,8})\.?")
 
 
 def _examples(rows, limit=3):
@@ -78,7 +78,7 @@ def profile_column(name, series, total_rows):
     sample = values if len(values) <= SAMPLE else values[:: max(1, len(values) // SAMPLE)]
     n = len(sample)
     info = {"column": name, "key": key, "rows": total_rows, "empty": empty, "null_words": dict(found_null),
-            "filled": len(values), "unique": len(set(values)), "issues": [], "spec": {}, "kind": "text", "example": values[0] if values else ""}
+            "filled": len(values), "unique": len(set(values)), "issues": [], "spec": {}, "kind": "text", "example": values[0] if values else "", "questions": []}
     issues, spec = info["issues"], info["spec"]
 
     def issue(text, rows=()):
@@ -121,7 +121,6 @@ def profile_column(name, series, total_rows):
             issue(f"{len(bad)} value(s) are not valid emails", bad)
         if unique_ratio > 0.8:
             spec["duplicate"] = "review"
-        spec.update(email_typos=True)
         roles = [(r, v) for r, v in filled if re.match(EMAIL_PATTERN, v) and is_role(v)]
         throwaway = [(r, v) for r, v in filled if re.match(EMAIL_PATTERN, v) and is_disposable(v)]
         if roles:
@@ -140,13 +139,14 @@ def profile_column(name, series, total_rows):
     elif COUNTRY_NAME.search(key) and _ratio(sum(1 for v in sample if to_iso2(v)), n) >= 0.7:
         info["kind"] = "country"
         spec.update(country="iso2", invalid="review")
+        info["only_bd"] = sum(1 for v in values if to_iso2(v) == "BD") >= 0.95 * len(values)
         styles = len(Counter(len(v) == 2 for v in values))
         wrong = [(r, v) for r, v in filled if not to_iso2(v)]
         if styles > 1 or len({v.casefold() for v in values}) > 0.5 * len(values) or any(len(v) > 3 for v in values):
             issue("Countries are written in different ways (names, codes, abbreviations)")
         if wrong:
             issue(f"{len(wrong)} value(s) are not a country", wrong)
-    elif _ratio(bd, n) >= 0.5 or (PHONE_NAME.search(key) and _ratio(bd, n) >= 0.3):
+    elif _ratio(bd, n) >= 0.5 and is_bd_international(values):
         info["kind"] = "phone (Bangladesh)"
         spec.update(phone="bd", invalid="review")
         shapes = Counter(_shape(v) for v in values)
@@ -156,12 +156,14 @@ def profile_column(name, series, total_rows):
         bad = [(r, v) for r, v in filled if not BD_PHONE.fullmatch(bd_phone(v.translate(BANGLA_DIGITS)))]
         if bad:
             issue(f"{len(bad)} value(s) are not valid Bangladeshi mobile numbers", bad)
-        if unique_ratio > 0.8:
-            spec["duplicate"] = "review"
-    elif PHONE_NAME.search(key) and _ratio(intl, n) >= 0.6:
+    elif (PHONE_NAME.search(key) and _ratio(intl, n) >= 0.6) or (
+            _ratio(bd, n) >= 0.5 and (PHONE_NAME.search(key) or any(v.startswith(("0", "+")) for v in sample))):
+        # Digits alone never say which country a number is from: a rule needs + prefixes or a country column.
         info["kind"] = "phone"
-        spec.update(phone=True, invalid="review")
         info["international"] = _ratio(sum(1 for v in sample if v.startswith(("+", "00"))), n) >= 0.6
+        info["all_plus"] = all(v.startswith(("+", "00")) for v in values)
+        if info["international"]:
+            spec.update(phone="intl", invalid="review")
         shapes = Counter(_shape(v) for v in values)
         if len(shapes) > 1:
             issue(f"The phone numbers are written in {len(shapes)} different styles, e.g. " +
@@ -202,8 +204,9 @@ def profile_column(name, series, total_rows):
                 issue(f"{sum(1 for g in good if g > date.today().isoformat())} date(s) are in the future")
             if min(good) < "1990-01-01":
                 issue(f"{sum(1 for g in good if g < '1990-01-01')} date(s) are before 1990")
-    elif ((len(numbers) + sum(1 for v in sample if _as_number(v) is None and _fixable(v))) >= 0.6 * n and len(numbers) >= 0.3 * n and not ID_NAME.search(key)
+    elif (numbers and not never_a_number(name) and not ID_NAME.search(key) and sum(map(plain_number, values)) >= 0.95 * len(values)
           and not any(re.fullmatch(r"0\d+", v) for v in sample)):
+        numbers = [_as_number(v) for v in sample if plain_number(v)]
         whole = all(x == int(x) for x in numbers)
         info["kind"] = "whole number" if whole else "number"
         spec.update(type="whole_number" if whole else "number", invalid="review")
@@ -224,7 +227,8 @@ def profile_column(name, series, total_rows):
             issue(f"{len(formatted)} number(s) carry commas, currency signs or Bangla digits, e.g. {formatted[0]!r}")
         negative = [(r, v) for r, v in filled if (_as_number(v) or 0) < 0]
         if negative:
-            spec["negative"] = "review"
+            if negative_is_wrong(name, len(negative), len(filled)):
+                spec["negative"] = "review"
             issue(f"{len(negative)} negative value(s)", negative)
         if len(numbers) > 20:
             middle = statistics.median(numbers)
@@ -235,7 +239,7 @@ def profile_column(name, series, total_rows):
         info["range"] = f"{min(numbers):g} to {max(numbers):g}"
         if any("." in v for v in sample) and whole is False and all(x == int(x) for x in numbers):
             spec["integer_if_whole"] = True
-    elif _ratio(len(id_hits), n) >= 0.8 and len({re.sub(r"[^A-Za-z]", "", m.group(1)).upper() for m in id_hits}) <= 1 and (ID_NAME.search(key) or (unique_ratio > 0.5 and all(" " not in m.group(1) and len(m.group(1).strip("-_/")) <= 4 for m in id_hits))):
+    elif not is_address_part(name) and _ratio(len(id_hits), n) >= 0.8 and len({re.sub(r"[^A-Za-z]", "", m.group(1)).upper() for m in id_hits}) <= 1 and (ID_NAME.search(key) or (unique_ratio > 0.5 and all(" " not in m.group(1) and len(m.group(1).strip("-_/")) <= 4 for m in id_hits))):
         letters = Counter(re.sub(r"[^A-Za-z]", "", m.group(1)).upper() for m in id_hits).most_common(1)[0][0]
         separator = Counter(m.group(1)[-1] if m.group(1)[-1] in "-_/" else "" for m in id_hits).most_common(1)[0][0]
         prefix = letters + separator
@@ -249,6 +253,8 @@ def profile_column(name, series, total_rows):
             issue(f"IDs are written in {len(styles)} styles, e.g. " + ", ".join(repr(next(v for v in values if _shape(v) == s)) for s, _ in styles.most_common(3)))
     else:
         info["kind"] = "text"
+        if not never_a_number(name) and 0.6 * len(values) <= sum(map(plain_number, values)) < 0.95 * len(values):
+            info["questions"].append("most values are numbers but not all. Is it a number column? No number rule was suggested.")
         if ID_NAME.search(key) and unique_ratio > 0.8:
             info["kind"] = "id (text)"
             spec["duplicate"] = "review"
@@ -260,9 +266,9 @@ def profile_column(name, series, total_rows):
         elif STATE_NAME.search(key) and _ratio(sum(1 for v in sample if any(is_state(format_state(v, 'abbr', c), c) for c in ('US', 'CA', 'AU'))), n) >= 0.6:
             info["kind"] = "state / province"
             spec["state"] = "abbr"
-        elif COMPANY_NAME.search(key) and not PERSON_NAME.search(key) and letters:
+        elif is_company_column(name, values) and not PERSON_NAME.search(key) and letters:
             info["kind"] = "company"
-            spec.update(company=True, company_group=len(values) >= 50)
+            spec.update(company=True, company_group=len(values) >= 50 and bool(consolidate(dict(enumerate(values)))))
         elif JOB_NAME.search(key) and letters and info["unique"] <= 0.6 * len(values) + 10:
             info["kind"] = "job title"
             spec["case"] = "job_title"
@@ -277,13 +283,22 @@ def profile_column(name, series, total_rows):
             ascii_styles = {k: c for k, c in styles.items() if k != "mixed"}
             if len([c for c in ascii_styles.values() if c >= 0.05 * len(letters)]) > 1:
                 issue("Capital letters are used in different ways: " + ", ".join(f"{k} x{c}" for k, c in styles.most_common(3)))
-            if NAME_NAME.search(key) or PLACE_NAME.search(key):
-                if styles.most_common(1)[0][0] in ("Title", "lower", "UPPER", "mixed") and len(ascii_styles) >= 1:
-                    spec["case"] = "title"
+            if is_person_contact(name) and one_case(letters):
+                spec["case"] = "name"
+            elif (NAME_NAME.search(key) or PLACE_NAME.search(key)) and one_case(letters):
+                info["questions"].append("written all in capitals or all in small letters. Should the capitals be changed? "
+                                         "No rule was suggested.")
+        if info["kind"] == "text" and COMPANY_NAME.search(key) and not is_company_column(name, values) and not says_not_a_name(name):
+            info["questions"].append('does it hold company names? Only then add "company": true.')
         limit = max(30, int(0.05 * total_rows))
         if info["kind"] == "text" and info["unique"] <= limit and info["unique"] <= 0.5 * len(values) and len(values) >= 30 and not ID_NAME.search(key):
             info["kind"] = "category"
-            spec["canonical"] = "auto"
+            advice = canonical_advice(name, values)
+            if advice == "yes":
+                spec["canonical"] = "auto"
+            elif advice == "ask":
+                info["questions"].append('some values differ only in capitals or spaces, but "canonical": "auto" would also change '
+                                         "spelling or punctuation here. Add it only if that is wanted.")
             top = Counter(v.casefold() for v in values)
             variants = {}
             for v in values:
@@ -295,6 +310,7 @@ def profile_column(name, series, total_rows):
         if len(values) >= 5 and statistics.mean(len(v) for v in values) > 60:
             info["kind"] = "free text"
             spec.pop("case", None)
+            spec.pop("canonical", None)
 
     if empty == 0 and not found_null:
         spec["missing"] = "review"
@@ -330,8 +346,9 @@ def suggest_settings(profile, df=None):
     country = next((c["key"] for c in profile["columns"] if c["kind"] == "country"), None)
     for column in profile["columns"]:
         spec = settings["columns"].get(column["key"], {})
-        if column["kind"] == "phone" and (country or column.get("international")):
-            spec.update(phone="intl", **({"country_column": country} if country else {}))
+        if column["kind"] == "phone" and country:
+            only_bd = next(c for c in profile["columns"] if c["key"] == country).get("only_bd")
+            spec.update({"phone": "bd"} if only_bd else {"phone": "intl", "country_column": country}, invalid="review")
         if column["kind"] in ("postal code", "state / province") and country:
             spec["country_column"] = country
         elif column["kind"] == "postal code":
@@ -375,7 +392,9 @@ def profile_report(profile, settings):
             out.append(f"### {c['column']}")
             out += [f"- {i}" for i in c["issues"]]
             out.append("")
-    out += ["## How to use the suggested settings", "",
+    out += ["## Please confirm", ""]
+    out += [f"- {line}" for line in questions(profile, settings)] or ["- Nothing to confirm."]
+    out += ["", "## How to use the suggested settings", "",
             "`suggested_settings.json` is a first draft made from this file only. Check it with the client:",
             "copy it to `clients/<name>.json`, run `python clean_csv.py <file> --client <name>`, and look at the review file.",
             "Rules that reject or review rows (missing, invalid, duplicate) are guesses about what matters; change them to fit the client's rules.", ""]
