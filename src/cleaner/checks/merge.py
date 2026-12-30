@@ -8,9 +8,12 @@ import pandas as pd
 from cleaner.checks.fuzzy import similar_groups
 from cleaner.checks.validate import comparison_key
 from cleaner.rules.changes import merge_changes
+from cleaner.rules.email_kinds import is_role
+from cleaner.rules.names import is_nickname_match
 from cleaner.rules.unicode import words_only
 
 MERGED_FROM = "_merged_from"
+OTHER_EMAILS = "other_emails"
 TITLES = {"mr", "mrs", "ms", "miss", "dr", "prof", "sir", "md", "mx"}
 BLOCK_TERMS = ("unsub", "opt_out", "optout", "opted_out", "optedout", "do_not", "donot", "no_contact", "dnc", "bounce")
 CONSENT_TERMS = ("opt_in", "optin", "opted_in", "optedin", "consent", "subscribed")
@@ -18,14 +21,72 @@ BLOCKED = {"yes", "y", "true", "1", "x", "unsubscribed", "opted out", "do not co
 NOT_BLOCKED = {"no", "n", "false", "0"}
 REFUSED = {"no", "n", "false", "0", "unsubscribed", "opted out"}
 CONSENTED = {"yes", "y", "true", "1", "x", "subscribed", "opted in"}
+PHONE_COL_RE = re.compile(r"(^|_)(phone|mobile|tel|telephone|whatsapp|cell|phone_number|contact_number)($|_)", re.I)
+COMPANY_COL_RE = re.compile(r"(^|_)(company|org|organization|organisation|employer|business|firm|account_name|company_name)($|_)", re.I)
+EMAIL_COL_RE = re.compile(r"(^|_)(e?mail|work_email|contact_email|email_address)($|_)", re.I)
 
 
-def _clusters(df, group, present):
+def _is_phone_col(col, spec):
+    return bool(spec.get("phone")) or bool(PHONE_COL_RE.search(str(col)))
+
+
+def _is_company_col(col, spec):
+    return bool(spec.get("company") or spec.get("company_group")) or bool(COMPANY_COL_RE.search(str(col)))
+
+
+def _is_email_col(col, spec):
+    return spec.get("type") == "email" or bool(EMAIL_COL_RE.search(str(col)))
+
+
+def _is_shared_mailbox(value):
+    text = str(value).strip()
+    return bool(text and "@" in text and is_role(text))
+
+
+def _email_key(text):
+    return str(text).strip().casefold()
+
+
+def _exact_name_key(text):
+    """Ignore capitals, punctuation and titles, but keep single-letter initials (J. Smith != M. Smith)."""
+    words = [w for w in words_only(str(text).casefold()).split() if w not in TITLES]
+    return " ".join(words)
+
+
+def _full_name(data, i):
+    """The person's name of a row, from a full name column or first + last name."""
+    for col in ("full_name", "name", "contact_name"):
+        if col in data and str(data[col][i]).strip():
+            return str(data[col][i])
+    return " ".join(str(data[c][i]) for c in ("first_name", "last_name") if c in data)
+
+
+def _weak_match_only(group, present):
+    """True if every match column is phone and/or company."""
+    cols = group.get("columns", [])
+    return bool(cols) and all(_is_phone_col(c, present.get(c, {})) or _is_company_col(c, present.get(c, {})) for c in cols)
+
+
+def _shared_non_role_email(rows, data, order, email_cols):
+    """True if all rows share at least one identical non-shared-mailbox email."""
+    for col in email_cols:
+        if col not in data:
+            continue
+        keys = {_email_key(data[col][order[r]]) for r in rows}
+        if len(keys) == 1:
+            only = next(iter(keys))
+            if only and not _is_shared_mailbox(only):
+                return True
+    return False
+
+
+def _clusters(df, group, present, email_cols):
     cols = group["columns"]
     if group.get("similar"):
         found, _ = similar_groups(df, cols, group.get("same", []), float(group["similar"]),
                                   lambda series: comparison_key(series, "ignore_case"),
-                                  group.get("ignore_words", []), group.get("same_any", []))
+                                  group.get("ignore_words", []), group.get("same_any", []),
+                                  skip_role_emails=True, email_columns=email_cols)
         return found
     keys = pd.DataFrame({c: comparison_key(df[c], present[c].get("compare", "ignore_case")) for c in cols}, index=df.index)
     keys = keys[(keys != "").all(axis=1)]
@@ -38,7 +99,6 @@ def _clusters(df, group, present):
 def _norm(text):
     """Values that differ only by capitals, punctuation, a middle initial or a title count as the same."""
     words = words_only(text.casefold()).split()
-    # Only a single LETTER is an initial: the 1 in "House 1" is a real difference.
     return " ".join(w for w in words if w not in TITLES and (len(w) > 1 or not w.isalpha() or len(words) == 1))
 
 
@@ -47,7 +107,6 @@ def _merge_wins_mode(column, settings):
     spec = settings.get("columns", {}).get(column, {})
     if spec.get("merge_wins") is not None:
         return spec["merge_wins"]
-    # The settings name and the aliases (other headers of the same column) all count.
     names = [re.sub(r"[\W_]+", "_", str(n).casefold()) for n in (column, *spec.get("aliases", []))]
     if any(term in name for name in names for term in BLOCK_TERMS):
         return "yes"
@@ -66,10 +125,29 @@ def _classify_flag(value, mode):
     return "win" if cleaned in REFUSED else "lose" if cleaned in CONSENTED else "unclear"
 
 
+def _unsafe_reason(rows, data, order, group, present, email_cols):
+    """Return a plain reason if a cluster must go to review instead of merging automatically."""
+    cols = group["columns"]
+    if _weak_match_only(group, present):
+        return f"Not merged automatically: matching only on phone/company ({' + '.join(cols)}) is unsafe."
+    for col in cols:
+        if col in email_cols and any(_is_shared_mailbox(data[col][order[r]]) for r in rows):
+            return f"Not merged automatically: shared mailbox address in {col} cannot be used to merge records."
+    names = [_exact_name_key(_full_name(data, order[r])) for r in rows]
+    if any(is_nickname_match(a, b) for i, a in enumerate(names) for b in names[i + 1:]):
+        return "Not merged automatically: nickname match requires human review."
+    if group.get("similar"):
+        exact_names = all(len({_exact_name_key(data[c][order[r]]) for r in rows}) == 1
+                          and bool(_exact_name_key(data[c][order[rows[0]]])) for c in cols)
+        if not exact_names and not _shared_non_role_email(rows, data, order, email_cols):
+            return "Not merged automatically: similar names without identical name or non-shared-mailbox email."
+    return ""
+
+
 def merge_duplicate_rows(cleaned, original, changes, settings):
     """Returns (cleaned, changes, merged_away, conflicts).
-    merged_away: {row: reason} for the rows that were folded into another row (they go to the rejected file).
-    conflicts: {row: reason} for the surviving rows whose merged rows disagreed about a value (they go to review)."""
+    merged_away: {row: reason} for rows folded into another (they go to the rejected file).
+    conflicts: {row: reason} for rows that need human review."""
     groups = [g for g in settings.get("duplicate_groups", []) if g.get("action") == "merge"]
     present = {c: s for c, s in settings["columns"].items() if c in cleaned.columns}
     groups = [g for g in groups if all(c in present for c in g["columns"] + g.get("same", []) + g.get("same_any", []))]
@@ -78,20 +156,24 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
     cleaned = cleaned.copy()
     cleaned[MERGED_FROM] = ""
     data_columns = [c for c in cleaned.columns if not c.startswith("_")]
+    email_cols = {c for c in data_columns if _is_email_col(c, present.get(c, {}))}
     win_modes = {c: _merge_wins_mode(c, settings) for c in data_columns}
     order = {row: i for i, row in enumerate(cleaned.index)}
-    # Read and write plain arrays: single-cell access on a big table is very slow.
-    # Edited columns are put back into the table once per group, so the next group sees them.
     data = {c: cleaned[c].to_numpy(dtype=object, copy=True) for c in [*data_columns, MERGED_FROM]}
-    merged_away, conflicts, updates = {}, {}, []
+    merged_away, conflicts, updates, touched_all = {}, {}, [], set()
     for group in groups:
         active = cleaned.drop(index=list(merged_away))
         match_columns = (set(group["columns"]) | set(group.get("same", [])) | set(group.get("same_any", []))
                          | set(group.get("ignore_columns", [])))
-        match_columns |= {c for c in data_columns if c == "id" or c.endswith("_id")}  # identifiers differ by nature
+        match_columns |= {c for c in data_columns if c == "id" or c.endswith("_id")}
         touched = {MERGED_FROM}
-        for rows in _clusters(active, group, present):
+        for rows in _clusters(active, group, present, email_cols):
             rows = sorted(rows, key=order.get)
+            stop_why = _unsafe_reason(rows, data, order, group, present, email_cols)
+            if stop_why:
+                for r in rows:
+                    conflicts[r] = f"{conflicts[r]}; {stop_why}" if r in conflicts else stop_why
+                continue
             filled = {r: sum(1 for c in data_columns if data[c][order[r]] != "") for r in rows}
             how = group.get("survivor", "most_complete")
             survivor = (rows[0] if how == "first" else rows[-1] if how == "last"
@@ -130,18 +212,37 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
                         data[column][order[survivor]] = mine = theirs
                         touched.add(column)
                         updates.append((survivor, column, theirs, f"filled from the duplicate on row {other}"))
+                    elif column in email_cols:
+                        if _email_key(mine) != _email_key(theirs):
+                            if OTHER_EMAILS not in data:
+                                data[OTHER_EMAILS] = cleaned[OTHER_EMAILS].to_numpy(dtype=object, copy=True) if OTHER_EMAILS in cleaned.columns else pd.Series("", index=cleaned.index, dtype=object).to_numpy(dtype=object, copy=True)
+                            existing = [e.strip() for e in str(data[OTHER_EMAILS][order[survivor]]).split(";") if e.strip()]
+                            seen_keys = {_email_key(mine)} | {_email_key(e) for e in existing}
+                            if _email_key(theirs) not in seen_keys:
+                                existing.append(theirs.strip())
+                                combined = "; ".join(existing)
+                                data[OTHER_EMAILS][order[survivor]] = combined
+                                touched.add(OTHER_EMAILS)
+                                updates.append((survivor, OTHER_EMAILS, combined, f"extra email kept from the duplicate on row {other}"))
                     elif _norm(mine) != _norm(theirs) and column not in match_columns:
                         if mode == "off" or (_classify_flag(mine, mode) != "unclear"
                                              and _classify_flag(theirs, mode) != "unclear"):
                             clash.append(f"{column}: '{mine}' vs '{theirs}' (row {other})")
+            if OTHER_EMAILS in data:  # extra emails kept earlier move along with their row
+                have = [e.strip() for r in [survivor, *others] for e in str(data[OTHER_EMAILS][order[r]]).split(";")]
+                main = {_email_key(data[c][order[survivor]]) for c in email_cols}
+                extra = list({_email_key(e): e for e in have if e and _email_key(e) not in main}.values())
+                if "; ".join(extra) != data[OTHER_EMAILS][order[survivor]]:
+                    data[OTHER_EMAILS][order[survivor]] = "; ".join(extra)
+                    touched.add(OTHER_EMAILS)
+                    updates.append((survivor, OTHER_EMAILS, "; ".join(extra), "extra email kept from an earlier merge"))
             label = ", ".join(map(str, others))
-            # A disagreement found earlier moves along when its row is folded into this one.
             earlier = [conflicts.pop(r) for r in [survivor, *others] if r in conflicts]
             merged = data[MERGED_FROM]
             merged[order[survivor]] = (merged[order[survivor]] + ", " if merged[order[survivor]] else "") + label
             for other in others:
                 merged_away[other] = f"Merged into row {survivor} (same {' + '.join(group['columns'])})"
-                if merged[order[other]]:  # that row had absorbed others earlier
+                if merged[order[other]]:
                     merged[order[survivor]] += ", " + merged[order[other]]
             if unclear or (clash and group.get("on_conflict", "review") == "review"):
                 shown = unclear + clash if group.get("on_conflict", "review") == "review" else unclear
@@ -150,7 +251,9 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
                 conflicts[survivor] = "; ".join(earlier)
         for column in touched:
             cleaned[column] = data[column]
-    return cleaned, merge_changes(changes, updates, original), merged_away, conflicts
+        touched_all |= touched
+    log_orig = original.assign(**{OTHER_EMAILS: ""}) if (OTHER_EMAILS in touched_all and OTHER_EMAILS not in original.columns) else original
+    return cleaned, merge_changes(changes, updates, log_orig), merged_away, conflicts
 
 
 def review_lost_refusals(table, rejects, reviews, settings):

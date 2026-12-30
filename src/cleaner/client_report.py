@@ -9,15 +9,13 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 import pandas as pd
-from cleaner.constants import REASON, REVIEW
+from cleaner.constants import FLAGS, REASON, REVIEW
 from cleaner.errors import CleanerError
 from cleaner.report_categories import MERGED_INTO_RE, categorise_text
 
 CSV_ENCODING = "utf-8-sig"
 
 
-
-CSV_ENCODING = "utf-8-sig"
 def _find_one(folder, pattern):
     """Return the single file matching pattern in folder, or raise CleanerError."""
     matches = sorted(p for p in folder.glob(pattern) if p.is_file() and p.name != "merge_review.csv")
@@ -63,6 +61,11 @@ def _render_html(stats):
     e = lambda v: html.escape(str(v), quote=True)
     c, r, err, total = stats["cleaned"], stats["review"], stats["rejected"], stats["rows_read"]
     adds_up = "matches" if (c + r + err == total) else "does not match"
+    flags_block = (
+        f'<div><h2>Flags in cleaned rows</h2><table><tr><th>Flag</th><th class="num">Count</th></tr>'
+        f'{_table_rows(stats["flag_reasons"], "No flags recorded.")}</table></div>'
+        if stats["flag_reasons"] else ""
+    )
     return (
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n'
         f'<title>Data Cleaning Summary — {e(stats["client_name"])}</title>\n<style>'
@@ -99,11 +102,13 @@ def _render_html(stats):
         f'{_table_rows(stats["review_reasons"], "No rows need review.")}</table></div>'
         f'<div><h2>Rejected rows</h2><table><tr><th>Reason</th><th class="num">Count</th></tr>'
         f'{_table_rows(stats["error_reasons"], "No rows were rejected.")}</table></div></div>'
+        f'{flags_block}'
         '<h2>What to do next</h2><ol style="font-size:13px;margin:6px 0 0;padding-left:20px">'
         '<li>Import the cleaned file into your CRM or database.</li>'
         '<li>Check the review file and decide whether to fix, keep, or drop each flagged row.</li>'
         '<li>Review the rejected file if you need to recover any records that could not be accepted.</li></ol>'
         '<div class="note"><strong>Privacy &amp; accuracy note:</strong> Missing or unclear values were never guessed. '
+        'A correctly written email address does not prove that the mailbox exists or can receive mail. '
         'Please check the review file carefully before importing those rows. This summary contains counts and fixed '
         'categories only—no client record values are included.</div></div></body></html>\n'
     )
@@ -131,6 +136,7 @@ def build_client_report(run_folder, client_name=None, report_date=None):
         "by_action": _count_categories(changes["action"]) if "action" in changes.columns else [],
         "review_reasons": _count_categories(review[REVIEW], split_semi=True) if REVIEW in review.columns else [],
         "error_reasons": _count_categories(errors[REASON], split_semi=True) if REASON in errors.columns else [],
+        "flag_reasons": _count_categories(cleaned[FLAGS], split_semi=True) if FLAGS in cleaned.columns else [],
     }
     out_path = folder / "client_report.html"
     out_path.write_text(_render_html(stats), encoding="utf-8")

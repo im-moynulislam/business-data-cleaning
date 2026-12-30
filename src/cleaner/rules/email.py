@@ -1,8 +1,19 @@
 """Fixes typos in email domains."""
 
+import re
+
 from cleaner.rules.changes import merge_changes
 from cleaner.rules.email_kinds import domain_fixes
 from cleaner.rules.spelling import closest_key, lev, spelling_key
+
+EMAIL_LIST_SEP = re.compile(r"\s*[,;/|]\s*|\s+or\s+", re.IGNORECASE)
+
+
+def split_email_list(value):
+    """Split a cell holding 2+ email addresses separated by / , ; | or 'or'.
+    Returns a list of parts when there are 2+, else None."""
+    parts = [p.strip() for p in EMAIL_LIST_SEP.split(str(value).strip())]
+    return parts if len(parts) > 1 else None
 
 
 def apply_email_domains(cleaned, original, changes, settings):
@@ -47,3 +58,20 @@ def apply_email_typos(cleaned, original, changes, settings):
                 cleaned.at[row, column] = new
                 updates.append((row, column, new, f"email domain corrected: {domain} -> {fixes[domain.lower()]}"))
     return cleaned, merge_changes(changes, updates, original)
+
+
+def flag_email_typos(cleaned, settings, flags):
+    """When email_typos is off, flag domains that look like a known provider typo without changing them."""
+    for column, spec in settings["columns"].items():
+        if spec.get("type") != "email" or spec.get("email_typos") or column not in cleaned.columns:
+            continue
+        series = cleaned[column][cleaned[column] != ""]
+        fixes = domain_fixes(series)
+        if not fixes:
+            continue
+        for row, value in series.items():
+            if value.count("@") != 1:
+                continue
+            domain = value.split("@")[1].lower()
+            if domain in fixes:
+                flags[row].append(f"possible email typo (did you mean {fixes[domain]}?)")

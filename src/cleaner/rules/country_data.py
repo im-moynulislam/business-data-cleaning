@@ -132,6 +132,12 @@ _NAMES = (
     'vu=VU|vut=VU|wales=GB|wallis and futuna=WF|western sahara=EH|wf=WF|wlf=WF|ws=WS|wsm=WS|ye=YE|yem=YE|'
     'yemen=YE|yt=YT|za=ZA|zaf=ZA|zambia=ZM|zimbabwe=ZW|zm=ZM|zmb=ZM|zw=ZW|zwe=ZW|åland islands=AX|éire=IE|'
     'österreich=AT|ελλάδα=GR|россия=RU|भारत=IN|বাংলাদেশ=BD|中国=CN|日本=JP|'
+    'albanien=AL|belgien=BE|bosnien und herzegowina=BA|bulgarien=BG|dänemark=DK|estland=EE|'
+    'finnland=FI|frankreich=FR|griechenland=GR|grossbritannien=GB|großbritannien=GB|irland=IE|'
+    'island=IS|italien=IT|kroatien=HR|lettland=LV|litauen=LT|luxemburg=LU|moldawien=MD|'
+    'niederlande=NL|nordmazedonien=MK|norwegen=NO|polen=PL|rumänien=RO|russland=RU|'
+    'schweden=SE|serbien=RS|slowakei=SK|slowenien=SI|spanien=ES|zypern=CY|tschechien=CZ|ungarn=HU|'
+    'vereinigtes königreich=GB|weissrussland=BY|weißrussland=BY|'
 )
 
 _ISO2_NAME = (

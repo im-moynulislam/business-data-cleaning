@@ -41,9 +41,17 @@ def decode_bytes(raw, encoding="auto"):
 
 def _field_counts(lines, delimiter):
     counts = []
-    for values in csv.reader(lines, delimiter=delimiter):
-        if values:
-            counts.append(len(values))
+    reader = csv.reader(lines, delimiter=delimiter)
+    try:
+        for values in reader:
+            if values:
+                counts.append(len(values))
+    except csv.Error as error:
+        if "field larger than field limit" in str(error).lower():
+            raise CleanerError(
+                f"The CSV is broken near line {reader.line_num}: a cell is longer than {csv.field_size_limit()} characters."
+            )
+        raise CleanerError(f"The CSV is broken near line {reader.line_num}: {error}")
     return counts
 
 

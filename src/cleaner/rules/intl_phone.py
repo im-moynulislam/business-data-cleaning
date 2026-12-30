@@ -4,6 +4,7 @@ import re
 from functools import lru_cache
 
 from cleaner.errors import CleanerError
+from cleaner.rules.phone import split_phone_list
 
 try:
     import phonenumbers
@@ -11,6 +12,7 @@ except ImportError:  # the package is listed in requirements.txt
     phonenumbers = None
 
 FORMATS = ("e164", "international")
+_EXT_SAFE_SEMI = re.compile(r";(?!ext=)", re.IGNORECASE)
 
 
 def _need_library():
@@ -18,15 +20,11 @@ def _need_library():
         raise CleanerError('Phone numbers of "intl" type need the phonenumbers package: pip install phonenumbers')
 
 
-@lru_cache(maxsize=65536)
-def format_phone(value, country="", style="e164"):
-    """Return the number written in the international form, or the value itself if it is not a valid number.
-    country (ISO2 such as "US") is used for numbers written without a country code.
-    An extension ("ext. 12", "x12") is kept: +14155552671;ext=12."""
-    _need_library()
+def _format_one_phone(value, country="", style="e164"):
+    """Return (formatted_value, is_valid) for a single phone number."""
     text = value.strip()
     if re.search(r"\d[eE][+-]?\d", text):  # Excel turned it into 1.4155E+10: the digits are gone
-        return value
+        return value, False
     if text.count(".") > 1:  # +90.212.349.96.00
         text = text.replace(".", " ")
     else:
@@ -36,20 +34,32 @@ def format_phone(value, country="", style="e164"):
     try:
         number = phonenumbers.parse(text, country or None)
     except phonenumbers.NumberParseException:
-        return value
+        return value, False
     if not phonenumbers.is_valid_number(number):
-        return value
+        return value, False
     if style == "international":
         out = phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.INTERNATIONAL)
-        return out.replace(" ext. ", ";ext=") if number.extension else out
+        return (out.replace(" ext. ", ";ext=") if number.extension else out), True
     out = phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164)
-    return out + (f";ext={number.extension}" if number.extension else "")
+    return out + (f";ext={number.extension}" if number.extension else ""), True
 
 
 @lru_cache(maxsize=65536)
-def is_valid_phone(value):
-    """True for a number already written with its country code (+...), valid for its country."""
+def format_phone(value, country="", style="e164"):
+    """Return the number written in the international form, or the value itself if it is not a valid number.
+    country (ISO2 such as "US") is used for numbers written without a country code.
+    An extension ("ext. 12", "x12") is kept: +14155552671;ext=12.
+    Multiple valid numbers separated by / , ; | or 'or' are joined with ';'.
+    If any part is invalid, the original value is returned unchanged."""
     _need_library()
+    parts = split_phone_list(value)
+    if parts is not None:
+        results = [_format_one_phone(p, country, style) for p in parts]
+        return ";".join(r[0] for r in results) if all(r[1] for r in results) else value
+    return _format_one_phone(value, country, style)[0]
+
+
+def _is_valid_one_phone(value):
     base = value.split(";ext=")[0]
     if not base.startswith("+"):
         return False
@@ -57,6 +67,16 @@ def is_valid_phone(value):
         return phonenumbers.is_valid_number(phonenumbers.parse(base, None))
     except phonenumbers.NumberParseException:
         return False
+
+
+@lru_cache(maxsize=65536)
+def is_valid_phone(value):
+    """True for a number (or ';'-separated list of numbers) written with its country code (+...), valid for its country."""
+    _need_library()
+    parts = _EXT_SAFE_SEMI.split(value)
+    if len(parts) > 1:
+        return all(p and _is_valid_one_phone(p) for p in parts)
+    return _is_valid_one_phone(value)
 
 
 def phone_region(value):

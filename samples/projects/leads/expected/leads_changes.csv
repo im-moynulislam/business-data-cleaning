@@ -12,7 +12,6 @@
 3,LD-100085,country,Polska,PL,country written in one standard way,Review file
 3,LD-100085,created_date,25-Nov-24,2024-11-25,date written as YYYY-MM-DD,Review file
 3,LD-100085,lead_source,partner,Partner,changed to the usual spelling: partner -> Partner,Review file
-3,LD-100085,annual_revenue,,726000000,filled from the duplicate on row 48,Review file
 4,LD-100092,company,northwind education corporation,Northwind Education Corp,"company name tidied (ending, capitals, spaces)",Cleaned file
 4,LD-100092,phone,+1.506-237-5151,+15062375151,phone number written in the international form,Cleaned file
 4,LD-100092,website,www.northwindeducation.ca,https://northwindeducation.ca,web address tidied,Cleaned file
@@ -233,6 +232,10 @@
 35,LD-100784,employees,36 employees,36,removed unit text,Cleaned file
 35,LD-100784,created_date,07/07/2024,2024-07-07,date written as YYYY-MM-DD,Cleaned file
 35,LD-100784,lead_source,cold email,Cold Email,changed to the usual spelling: cold email -> Cold Email,Cleaned file
+36,LD-100792,last_name,PERROT,Perrot,name written with proper capitals,Review file
+36,LD-100792,phone,+33 1 23 49 22 50,+33123492250,phone number written in the international form,Review file
+36,LD-100792,linkedin,https://uk.linkedin.com/IN/DENIS-PERROT-9819,https://www.linkedin.com/in/denis-perrot-9819,web address tidied,Review file
+36,LD-100792,lead_source,trade show,Trade Show,changed to the usual spelling: trade show -> Trade Show,Review file
 37,LD-100802,job_title,PRODUCT MANAGER,Product Manager,job title written with proper capitals,Cleaned file
 37,LD-100802,company,  Maple Leaf Biotech SA  ,Maple Leaf Biotech SA,trimmed spaces,Cleaned file
 37,LD-100802,phone,Tel: +52 222 122 9740,+522221229740,phone number written in the international form,Cleaned file
@@ -313,6 +316,12 @@
 47,LD-101082,created_date,20/04/2024,2024-04-20,date written as YYYY-MM-DD,Cleaned file
 47,LD-101082,lead_source,WEBSITE,Website,changed to the usual spelling: WEBSITE -> Website,Cleaned file
 47,LD-101082,lead_status,CONTACTED,Contacted,changed to the usual spelling: CONTACTED -> Contacted,Cleaned file
+48,LD-101105,last_name,  Miękina ,Miękina,trimmed spaces,Review file
+48,LD-101105,company,MERIDIAN PACKAGING SP Z OO,Meridian Packaging Sp z oo,"company name tidied (ending, capitals, spaces)",Review file
+48,LD-101105,email, apolonia84@meridianpackaging.pl ,apolonia84@meridianpackaging.pl,trimmed spaces,Review file
+48,LD-101105,phone,+48 512 315 030,+48512315030,phone number written in the international form,Review file
+48,LD-101105,website,https://www.meridianpackaging.pl/,https://meridianpackaging.pl,web address tidied,Review file
+48,LD-101105,created_date,25-Nov-24,2024-11-25,date written as YYYY-MM-DD,Review file
 49,LD-101208,phone,(0212) 346 41 00,+902123464100,phone number written in the international form,Cleaned file
 49,LD-101208,website,https://www.quantaretail.com.tr/,https://quantaretail.com.tr,web address tidied,Cleaned file
 49,LD-101208,lead_source,WEBINAR,Webinar,changed to the usual spelling: WEBINAR -> Webinar,Cleaned file
@@ -377,7 +386,6 @@
 57,LD-101310,website,https://junipermedia.co.jp/?utm_source=google&utm_medium=email,https://junipermedia.co.jp,web address tidied,Review file
 57,LD-101310,linkedin,linkedin.com/in/--5751,https://www.linkedin.com/in/--5751,web address tidied,Review file
 57,LD-101310,country,Japan,JP,country written in one standard way,Review file
-57,LD-101310,lead_source,Refferal,Referral,changed to the usual spelling: Refferal -> Referral,Review file
 58,LD-101359,first_name,justyna,Justyna,name written with proper capitals,Cleaned file
 58,LD-101359,company,The Cobalt Analytics Sp z oo,Cobalt Analytics Sp z oo,"company name tidied (ending, capitals, spaces)",Cleaned file
 58,LD-101359,phone,512303684,+48512303684,phone number written in the international form,Cleaned file
@@ -427,6 +435,13 @@
 69,LD-101580,city,LIDINGÖ,Lidingö,name written with proper capitals,Cleaned file
 69,LD-101580,created_date,22/06/2025,2025-06-22,date written as YYYY-MM-DD,Cleaned file
 69,LD-101580,lead_status,nurturing,Nurturing,changed to the usual spelling: nurturing -> Nurturing,Cleaned file
+70,LD-101617,company,HELIX BIOTECH KG,Helix Biotech KG,"company name tidied (ending, capitals, spaces)",Review file
+70,LD-101617,phone,+49 1512 3412259,+4915123412259,phone number written in the international form,Review file
+70,LD-101617,linkedin,https://uk.linkedin.com/IN/LIOBA-HERMIGHAUSEN-4547,https://www.linkedin.com/in/lioba-hermighausen-4547,web address tidied,Review file
+70,LD-101617,country,Deutschland,DE,country written in one standard way,Review file
+70,LD-101617,created_date,28/10/2025,2025-10-28,date written as YYYY-MM-DD,Review file
+70,LD-101617,lead_source,Partnr,Partner,changed to the usual spelling: Partnr -> Partner,Review file
+70,LD-101617,lead_status,qualified,Qualified,changed to the usual spelling: qualified -> Qualified,Review file
 71,LD-101626,last_name,BROWN,Brown,name written with proper capitals,Cleaned file
 71,LD-101626,phone,+44 121 234 5401,+441212345401,phone number written in the international form,Cleaned file
 71,LD-101626,website,http://www.tandemsystems.co.uk/,https://tandemsystems.co.uk,web address tidied,Cleaned file
@@ -486,6 +501,14 @@
 80,LD-101767,postal_code,M2Z5X3,M2Z 5X3,postal code written in the usual form,Review file
 80,LD-101767,annual_revenue,"$1,000,000",1000000,removed commas / currency symbol,Review file
 80,LD-101767,created_date,18/10/2025,2025-10-18,date written as YYYY-MM-DD,Review file
+81,LD-101780,first_name,mariah,Mariah,name written with proper capitals,Review file
+81,LD-101780,job_title,IT MANAGER,IT Manager,job title written with proper capitals,Review file
+81,LD-101780,company,YELLOWSTONE LABS LTDA,Yellowstone Labs Ltda,"company name tidied (ending, capitals, spaces)",Review file
+81,LD-101780,phone,+55.11.96102-2151,+5511961022151,phone number written in the international form,Review file
+81,LD-101780,website,https://yellowstonelabs.com.br/?utm_source=linkedin&utm_medium=email,https://yellowstonelabs.com.br,web address tidied,Review file
+81,LD-101780,country,Brasil,BR,country written in one standard way,Review file
+81,LD-101780,annual_revenue,"$43,000,000",43000000,removed commas / currency symbol,Review file
+81,LD-101780,lead_source,WEBSITE,Website,changed to the usual spelling: WEBSITE -> Website,Review file
 82,LD-101788,first_name,DIANE,Diane,name written with proper capitals,Review file
 82,LD-101788,job_title,founder,Founder,job title written with proper capitals,Review file
 82,LD-101788,company,Meridian Security GMBH,Meridian Security GmbH,"company name tidied (ending, capitals, spaces)",Review file
@@ -579,6 +602,14 @@
 97,LD-102070,phone,08-12 67 85,+468126785,phone number written in the international form,Cleaned file
 97,LD-102070,website,https://atlasenergy.se/?utm_source=google&utm_medium=email,https://atlasenergy.se,web address tidied,Cleaned file
 97,LD-102070,country,Sverige,SE,country written in one standard way,Cleaned file
+98,LD-102081,job_title,managing director,Managing Director,job title written with proper capitals,Review file
+98,LD-102081,phone,(02) 1238 4488,+61212384488,phone number written in the international form,Review file
+98,LD-102081,website,https://crestviewmotors.com.au/?utm_source=linkedin&utm_medium=email,https://crestviewmotors.com.au,web address tidied,Review file
+98,LD-102081,city,ST. DANIEL,St. Daniel,name written with proper capitals,Review file
+98,LD-102081,state,tasmania,TAS,state / province written in one standard way,Review file
+98,LD-102081,employees,48 employees,48,removed unit text,Review file
+98,LD-102081,annual_revenue,"$758,000,000",758000000,removed commas / currency symbol,Review file
+98,LD-102081,created_date,26-Mar-24,2024-03-26,date written as YYYY-MM-DD,Review file
 99,LD-102098,first_name,ms. অহনা,অহনা,"title (Mr, Ms, Dr ...) removed from the name",Cleaned file
 99,LD-102098,company,FALCON RETAIL LTD,Falcon Retail Ltd,"company name tidied (ending, capitals, spaces)",Cleaned file
 99,LD-102098,website,https://falconretail.com.bd/?utm_source=newsletter&utm_medium=email,https://falconretail.com.bd,web address tidied,Cleaned file
@@ -590,6 +621,9 @@
 100,LD-102105,website,SILVERLINESOLUTIONS.CO.UK,https://silverlinesolutions.co.uk,web address tidied,Cleaned file
 100,LD-102105,postal_code,W1D2JD,W1D 2JD,postal code written in the usual form,Cleaned file
 100,LD-102105,country,Great Britain,GB,country written in one standard way,Cleaned file
+101,LD-102112,phone,+81-3-1239-1694,+81312391694,phone number written in the international form,Review file
+101,LD-102112,linkedin,https://www.linkedin.com/in/--3167/,https://www.linkedin.com/in/--3167,web address tidied,Review file
+101,LD-102112,annual_revenue,"679,000,000",679000000,removed commas / currency symbol,Review file
 102,LD-102121,job_title,purchasing manager,Purchasing Manager,job title written with proper capitals,Cleaned file
 102,LD-102121,company,clearwater analytics limited,Clearwater Analytics Ltd,"company name tidied (ending, capitals, spaces)",Cleaned file
 102,LD-102121,email,KSIMON@CLEARWATERANALYTICS.CA,ksimon@clearwateranalytics.ca,converted to lowercase,Cleaned file
@@ -754,6 +788,12 @@
 127,LD-102657,city,north anitaview,North Anitaview,name written with proper capitals,Cleaned file
 127,LD-102657,created_date,16 Aug 2025,2025-08-16,date written as YYYY-MM-DD,Cleaned file
 127,LD-102657,lead_status,NEW,New,changed to the usual spelling: NEW -> New,Cleaned file
+128,LD-102675,company,Westbrook Labs Corp.,Westbrook Labs Corp,"company name tidied (ending, capitals, spaces)",Review file
+128,LD-102675,website,https://www.westbrooklabs.com/,https://westbrooklabs.com,web address tidied,Review file
+128,LD-102675,state,Massachusetts,MA,state / province written in one standard way,Review file
+128,LD-102675,annual_revenue,"307,000",307000,removed commas / currency symbol,Review file
+128,LD-102675,created_date,25 Mar 2025,2025-03-25,date written as YYYY-MM-DD,Review file
+128,LD-102675,lead_source,Referal,Referral,changed to the usual spelling: Referal -> Referral,Review file
 129,LD-102728,last_name,SAWHNEY,Sawhney,name written with proper capitals,Cleaned file
 129,LD-102728,email,ZSAWHNEY@HARBORCONSULTING.IN,zsawhney@harborconsulting.in,converted to lowercase,Cleaned file
 129,LD-102728,linkedin,linkedin.com/in/zaitra-sawhney-270,https://www.linkedin.com/in/zaitra-sawhney-270,web address tidied,Cleaned file
@@ -807,6 +847,12 @@
 139,LD-102951,website,https://sterlingrobotics.com/?utm_source=linkedin&utm_medium=email,https://sterlingrobotics.com,web address tidied,Cleaned file
 139,LD-102951,country,us,US,country written in one standard way,Cleaned file
 139,LD-102951,created_date,23 Dec 2024,2024-12-23,date written as YYYY-MM-DD,Cleaned file
+140,LD-102958,company,MAPLE LEAF CONSULTING SP Z OO,Maple Leaf Consulting Sp z oo,"company name tidied (ending, capitals, spaces)",Review file
+140,LD-102958,phone,0048512386902,+48512386902,phone number written in the international form,Review file
+140,LD-102958,website,https://mapleleafconsulting.pl/?utm_source=linkedin&utm_medium=email,https://mapleleafconsulting.pl,web address tidied,Review file
+140,LD-102958,annual_revenue,"$362,000,000",362000000,removed commas / currency symbol,Review file
+140,LD-102958,created_date,24 Nov 2025,2025-11-24,date written as YYYY-MM-DD,Review file
+140,LD-102958,lead_source,website,Website,changed to the usual spelling: website -> Website,Review file
 142,LD-102993,last_name,SALES,Sales,name written with proper capitals,Cleaned file
 142,LD-102993,company,  Meridian Industries SA  ,Meridian Industries SA,trimmed spaces,Cleaned file
 142,LD-102993,phone,'+551123493652,+551123493652,phone number written in the international form,Cleaned file
@@ -1221,6 +1267,7 @@
 216,LD-104756,annual_revenue,"$82,000,000",82000000,removed commas / currency symbol,Review file
 216,LD-104756,created_date,"June 17, 2025",2025-06-17,date written as YYYY-MM-DD,Review file
 216,LD-104756,lead_source,partner,Partner,changed to the usual spelling: partner -> Partner,Review file
+216,LD-104756,other_emails,,olaf.klisz@eastgatepackaging.pl,extra email kept from the duplicate on row 203,Review file
 217,LD-104784,phone,+44 121 238 6207,+441212386207,phone number written in the international form,Cleaned file
 217,LD-104784,website,http://www.pioneersystems.co.uk/,https://pioneersystems.co.uk,web address tidied,Cleaned file
 217,LD-104784,linkedin,linkedin.com/in/leonard-patel-9291,https://www.linkedin.com/in/leonard-patel-9291,web address tidied,Cleaned file
@@ -1278,6 +1325,10 @@
 228,LD-104954,city,loiseau-la-forêt,Loiseau-La-Forêt,name written with proper capitals,Cleaned file
 228,LD-104954,created_date,09/09/2024,2024-09-09,date written as YYYY-MM-DD,Cleaned file
 228,LD-104954,lead_status,new,New,changed to the usual spelling: new -> New,Cleaned file
+229,LD-104981,first_name,Mr. Oliwier,Oliwier,"title (Mr, Ms, Dr ...) removed from the name",Review file
+229,LD-104981,company,  Maple Leaf Consulting Sp z oo  ,Maple Leaf Consulting Sp z oo,trimmed spaces,Review file
+229,LD-104981,annual_revenue,"362,000,000",362000000,removed commas / currency symbol,Review file
+229,LD-104981,created_date,24 Nov 2025,2025-11-24,date written as YYYY-MM-DD,Review file
 230,LD-104984,first_name,DAWN,Dawn,name written with proper capitals,Cleaned file
 230,LD-104984,company,Greenfield Labs Limited,Greenfield Labs Ltd,"company name tidied (ending, capitals, spaces)",Cleaned file
 230,LD-104984,phone,(506) 237-8127,+15062378127,phone number written in the international form,Cleaned file
@@ -1408,7 +1459,6 @@
 250,LD-105619,state,massachusetts,MA,state / province written in one standard way,Review file
 250,LD-105619,country,USA,US,country written in one standard way,Review file
 250,LD-105619,created_date,"March 25, 2025",2025-03-25,date written as YYYY-MM-DD,Review file
-250,LD-105619,lead_source,Refferal,Referral,changed to the usual spelling: Refferal -> Referral,Review file
 251,LD-105620,company,Zenith Capital S.A.,Zenith Capital SA,"company name tidied (ending, capitals, spaces)",Cleaned file
 251,LD-105620,phone,+33-6-12-38-72-46,+33612387246,phone number written in the international form,Cleaned file
 251,LD-105620,website,ZENITHCAPITAL.FR,https://zenithcapital.fr,web address tidied,Cleaned file
@@ -1439,6 +1489,10 @@
 256,LD-105798,annual_revenue,"$87,000,000",87000000,removed commas / currency symbol,Cleaned file
 256,LD-105798,created_date,13-Jan-25,2025-01-13,date written as YYYY-MM-DD,Cleaned file
 256,LD-105798,lead_source,referral,Referral,changed to the usual spelling: referral -> Referral,Cleaned file
+257,LD-105817,phone,03-1239-1694,+81312391694,phone number written in the international form,Review file
+257,LD-105817,linkedin,https://www.linkedin.com/in/--3167/,https://www.linkedin.com/in/--3167,web address tidied,Review file
+257,LD-105817,annual_revenue,$679000k,679000000,removed commas / currency symbol; 1.5k written as 1500,Review file
+257,LD-105817,created_date,45363,2024-03-12,Excel date number written as a date,Review file
 258,LD-105839,last_name,WILSON,Wilson,name written with proper capitals,Cleaned file
 258,LD-105839,company,TANDEM CONSTRUCTION LTD,Tandem Construction Ltd,"company name tidied (ending, capitals, spaces)",Cleaned file
 258,LD-105839,linkedin,linkedin.com/in/louise-wilson-3846,https://www.linkedin.com/in/louise-wilson-3846,web address tidied,Cleaned file
@@ -1523,6 +1577,11 @@
 272,LD-106116,city,SILVA DE MACEDO,Silva de Macedo,name written with proper capitals,Cleaned file
 272,LD-106116,country,Brazil,BR,country written in one standard way,Cleaned file
 272,LD-106116,created_date,06 Aug 2024,2024-08-06,date written as YYYY-MM-DD,Cleaned file
+273,LD-106148,first_name,dominic,Dominic,name written with proper capitals,Review file
+273,LD-106148,job_title,SUPPLY CHAIN MANAGER,Supply Chain Manager,job title written with proper capitals,Review file
+273,LD-106148,company,PIONEER EDUCATION AG,Pioneer Education AG,"company name tidied (ending, capitals, spaces)",Review file
+273,LD-106148,phone,01512 3729509,+4915123729509,phone number written in the international form,Review file
+273,LD-106148,linkedin,www.linkedin.com/in/dominic-jacobijackel-6603?trk=public_profile,https://www.linkedin.com/in/dominic-jacobijackel-6603,web address tidied,Review file
 275,LD-106188,first_name,MARTHA,Martha,name written with proper capitals,Cleaned file
 275,LD-106188,company,Lumen Education Inc.,Lumen Education Inc,"company name tidied (ending, capitals, spaces)",Cleaned file
 275,LD-106188,email, martha33@lumeneducation.com ,martha33@lumeneducation.com,trimmed spaces,Cleaned file
@@ -1732,6 +1791,7 @@
 309,LD-106951,website,RIVERBENDNETWORKS.SE,https://riverbendnetworks.se,web address tidied,Review file
 309,LD-106951,employees,"9,012",9012,removed commas / currency symbol,Review file
 309,LD-106951,created_date,22/08/2025,2025-08-22,date written as YYYY-MM-DD,Review file
+309,LD-106951,other_emails,,cnilsson13@icloud.com,extra email kept from the duplicate on row 157,Review file
 310,LD-107009,last_name,STAHR,Stahr,name written with proper capitals,Cleaned file
 310,LD-107009,country,Deutschland,DE,country written in one standard way,Cleaned file
 310,LD-107009,annual_revenue,"$884,000,000",884000000,removed commas / currency symbol,Cleaned file
@@ -1754,6 +1814,15 @@
 313,LD-107109,country,GERMANY,DE,country written in one standard way,Cleaned file
 313,LD-107109,created_date,20/02/2024,2024-02-20,date written as YYYY-MM-DD,Cleaned file
 313,LD-107109,lead_source,WEBINAR,Webinar,changed to the usual spelling: WEBINAR -> Webinar,Cleaned file
+314,LD-107126,last_name,  Christa-Maria ,Christa-Maria,trimmed spaces,Review file
+314,LD-107126,company,DRIFTWOOD MARINE GMBH,Driftwood Marine GmbH,"company name tidied (ending, capitals, spaces)",Review file
+314,LD-107126,phone,+49-30-120312,+4930120312,phone number written in the international form,Review file
+314,LD-107126,website,DRIFTWOODMARINE.DE,https://driftwoodmarine.de,web address tidied,Review file
+314,LD-107126,linkedin,linkedin.com/in/christamaria-karge-9228,https://www.linkedin.com/in/christamaria-karge-9228,web address tidied,Review file
+314,LD-107126,country,Germany,DE,country written in one standard way,Review file
+314,LD-107126,employees,"13,579",13579,removed commas / currency symbol,Review file
+314,LD-107126,annual_revenue,"545,000,000",545000000,removed commas / currency symbol,Review file
+314,LD-107126,created_date,02 Jul 2025,2025-07-02,date written as YYYY-MM-DD,Review file
 315,LD-107152,first_name,JOANA,Joana,name written with proper capitals,Cleaned file
 315,LD-107152,company,atlas biotech ltda,Atlas Biotech Ltda,"company name tidied (ending, capitals, spaces)",Cleaned file
 315,LD-107152,email,JOANA.DAMOTA@ATLASBIOTECH.COM.BR,joana.damota@atlasbiotech.com.br,converted to lowercase,Cleaned file
@@ -1880,6 +1949,12 @@
 337,LD-107626,address,  857 Shannon Causeway Suite 372  ,857 Shannon Causeway Suite 372,trimmed spaces,Cleaned file
 337,LD-107626,city,NORTH DONNA,North Donna,name written with proper capitals,Cleaned file
 337,LD-107626,lead_source,Wesbite,Website,changed to the usual spelling: Wesbite -> Website,Cleaned file
+338,LD-107628,website,https://orionfoods.co.jp/?utm_source=google&utm_medium=email,https://orionfoods.co.jp,web address tidied,Review file
+338,LD-107628,linkedin,https://www.linkedin.com/in/--3167/,https://www.linkedin.com/in/--3167,web address tidied,Review file
+338,LD-107628,country,Japan,JP,country written in one standard way,Review file
+338,LD-107628,employees,2.435k,2435,1.5k written as 1500,Review file
+338,LD-107628,annual_revenue,"679,000,000",679000000,removed commas / currency symbol,Review file
+338,LD-107628,created_date,12/03/2024,2024-03-12,date written as YYYY-MM-DD,Review file
 339,LD-107634,first_name,musaffa,Musaffa,name written with proper capitals,Cleaned file
 339,LD-107634,phone,+90-501-236-19-59,+905012361959,phone number written in the international form,Cleaned file
 339,LD-107634,linkedin,www.linkedin.com/in/musaffa-sener-7637?trk=public_profile,https://www.linkedin.com/in/musaffa-sener-7637,web address tidied,Cleaned file
@@ -1905,6 +1980,13 @@
 342,LD-107708,annual_revenue,"$51,000,000",51000000,removed commas / currency symbol,Cleaned file
 342,LD-107708,created_date,06 Aug 2025,2025-08-06,date written as YYYY-MM-DD,Cleaned file
 342,LD-107708,lead_status,contacted,Contacted,changed to the usual spelling: contacted -> Contacted,Cleaned file
+343,LD-107710,first_name,ANDREW,Andrew,name written with proper capitals,Review file
+343,LD-107710,company,Crestview Motors PTY LTD,Crestview Motors Pty Ltd,"company name tidied (ending, capitals, spaces)",Review file
+343,LD-107710,phone,+61 2 1233 6297,+61212336297,phone number written in the international form,Review file
+343,LD-107710,linkedin,https://uk.linkedin.com/IN/ANDREW-BRIDGES-8098,https://www.linkedin.com/in/andrew-bridges-8098,web address tidied,Review file
+343,LD-107710,state,tasmania,TAS,state / province written in one standard way,Review file
+343,LD-107710,country,Australia,AU,country written in one standard way,Review file
+343,LD-107710,created_date,26/03/2024,2024-03-26,date written as YYYY-MM-DD,Review file
 345,LD-107753,first_name,barbro,Barbro,name written with proper capitals,Cleaned file
 345,LD-107753,company,HELIX EDUCATION AB,Helix Education AB,"company name tidied (ending, capitals, spaces)",Cleaned file
 345,LD-107753,phone,'+46701258191,+46701258191,phone number written in the international form,Cleaned file
@@ -1947,7 +2029,6 @@
 350,LD-107800,country,Germany,DE,country written in one standard way,Review file
 350,LD-107800,created_date,01-Oct-24,2024-10-01,date written as YYYY-MM-DD,Review file
 350,LD-107800,lead_source,LINKEDIN,LinkedIn,changed to the usual spelling: LINKEDIN -> LinkedIn,Review file
-350,LD-107800,linkedin,,https://www.linkedin.com/in/dominic-jacobijackel-6603,filled from the duplicate on row 273,Review file
 351,LD-107802,last_name,reina,Reina,name written with proper capitals,Cleaned file
 351,LD-107802,phone,612 30 10 87,+34612301087,phone number written in the international form,Cleaned file
 351,LD-107802,city,navarra,Navarra,name written with proper capitals,Cleaned file
@@ -2003,4 +2084,3 @@
 361,LD-107971,phone,02 1234 5678,+390212345678,phone number written in the international form,Cleaned file
 361,LD-107971,website,http://www.zenithpackaging.it/,https://zenithpackaging.it,web address tidied,Cleaned file
 361,LD-107971,country,Italia,IT,country written in one standard way,Cleaned file
-361,LD-107971,lead_source,Refferal,Referral,changed to the usual spelling: Refferal -> Referral,Cleaned file

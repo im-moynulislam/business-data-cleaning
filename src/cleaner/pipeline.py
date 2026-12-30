@@ -21,7 +21,7 @@ from cleaner.rules.column_rules import apply_column_rules, clean_cells
 from cleaner.rules.date_order import resolve_date_orders
 from cleaner.rules.derive import derive_columns, derived_names
 from cleaner.rules.company import apply_company_groups
-from cleaner.rules.email import apply_email_domains, apply_email_typos
+from cleaner.rules.email import apply_email_domains, apply_email_typos, flag_email_typos
 from cleaner.rules.percent import apply_percent
 from cleaner.rules.spelling import apply_canonical
 from cleaner.settings.load import safe_client_name
@@ -83,6 +83,7 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
     cleaned, changes, merged_away, conflicts = merge_duplicate_rows(cleaned, renamed, changes, settings)
     active = cleaned.drop(index=list(merged_away)) if merged_away else cleaned
     rejects, reviews, flags = validate_rows(active, settings)
+    flag_email_typos(active, settings, flags)
     add_reference_checks(findings, rejects, reviews, flags)
     run_checks(active, settings, rejects, reviews, flags)
     review_lost_refusals(active, rejects, reviews, settings)

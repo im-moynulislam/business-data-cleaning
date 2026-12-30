@@ -138,7 +138,7 @@ def check_run(input_file, settings, run_folder):
     allowed_rows = set(c_rows) | set(r_rows)
     for idx, rec in enumerate(changes.to_dict(orient="records"), start=1):
         row_id, col = str(rec.get("source_row", "")).strip(), str(rec.get("column", ""))
-        if col not in renamed.columns and col not in cleaned.columns:
+        if col not in renamed.columns and col not in cleaned.columns and col != "other_emails":
             col = "(unknown)"
         if not row_id.isdecimal():
             problems.append(f"Changes entry {idx}: 'source_row' is missing or not a row number.")

@@ -4,16 +4,17 @@ import re
 
 import pandas as pd
 
-from cleaner.constants import CHANGE_COLUMNS, DEFAULT_NULL_WORDS, NUMBER_TYPES
+from cleaner.constants import CHANGE_COLUMNS, DEFAULT_NULL_WORDS, EMAIL_PATTERN, NUMBER_TYPES
 from cleaner.io.readers import normalize_header
 from cleaner.rules.dates import excel_serial_to_date, standard_date
+from cleaner.rules.email import split_email_list
 from cleaner.rules.ids import format_id
 from cleaner.rules.numbers import BANGLA_DIGITS, drop_zero_fraction, expand_k, number_from_words, read_number_text, strip_units
 from cleaner.rules.company import company_name
 from cleaner.rules.geo import format_country, format_postal, format_state, to_iso2
 from cleaner.rules.intl_phone import format_phone
 from cleaner.rules.names import job_title_case, name_case, strip_honorific
-from cleaner.rules.phone import bd_phone
+from cleaner.rules.phone import bd_phone, looks_like_several, split_phone_list
 from cleaner.rules.spelling import _words
 from cleaner.rules.web import clean_url
 from cleaner.rules.unicode import tidy_unicode
@@ -21,7 +22,7 @@ from cleaner.rules.unicode import tidy_unicode
 
 def apply_column_rules(value, spec, country=""):
     """Return (new value, what was done). Only for values that are not empty.
-    country: the ISO2 country of the row, for phone numbers, states and postal codes."""
+    country: ISO2 code, '' when empty (default_country allowed), or None when filled but unrecognised."""
     done = []
 
     def step(new, what):
@@ -31,6 +32,14 @@ def apply_column_rules(value, spec, country=""):
             done.append(what)
 
     kind = spec.get("type")
+    resolved_country = "" if country is None else (country or to_iso2(spec.get("default_country", "")))
+    if kind == "email":
+        email_parts = split_email_list(value)
+        if email_parts is not None:
+            if all(re.match(EMAIL_PATTERN, p) for p in email_parts):
+                step(";".join(email_parts), "multiple email addresses cleaned and separated with ;")
+            else:
+                return value, "; ".join(done)
     if spec.get("bangla_digits", True) and (kind in NUMBER_TYPES or kind == "date" or spec.get("phone")
                                             or spec.get("id_format")):
         step(value.translate(BANGLA_DIGITS), "Bangla digits written as 0-9")
@@ -49,12 +58,26 @@ def apply_column_rules(value, spec, country=""):
         step(standard_date(value, spec.get("date_formats"), spec.get("strip_time"), spec.get("keep_time")) or value,
              "date written as YYYY-MM-DD" + (" HH:MM:SS" if spec.get("keep_time") else ""))
     if spec.get("phone") == "bd":
-        step(bd_phone(value), "phone number written as 01XXXXXXXXX")
+        new_phone = bd_phone(value)
+        what = ("multiple phone numbers written as 01XXXXXXXXX"
+                if (";" in new_phone and new_phone != value)
+                else "phone number written as 01XXXXXXXXX")
+        step(new_phone, what)
     elif spec.get("phone") == "intl":
-        step(format_phone(value, country or to_iso2(spec.get("default_country", "")), spec.get("phone_format", "e164")),
-             "phone number written in the international form")
-    elif spec.get("phone") and re.fullmatch(r"\+?[\d\s()./-]+", value):
-        step(re.sub(r"[\s()./-]", "", value), "removed phone separators")
+        if country is not None:
+            new_phone = format_phone(value, resolved_country, spec.get("phone_format", "e164"))
+            what = ("multiple phone numbers written in the international form"
+                    if (re.search(r";(?!ext=)", new_phone, re.I) and new_phone != value)
+                    else "phone number written in the international form")
+            step(new_phone, what)
+    elif spec.get("phone"):
+        phone_parts = split_phone_list(value)
+        if phone_parts is not None:
+            if all(re.fullmatch(r"\+?[\d\s()./-]+", p) for p in phone_parts):
+                step(";".join(re.sub(r"[\s()./-]", "", p) for p in phone_parts),
+                     "multiple phone numbers cleaned and separated with ;")
+        elif not looks_like_several(value) and re.fullmatch(r"\+?[\d\s()./-]+", value):
+            step(re.sub(r"[\s()./-]", "", value), "removed phone separators")
     if spec.get("id_format"):
         step(format_id(value, spec["id_format"]), "ID written in the usual form")
     if spec.get("company"):
@@ -63,11 +86,11 @@ def apply_column_rules(value, spec, country=""):
         step(clean_url(value, spec["url"]), "web address tidied")
     if spec.get("country"):
         step(format_country(value, spec["country"]), "country written in one standard way")
-    if spec.get("state"):
-        step(format_state(value, spec["state"], country or to_iso2(spec.get("default_country", ""))),
+    if spec.get("state") and country is not None:
+        step(format_state(value, spec["state"], resolved_country),
              "state / province written in one standard way")
-    if spec.get("postal_code"):
-        step(format_postal(value, country or to_iso2(spec.get("default_country", ""))), "postal code written in the usual form")
+    if spec.get("postal_code") and country is not None:
+        step(format_postal(value, resolved_country), "postal code written in the usual form")
     if spec.get("strip_titles"):
         step(strip_honorific(value), "title (Mr, Ms, Dr ...) removed from the name")
     case = spec.get("case", "keep")
@@ -97,8 +120,10 @@ def clean_cells(df, settings):
     tidy = bool(settings.get("unicode_cleanup"))
     records = []
     id_column = next((c for c in df.columns if normalize_header(c).endswith("_id")), None)
-    row_countries = {c: df[c].str.strip().map(to_iso2).to_dict() for c in
-                     {s["country_column"] for s in settings["columns"].values() if s.get("country_column") in df.columns}}
+    row_countries = {
+        c: {row: (None if raw and not to_iso2(raw) else to_iso2(raw)) for row, raw in df[c].str.strip().items()}
+        for c in {s["country_column"] for s in settings["columns"].values() if s.get("country_column") in df.columns}
+    }
     record_ids = df[id_column].str.strip().to_dict() if id_column else {}
     for column in df.columns:
         spec = settings["columns"].get(column, {})

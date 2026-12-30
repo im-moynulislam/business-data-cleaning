@@ -140,7 +140,6 @@
 36,ORD-100019,order_date,"Jan 1, 2025 23:21:25",2025-01-01 23:21:25,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
 36,ORD-100019,coupon_code,--,,null-like value set to blank,Cleaned file
 36,ORD-100019,delivered_date,06/01/2025,2025-01-06,date written as YYYY-MM-DD,Cleaned file
-36,ORD-100019,category,Men Wear,Men's Wear,changed to the usual spelling: Men Wear -> Men's Wear,Cleaned file
 37,ORD-100019,order_date,01-01-2025 11:21:25 PM,2025-01-01 23:21:25,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
 37,ORD-100019,customer_name, Mithun Talukder,Mithun Talukder,trimmed spaces,Cleaned file
 37,ORD-100019,phone,017 3303 0202,01733030202,phone number written as 01XXXXXXXXX,Cleaned file
@@ -228,7 +227,6 @@
 56,ORD-100030,coupon_code,-,,null-like value set to blank,Cleaned file
 56,ORD-100030,delivered_date,05/01/2025,2025-01-05,date written as YYYY-MM-DD,Cleaned file
 56,ORD-100030,product_name,Lungi Cotton Checked.,Lungi Cotton Checked,changed to the usual spelling: Lungi Cotton Checked. -> Lungi Cotton Checked,Cleaned file
-56,ORD-100030,category,Men Wear,Men's Wear,changed to the usual spelling: Men Wear -> Men's Wear,Cleaned file
 57,ORD-100031,order_date,"Jan 3, 2025 12:13:14",2025-01-03 12:13:14,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
 57,ORD-100031,phone,8801783331168,01783331168,phone number written as 01XXXXXXXXX,Cleaned file
 57,ORD-100031,product_name,  Winter Hoodie Fleece,Winter Hoodie Fleece,trimmed spaces,Cleaned file
@@ -523,7 +521,6 @@
 126,ORD-100071,customer_name,rahat mazumder,Rahat Mazumder,standardised capitalisation / spaces,Cleaned file
 126,ORD-100071,email,NA,,null-like value set to blank,Cleaned file
 126,ORD-100071,delivered_date,09-Jan-25,2025-01-09,date written as YYYY-MM-DD,Cleaned file
-126,ORD-100071,category,Men Wear,Men's Wear,changed to the usual spelling: Men Wear -> Men's Wear,Cleaned file
 127,ORD-100071,city,Dhaka ,Dhaka,trimmed spaces,Cleaned file
 127,ORD-100071,product_sku,sku-0074,SKU-0074,ID written in the usual form,Cleaned file
 127,ORD-100071,delivered_date,09/01/2025,2025-01-09,date written as YYYY-MM-DD,Cleaned file
@@ -896,7 +893,6 @@
 220,ORD-100121,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
 220,ORD-100121,payment_method,bKash ,bKash,trimmed spaces,Cleaned file
 220,ORD-100121,courier,Red X,RedX,replaced using client's rule: Red X -> RedX,Cleaned file
-220,ORD-100121,category,Electronics Accessory,Electronics Accessories,changed to the usual spelling: Electronics Accessory -> Electronics Accessories,Cleaned file
 221,ORD-100122,order_status,DELIVERED,Delivered,replaced using client's rule: delivered -> Delivered,Cleaned file
 221,ORD-100122,phone,01494-436219,01494436219,phone number written as 01XXXXXXXXX,Cleaned file
 221,ORD-100122,delivered_date,12-Jan-25,2025-01-12,date written as YYYY-MM-DD,Cleaned file
@@ -978,7 +974,6 @@
 241,ORD-100134,shipping_fee,৳120,120,removed commas / currency symbol,Review file
 241,ORD-100134,payment_method,C.O.D,COD,replaced using client's rule: C.O.D -> COD,Review file
 241,ORD-100134,courier,Steadfast Courier,Steadfast,replaced using client's rule: Steadfast Courier -> Steadfast,Review file
-241,ORD-100134,category,Electronics Accessory,Electronics Accessories,changed to the usual spelling: Electronics Accessory -> Electronics Accessories,Review file
 242,ORD-100134,phone,০১৬৯৪৪৭৫১৬৬,01694475166,Bangla digits written as 0-9,Review file
 242,ORD-100134,city,CHATTOGRAM,Chattogram,replaced using client's rule: chattogram -> Chattogram,Review file
 242,ORD-100134,payment_method,cod,COD,replaced using client's rule: cod -> COD,Review file
@@ -1293,7 +1288,6 @@
 316,ORD-100176,category,Beauty & Personal care,Beauty & Personal Care,changed to the usual spelling: Beauty & Personal care -> Beauty & Personal Care,Cleaned file
 317,ORD-100176,line_total,"৳1,640",1640,removed commas / currency symbol,Cleaned file
 317,ORD-100176,payment_status,  Paid  ,Paid,trimmed spaces,Cleaned file
-317,ORD-100176,category,Electronics Accessory,Electronics Accessories,changed to the usual spelling: Electronics Accessory -> Electronics Accessories,Cleaned file
 318,ORD-100177,category,bags & accessories,Bags & Accessories,changed to the usual spelling: bags & accessories -> Bags & Accessories,Cleaned file
 319,ORD-100177,order_date,"Jan 14, 2025 15:21:49",2025-01-14 15:21:49,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
 319,ORD-100177,courier,STEADFAST,Steadfast,replaced using client's rule: steadfast -> Steadfast,Cleaned file

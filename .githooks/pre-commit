@@ -1,0 +1,11 @@
+#!/bin/sh
+# Pre-commit guard: block staged client data files.
+# Enable once with: git config core.hooksPath .githooks
+
+for py in python3 python py; do
+    if "$py" -c "" >/dev/null 2>&1; then
+        exec "$py" tools/check_no_client_data.py --staged
+    fi
+done
+echo "Error: Python not found. Cannot run tools/check_no_client_data.py." >&2
+exit 1

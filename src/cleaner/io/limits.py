@@ -13,7 +13,12 @@ MAX_ZIP_ENTRY_BYTES = 100 * 1024 * 1024
 MAX_ZIP_RATIO = 200
 
 OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
-PASSWORD_MSG = "This Excel file is password protected. Remove the password in Excel first and try again."
+PASSWORD_MSG = (
+    "This Excel file is password protected. "
+    "Set ROWMEND_FILE_PASSWORD in PowerShell "
+    '($env:ROWMEND_FILE_PASSWORD="your-password") and try again, '
+    "or Remove the password in Excel first."
+)
 
 
 def check_file_size(path):
@@ -22,6 +27,20 @@ def check_file_size(path):
     if size > MAX_FILE_BYTES:
         mb = MAX_FILE_BYTES / (1024 * 1024)
         raise CleanerError(f"This file is too large (over {mb:.0f} MB).")
+
+
+def check_zip_limits(zf, label="This Excel file", password_msg=PASSWORD_MSG):
+    """Validate encryption, total uncompressed size and compression ratio of an open ZipFile."""
+    total = 0
+    for info in zf.infolist():
+        if info.flag_bits & 0x1:
+            raise CleanerError(password_msg)
+        total += info.file_size
+        if total > MAX_ZIP_UNCOMPRESSED_BYTES:
+            raise CleanerError(f"{label} is too large when uncompressed.")
+        if info.file_size > MAX_ZIP_ENTRY_BYTES:
+            if info.compress_size == 0 or info.file_size / info.compress_size > MAX_ZIP_RATIO:
+                raise CleanerError(f"{label} has an entry that compresses too much and may be unsafe.")
 
 
 def check_excel_zip(path):
@@ -36,16 +55,7 @@ def check_excel_zip(path):
         raise CleanerError(PASSWORD_MSG)
     try:
         with zipfile.ZipFile(path, "r") as zf:
-            total = 0
-            for info in zf.infolist():
-                if info.flag_bits & 0x1:
-                    raise CleanerError(PASSWORD_MSG)
-                total += info.file_size
-                if total > MAX_ZIP_UNCOMPRESSED_BYTES:
-                    raise CleanerError("This Excel file is too large when uncompressed.")
-                if info.file_size > MAX_ZIP_ENTRY_BYTES:
-                    if info.compress_size == 0 or info.file_size / info.compress_size > MAX_ZIP_RATIO:
-                        raise CleanerError("This Excel file has an entry that compresses too much and may be unsafe.")
+            check_zip_limits(zf)
     except (zipfile.BadZipFile, OSError):
         raise CleanerError("This Excel file is not a valid zip archive (.xlsx/.xlsm).")
 

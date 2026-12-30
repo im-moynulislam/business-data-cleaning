@@ -7,7 +7,7 @@
 55,SKU1027,Laptop Stand,Accessories,,635,5,Karnaphuli Trading,2024-07-18,Missing quantity_in_stock,SKU1027,No,Not counted: missing or invalid quantity
 63,SKU1017,Car Charger,Electronics,,240,10,Jamuna Electronics,2024-07-21,Missing quantity_in_stock,SKU1017,No,Not counted: missing or invalid quantity
 78,SKU1012,Bluetooth Earbuds,Electronics,90,,20,Delta Supply,2024-07-27,Missing unit_price_bdt,SKU1012,Yes,Units counted; this record has no price
-87,SKU1008,,Accessories,85,395,15,Karnaphuli Trading,2024-07-31,Missing product_name,SKU1008,Yes,Counted
+87,SKU1008,,Accessories,85,395,15,Karnaphuli Trdg,2024-07-31,Missing product_name,SKU1008,Yes,Counted
 101,SKU1059,Stapler,Stationery,-8,91,30,Meghna Distribution,2024-08-04,Negative quantity,SKU1059,No,Not counted: negative quantity
 109,SKU1005,Water Bottle,Home,,235,30,Rahman Enterprise,2024-08-07,Missing quantity_in_stock,SKU1005,No,Not counted: missing or invalid quantity
 133,SKU1027,Laptop Stand,Accessories,55,-645,5,Karnaphuli Trading,2024-08-17,Negative unit_price_bdt,SKU1027,Yes,Units counted; this record has no price

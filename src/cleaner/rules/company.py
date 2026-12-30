@@ -77,20 +77,32 @@ def company_key(value):
 
 
 def consolidate(values):
-    """{row: spelling} for the rows whose spelling differs from the most common spelling of the same company."""
+    """{row: spelling} for the rows whose spelling differs from the most common spelling of the same company.
+    A name without a legal ending (e.g. 'Acme') joins a full form (e.g. 'Acme Inc') only when
+    exactly one legal ending exists for that base name in the file."""
     groups = {}
     for row, value in values.items():
         if value:
             groups.setdefault(company_key(value), []).append((row, value))
     changes = {}
-    for members in groups.values():
+    by_base = {}
+    for key, members in groups.items():
         counts = Counter(v for _, v in members)
-        if len(counts) < 2:
-            continue
         best = max(counts, key=lambda v: (counts[v], v == company_name(v), -len(v)))
-        for row, value in members:
-            if value != best:
-                changes[row] = best
+        base, ending = key.rsplit("|", 1)
+        if base and ending:
+            by_base.setdefault(base, []).append(best)
+        if len(counts) >= 2:
+            for row, value in members:
+                if value != best:
+                    changes[row] = best
+    for key, members in groups.items():
+        base, ending = key.rsplit("|", 1)
+        if not ending and base in by_base and len(by_base[base]) == 1:
+            target = by_base[base][0]
+            for row, value in members:
+                if value != target:
+                    changes[row] = target
     return changes
 
 

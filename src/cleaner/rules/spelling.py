@@ -10,7 +10,7 @@ from cleaner.rules.changes import merge_changes
 
 def spelling_key(text):
     """Capitals, extra spaces, dashes and dots do not matter: 'A.B.C  Traders' -> 'abc traders'."""
-    text = str(text).casefold().replace("-", " ").replace("_", " ")
+    text = str(text).casefold().replace("-", " ").replace("_", " ").replace("&", " and ")
     return " ".join(re.sub(r"[^\w\s]", "", text).split())
 
 
@@ -34,8 +34,56 @@ def closest_key(key, known, cutoff=0.8, margin=0.05):
     return None
 
 
+_NEGATION_PREFIXES = ("un", "not", "non", "in", "dis")
+
+
+def _changes_negation(a, b):
+    """True if one value adds or removes a negation word or prefix relative to the other."""
+    wa, wb = a.split(), b.split()
+    neg_words = set(_NEGATION_PREFIXES)
+    if bool(neg_words & set(wa)) != bool(neg_words & set(wb)):
+        return True
+    if len(wa) == len(wb):
+        for x, y in zip(wa, wb):
+            if x == y:
+                continue
+            short, long = (x, y) if len(x) <= len(y) else (y, x)
+            if any(long == p + short for p in _NEGATION_PREFIXES):
+                return True
+    return False
+
+
+def _is_clear_one_letter_typo(key, other, min_len=5):
+    """True for a change of spacing only, or one wrong or swapped letter in a longer word, with no negation change."""
+    if key.replace(" ", "") == other.replace(" ", "") and not {"no", "not"} & set(f"{key} {other}".split()):
+        return True
+    if _changes_negation(key, other) or min(len(key), len(other)) < min_len or not (lev(key, other) == 1 or _swapped(key, other)):
+        return False
+    wa, wb = key.split(), other.split()
+    if len(wa) == len(wb):
+        diffs = [(a, b) for a, b in zip(wa, wb) if a != b]
+        if len(diffs) == 1 and len(diffs[0][1]) < (4 if _swapped(key, other) else min_len):  # length of the correct word
+            return False
+    return True
+
+
+def _swapped(a, b):
+    """True if b is a with two neighbouring letters swapped (Googel / Google)."""
+    diff = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
+    return (len(a) == len(b) and len(diff) == 2 and diff[1] == diff[0] + 1
+            and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+
+
+def closest_canonical_key(key, known):
+    """Return the exact spelling_key match, or the unique clear one-letter typo of a longer word, else None."""
+    if key in known:
+        return key
+    hits = [other for other in known if _is_clear_one_letter_typo(key, other)]
+    return hits[0] if len(hits) == 1 else None
+
+
 def apply_canonical(cleaned, original, changes, settings):
-    """Columns with "canonical": change spelling variants to the correct value."""
+    """Columns with "canonical": change capitals, spacing, punctuation and clear one-letter typos only."""
     cleaned, updates = cleaned.copy(), []
     for column, spec in settings["columns"].items():
         canon = spec.get("canonical")
@@ -51,7 +99,7 @@ def apply_canonical(cleaned, original, changes, settings):
                             key=lambda kc: (-sum(kc[1].values()), kc[0]))
             known = {}
             for k, c in ranked:  # a frequent misspelling (Partnr) is not a correct value when a much commoner one is close
-                near = closest_key(k, known)
+                near = closest_canonical_key(k, known)
                 if near is not None and sum(groups[near].values()) >= 3 * sum(c.values()):
                     continue
                 known[k] = sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
@@ -62,7 +110,7 @@ def apply_canonical(cleaned, original, changes, settings):
         answers, changed = {}, {}  # the answer depends only on the value, and values repeat a lot
         for row, value in filled.items():
             if value not in answers:
-                hit = closest_key(spelling_key(value), known)
+                hit = closest_canonical_key(spelling_key(value), known)
                 answers[value] = known[hit] if hit is not None and known[hit] != value else None
             if answers[value] is not None:
                 changed[row] = answers[value]

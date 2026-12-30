@@ -10,3 +10,8 @@ clients/*.json
 *.egg-info/
 build/
 dist/
+jobs/
+deliver/
+*.db
+*.sqlite
+*.sqlite3

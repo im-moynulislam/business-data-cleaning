@@ -25,6 +25,9 @@ src/cleaner/
   results.py            builds the cleaned / review / errors tables
   pipeline.py           clean_file: runs all of the above in order
   cli.py                the command line
+  advisor.py            plain-language advice about a client file or a finished run
+  merge_map.py          removed row -> kept row, row numbers only, for delivery
+  io/other_formats.py   .xls, .xlsb, .ods, .zip and password-protected Excel files
   crm_job.py            runs a whole CRM job in one command
   crm_delivery.py       fills deliver/ after the owner's approval
   client_report.py      one-page report for the client

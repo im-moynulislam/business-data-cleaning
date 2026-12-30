@@ -103,7 +103,6 @@ def test_guide_covers_the_approve_and_client_errors():
         assert message in guide
 
 
-@pytest.mark.xfail(strict=True, reason="Found problem: German names of France and Spain are not known (EXPECTED.md)")
 @pytest.mark.parametrize("name, code", [("Frankreich", "FR"), ("Spanien", "ES")])
 def test_german_country_names_of_practice_file_b(name, code):
     assert format_country(name, "iso2") == code

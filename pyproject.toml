@@ -8,7 +8,17 @@ version = "0.6.0"
 description = "CSV and Excel cleaning with one settings file per client."
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["pandas>=2.0", "numpy", "openpyxl", "xlsxwriter", "phonenumbers>=8.13"]
+dependencies = [
+    "pandas>=2.0",
+    "numpy",
+    "openpyxl",
+    "xlsxwriter",
+    "phonenumbers>=8.13",
+    'python-calamine>=0.2,<0.10; python_version < "3.11"',
+    'python-calamine>=0.2; python_version >= "3.11"',
+    'msoffcrypto-tool>=5.4,<6; python_version < "3.11"',
+    'msoffcrypto-tool>=5.4; python_version >= "3.11"',
+]
 
 [project.optional-dependencies]
 app = ["streamlit>=1.40"]
