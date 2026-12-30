@@ -1,6 +1,7 @@
 """Company names: one way to write the legal ending (Ltd, Inc, GmbH ...), tidy capitals, one spelling per company."""
 
 import re
+import unicodedata
 from collections import Counter
 
 from cleaner.rules.changes import merge_changes
@@ -63,6 +64,8 @@ def _ending(tail):
 
 
 def _case_word(word, keep_caps):
+    if re.search(r"[,;](?=.)", word):  # 'BEGUM,MOSAMMAT': each side of the comma is its own word
+        return "".join(_case_word(piece, keep_caps) for piece in re.split(r"([,;])", word))
     core = word.strip(".,;:()[]\"'")
     if core != word and core:  # case the word, put its punctuation back
         start = word.index(core)
@@ -112,8 +115,9 @@ def _spelling_key(value):
     name, ending = split_ending(" ".join(value.split()))
     name = re.sub(r"(?i)^the\s+(?=\S)", "", name)
     parts = []
-    for part in re.split(r"[,;]", name):
-        words = re.sub(r"[^\w\s&]", " ", part.casefold()).replace("&", " and ")
+    for part in re.split(r"[,;]", unicodedata.normalize("NFC", name)):
+        # Only separators are ignored. Vowel signs (Bangla, Hindi ...) and symbols (C#, C++) are part of the name.
+        words = re.sub(r"""[.'"()\[\]/:-]""", " ", part.casefold()).replace("&", " and ")
         parts.append(" ".join(words.split()))
     return tuple(parts), ending
 

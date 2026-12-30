@@ -114,15 +114,21 @@ def apply_column_rules(value, spec, country=""):
 
 
 # Column names that mean an identifier: their spaces are never touched.
-ID_NAME = re.compile(r"(^|_)(id|sku|code|ref|reference|number|no|key|barcode|serial|licen[cs]e)($|_)")
+ID_NAME = re.compile(r"(^|_)(id|uuid|guid|sku|code|ref|reference|number|no|key|barcode|serial|licen[cs]e)($|_)")
 OWN_FORMAT = ("phone", "id_format", "postal_code", "url", "country", "state", "canonical", "percent")
+
+
+def header_words(column):
+    """'RecordID', 'record-id' and 'Record ID' all become 'record_id'."""
+    text = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", str(column))
+    return re.sub(r"[\W_]+", "_", text.casefold()).strip("_")
 
 
 def _ordinary_text(column, spec):
     """True for a plain text column: no format rule of its own and not an identifier."""
     if spec.get("type") not in (None, "text") or any(spec.get(k) for k in OWN_FORMAT):
         return False
-    return spec.get("compare") != "exact" and not ID_NAME.search(normalize_header(column))
+    return spec.get("compare") != "exact" and not ID_NAME.search(header_words(column))
 
 
 def _owned_elsewhere(settings):

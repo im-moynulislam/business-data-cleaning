@@ -8,6 +8,7 @@ import pandas as pd
 from cleaner.checks.fuzzy import similar_groups
 from cleaner.checks.validate import comparison_key
 from cleaner.rules.changes import merge_changes
+from cleaner.rules.column_rules import header_words
 from cleaner.rules.email_kinds import is_role
 from cleaner.rules.names import is_nickname_match
 from cleaner.rules.unicode import words_only
@@ -26,7 +27,9 @@ COMPANY_COL_RE = re.compile(r"(^|_)(company|org|organization|organisation|employ
 EMAIL_COL_RE = re.compile(r"(^|_)(e?mail|work_email|contact_email|email_address)($|_)", re.I)
 # Words in a column header that show it holds a person's or a company's name.
 NAME_ENDS = {"name", "surname", "fullname", "firstname", "lastname"}
-ORG_HEADERS = {"company", "organisation", "organization", "org", "business", "employer", "firm", "dba", "raison_sociale"}
+PARTY_HEADERS = {"company", "organisation", "organization", "org", "business", "employer", "firm", "dba", "raison_sociale",
+                 "contact", "customer", "client", "owner", "licensee", "applicant", "provider", "vendor", "supplier",
+                 "member", "patient", "person"}
 NOT_A_PARTY = {"user", "product", "item", "file", "domain", "sku", "category", "brand", "model", "plan", "campaign",
                "city", "country", "state", "street", "district", "region", "county", "town"}
 
@@ -36,11 +39,12 @@ def _is_name_col(col, spec):
         return False
     if spec.get("company") or spec.get("company_group") or spec.get("strip_titles") or spec.get("case") == "name":
         return True
-    header = re.sub(r"[\W_]+", "_", str(col).casefold()).strip("_")
+    header = re.sub(r"(_\d+)+$|(?<=name)\d+$", "", header_words(col))  # 'Business Name 2', 'name1'
     words = header.split("_")
     if NOT_A_PARTY & set(words):
         return False
-    return header in ORG_HEADERS or words[-1] in NAME_ENDS or words[0] in ("nom", "prenom")
+    return (header in PARTY_HEADERS or words[-1] in NAME_ENDS or words[0] in ("nom", "prenom")
+            or words[:2] == ["name", "of"])
 
 
 def _is_phone_col(col, spec):
