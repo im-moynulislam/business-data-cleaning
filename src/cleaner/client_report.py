@@ -4,16 +4,18 @@ Usage:
     python -m cleaner.client_report <run_folder> [--name "Client name"]
 """
 
-import argparse, html, sys
+import argparse, html, re, sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
 import pandas as pd
-from cleaner.constants import FLAGS, REASON, REVIEW
+from cleaner.constants import EMAIL_PATTERN, FLAGS, REASON, REVIEW
 from cleaner.errors import CleanerError
-from cleaner.report_categories import MERGED_INTO_RE, categorise_text
+from cleaner.report_categories import MERGED_INTO_RE, categorise_text, is_email_column
 
 CSV_ENCODING = "utf-8-sig"
+MANY_REASONS = ("One row can have more than one reason, so the counts can add up to more than "
+                "the number of rows.")
 
 
 def _find_one(folder, pattern):
@@ -48,6 +50,28 @@ def _table_rows(items, empty_text):
     )
 
 
+def _many_reasons_note(items, rows):
+    """The explanation under a table, only when its counts really add up to more than its rows."""
+    if sum(count for _, count in items) <= rows:
+        return ""
+    return f'<p class="muted" style="font-size:12px;margin:4px 0 0">{html.escape(MANY_REASONS)}</p>'
+
+
+def _has_email_column(tables):
+    """True if a data column is named like an email column, or mostly holds email addresses.
+    Values are only tested here; none of them goes into the report."""
+    for table in tables:
+        for column in table.columns:
+            if str(column).startswith("_"):
+                continue
+            if is_email_column(column):
+                return True
+            filled = [v.strip() for v in table[column] if v.strip()]
+            if filled and 2 * sum(bool(re.match(EMAIL_PATTERN, v)) for v in filled) > len(filled):
+                return True
+    return False
+
+
 def _safe_int(value, fallback):
     """Parse an integer from summary CSV text or return fallback."""
     try:
@@ -66,6 +90,8 @@ def _render_html(stats):
         f'{_table_rows(stats["flag_reasons"], "No flags recorded.")}</table></div>'
         if stats["flag_reasons"] else ""
     )
+    mailbox_note = ("A correctly written email address does not prove that the mailbox exists or can receive mail. "
+                    if stats["has_email"] else "")
     return (
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n'
         f'<title>Data Cleaning Summary — {e(stats["client_name"])}</title>\n<style>'
@@ -99,16 +125,18 @@ def _render_html(stats):
         f'<div><h2>Changes by type</h2><table><tr><th>Kind of change</th><th class="num">Count</th></tr>'
         f'{_table_rows(stats["by_action"], "No changes recorded.")}</table></div></div>'
         f'<div class="cols"><div><h2>Rows needing review</h2><table><tr><th>Reason</th><th class="num">Count</th></tr>'
-        f'{_table_rows(stats["review_reasons"], "No rows need review.")}</table></div>'
+        f'{_table_rows(stats["review_reasons"], "No rows need review.")}</table>'
+        f'{_many_reasons_note(stats["review_reasons"], r)}</div>'
         f'<div><h2>Rejected rows</h2><table><tr><th>Reason</th><th class="num">Count</th></tr>'
-        f'{_table_rows(stats["error_reasons"], "No rows were rejected.")}</table></div></div>'
+        f'{_table_rows(stats["error_reasons"], "No rows were rejected.")}</table>'
+        f'{_many_reasons_note(stats["error_reasons"], err)}</div></div>'
         f'{flags_block}'
         '<h2>What to do next</h2><ol style="font-size:13px;margin:6px 0 0;padding-left:20px">'
         '<li>Import the cleaned file into your CRM or database.</li>'
         '<li>Check the review file and decide whether to fix, keep, or drop each flagged row.</li>'
         '<li>Review the rejected file if you need to recover any records that could not be accepted.</li></ol>'
         '<div class="note"><strong>Privacy &amp; accuracy note:</strong> Missing or unclear values were never guessed. '
-        'A correctly written email address does not prove that the mailbox exists or can receive mail. '
+        f'{mailbox_note}'
         'Please check the review file carefully before importing those rows. This summary contains counts and fixed '
         'categories only—no client record values are included.</div></div></body></html>\n'
     )
@@ -136,6 +164,7 @@ def build_client_report(run_folder, client_name=None, report_date=None):
         "by_action": _count_categories(changes["action"]) if "action" in changes.columns else [],
         "review_reasons": _count_categories(review[REVIEW], split_semi=True) if REVIEW in review.columns else [],
         "error_reasons": _count_categories(errors[REASON], split_semi=True) if REASON in errors.columns else [],
+        "has_email": _has_email_column((cleaned, review, errors)),
         "flag_reasons": _count_categories(cleaned[FLAGS], split_semi=True) if FLAGS in cleaned.columns else [],
     }
     out_path = folder / "client_report.html"

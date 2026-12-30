@@ -22,6 +22,7 @@ src/cleaner/
                         merge.py (fold repeated records into one, fill gaps, report conflicts)
   reports/              inventory.py (stock report), sales.py (revenue, orders report)
   profile.py            studies a file (--profile) and suggests a settings file
+  profile_safety.py     keeps those suggestions safe and writes the "Please confirm" questions
   results.py            builds the cleaned / review / errors tables
   pipeline.py           clean_file: runs all of the above in order
   cli.py                the command line
