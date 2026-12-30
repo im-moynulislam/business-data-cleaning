@@ -111,7 +111,7 @@ def test_c10_variants_joined_subsidiaries_apart(run):
     out = companies(run, *["Acme Inc"] * 2, "ACME Incorporated", "The Acme, Inc.", "Acme Holdings Inc", "Acme UK Ltd")
     assert out == ["Acme Inc"] * 4 + ["Acme Holdings Inc", "Acme UK Ltd"]
 def test_c10_variant_without_ending(run):
-    assert companies(run, "Acme Inc", "Acme Inc", "Acme") == ["Acme Inc"] * 3
+    assert companies(run, "Acme Inc", "Acme Inc", "Acme") == ["Acme Inc", "Acme Inc", "Acme"]
 
 def test_c11_unknown_value_goes_to_review(run):
     r = status(run, ["New", "Lost"])

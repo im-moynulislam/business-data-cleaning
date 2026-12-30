@@ -113,11 +113,33 @@ def apply_column_rules(value, spec, country=""):
     return value, "; ".join(done)
 
 
+# Column names that mean an identifier: their spaces are never touched.
+ID_NAME = re.compile(r"(^|_)(id|sku|code|ref|reference|number|no|key|barcode|serial|licen[cs]e)($|_)")
+OWN_FORMAT = ("phone", "id_format", "postal_code", "url", "country", "state", "canonical", "percent")
+
+
+def _ordinary_text(column, spec):
+    """True for a plain text column: no format rule of its own and not an identifier."""
+    if spec.get("type") not in (None, "text") or any(spec.get(k) for k in OWN_FORMAT):
+        return False
+    return spec.get("compare") != "exact" and not ID_NAME.search(normalize_header(column))
+
+
+def _owned_elsewhere(settings):
+    """Columns whose values a later rule writes (inventory name, price list)."""
+    owned = {(settings.get("inventory") or {}).get("name")}
+    reference = settings.get("reference") or []
+    for rule in reference if isinstance(reference, list) else [reference]:
+        owned |= set(rule.get("columns", {}))
+    return owned
+
+
 def clean_cells(df, settings):
     """Trim spaces, blank out null words, tidy numbers. Log every change."""
     null_words = {w.strip().lower() for w in settings.get("null_words", DEFAULT_NULL_WORDS)}
     cleaned = df.copy()
     tidy = bool(settings.get("unicode_cleanup"))
+    owned = _owned_elsewhere(settings)
     records = []
     id_column = next((c for c in df.columns if normalize_header(c).endswith("_id")), None)
     row_countries = {
@@ -129,6 +151,7 @@ def clean_cells(df, settings):
         spec = settings["columns"].get(column, {})
         column_nulls = null_words | {w.strip().lower() for w in spec.get("null_words", [])}
         default = spec.get("default")
+        ordinary = column not in owned and _ordinary_text(column, spec)
         countries = row_countries.get(spec.get("country_column"), {})
         values = []
         for row, old in df[column].items():
@@ -142,6 +165,9 @@ def clean_cells(df, settings):
                 new, done = apply_column_rules(new, spec, countries.get(row, ""))
                 if done:
                     action = done
+                if ordinary and "  " in new:  # only spaces: line breaks stay
+                    new = re.sub(" {2,}", " ", new)
+                    action = f"{done}; repeated spaces made one" if done else "repeated spaces made one"
             if new == "" and default is not None:
                 new, action = str(default), f"empty value replaced by the default ({default})"
             if new != old:

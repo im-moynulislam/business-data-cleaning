@@ -18,7 +18,7 @@ def _word(word, first):
         return word.upper()
     if not first and bare in PARTICLES:
         return low
-    if re.fullmatch(r"(?:[a-z]\.)+", low):  # initials: j.r.
+    if re.fullmatch(r"(?:[a-z]\.)+[,;]?", low):  # initials: j.r. (also before a comma)
         return low.upper()
     out = []
     for piece in re.split(r"(-)", low):

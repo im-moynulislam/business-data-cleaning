@@ -57,6 +57,14 @@ def _check_merge_decisions(run_dir):
     return len(rows)
 
 
+def _has_data_row(path):
+    """True if an export file has at least one row below its header."""
+    try:
+        return not pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig", nrows=1).empty
+    except (UnicodeDecodeError, pd.errors.ParserError, pd.errors.EmptyDataError):
+        return False
+
+
 def approve_job(job_folder):
     """Fill deliver/ from the last successful run; never copies job.json or input files."""
     job_dir, _ = _load_job(job_folder)
@@ -68,6 +76,9 @@ def approve_job(job_folder):
     sources = [run_dir / name for name in data["files"]]
     if any(not p.is_file() or _sha256(p) != data["files"][p.name] for p in sources):
         raise CleanerError("A run file was changed or removed after the job. Run the job again.")
+    export_name = re.compile(rf"export_{re.escape(str(data.get('target')))}(_part\d+)?\.csv")
+    if not any(_has_data_row(p) for p in sources if export_name.fullmatch(p.name)):
+        raise CleanerError("Approve refused: the export files hold no data row. Run the job again.")
     checked = _check_merge_decisions(run_dir)
     print(f"merge_review_check: OK ({checked} row(s) approved)")
 

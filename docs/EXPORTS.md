@@ -3,12 +3,38 @@
 Create import-ready CSV files (plain UTF-8 without BOM) from a completed RowMend run folder's `*_cleaned.csv` file only. Rows from `*_review.csv` and `*_errors.csv` are never included.
 
 ```bash
-python -m cleaner.exports <run_folder> --target hubspot|salesforce [--map my_map.json]
+python -m cleaner.exports <run_folder> --target hubspot|salesforce [--records contacts|companies] [--map my_map.json]
 ```
 
 Output files written inside `<run_folder>`:
 - `export_<target>.csv`: rows ready to import.
 - `export_<target>_skipped.csv`: rows missing required fields, with a `skip_reason` column.
+
+## When an export fails or skips rows
+- If there are cleaned rows but none can be exported, the command prints `export: FAILED` and ends with an error. A CRM job then writes no approval, and `--approve` also refuses export files with no data row.
+- Skipped rows are counted by reason. Above 20% skipped you get a `WARNING`; find out why before delivering.
+
+## Lists of organisations (`--records companies`)
+The default is `--records contacts`. Use `companies` for lists of businesses with no person names. A row then needs a company name or a website. Person and email columns are left out, unless you map them in `--map`.
+
+**These company header names are NOT verified against the live HubSpot or Salesforce products.** Check them in your CRM's import screen.
+
+| RowMend column | HubSpot Companies | Salesforce Accounts |
+|---|---|---|
+| `company` | `Company name` | `Account Name` |
+| `website` | `Website URL` | `Website` |
+| `phone` | `Phone number` | `Phone` |
+| `address` | `Street address` | `Billing Street` |
+| `city` | `City` | `Billing City` |
+| `state` | `State/Region` | `Billing State/Province` |
+| `postal_code` | `Postal code` | `Billing Zip/Postal Code` |
+| `country` | `Country/Region` | `Billing Country` |
+
+## Map helper (`cleaner.export_map`)
+```bash
+python -m cleaner.export_map <run_folder> --target hubspot|salesforce [--records contacts|companies] --out my_map.json
+```
+It writes one entry for every data column: a CRM header where the whole column name is in a short fixed list, otherwise `null` (left out). If two columns match one header, neither gets it. Consent/suppression columns get `""`: replace it with a header or `null`, or the export refuses. It never overwrites a file and never applies it. Open the file, check it, then pass it with `--map`.
 
 ## Verification status (checked 2026-12-29)
 

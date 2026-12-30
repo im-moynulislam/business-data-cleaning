@@ -52,23 +52,21 @@ def test_c04_derive_split_names(tmp_path):
 
 
 def test_c10_company_without_ending_joins_only_unique_full_form():
-    # Unique legal ending: "Acme" joins "Acme Inc".
-    assert consolidate({1: "Acme Inc", 2: "Acme Inc", 3: "Acme"}) == {3: "Acme Inc"}
+    # TASK 24: a name is never given a legal ending it did not have.
+    assert consolidate({1: "Acme Inc", 2: "Acme Inc", 3: "Acme"}) == {}
     # Two legal endings: "Acme" is left alone.
     assert consolidate({1: "Acme Inc", 2: "Acme Ltd", 3: "Acme"}) == {}
     # Subsidiaries / extra words stay apart.
     rows = {1: "Acme Inc", 2: "Acme", 3: "Acme Holdings Inc", 4: "Acme UK Ltd"}
-    assert consolidate(rows) == {2: "Acme Inc"}
+    assert consolidate(rows) == {}
 
 
 def test_c10_company_without_ending_logged_in_changes(tmp_path):
     settings = {"columns": {"id": {}, "company": {"company": True, "company_group": True}}}
     rows = [["1", "Acme Inc"], ["2", "Acme Inc"], ["3", "Acme"]]
     r = _run(tmp_path, ["id", "company"], rows, settings)
-    assert list(r["cleaned"]["company"]) == ["Acme Inc", "Acme Inc", "Acme Inc"]
-    assert len(r["changes"]) == 1
-    assert r["changes"]["old_value"].iloc[0] == "Acme"
-    assert r["changes"]["new_value"].iloc[0] == "Acme Inc"
+    assert list(r["cleaned"]["company"]) == ["Acme Inc", "Acme Inc", "Acme"]  # TASK 24: left as written
+    assert len(r["changes"]) == 0
 
 
 def test_huge_csv_cell_raises_plain_cleaner_error(tmp_path):
