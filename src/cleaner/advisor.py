@@ -13,9 +13,9 @@ import re
 import sys
 
 from cleaner.client_report import _count_categories, _find_one, _read_csv, _safe_int
+from cleaner.consent_terms import is_consent_column as _is_consent_col
 from cleaner.constants import REASON, REVIEW
 from cleaner.errors import CleanerError
-from cleaner.exports import CONSENT_TERMS
 from cleaner.io.readers import read_table
 from cleaner.merge_review import OUTPUT_NAME as MERGE_REVIEW_NAME
 from cleaner.profile import profile_table
@@ -30,10 +30,6 @@ ROLE_GROUPS = (
     ("date", ("date",)), ("country", ("country",)),
     ("name", ("person name",)), ("company", ("company",)),
 )
-
-
-def _is_consent_col(name):
-    return any(term in re.sub(r"[\W_]+", "_", str(name).casefold()) for term in CONSENT_TERMS)
 
 
 def _has_leading_zeros(series):

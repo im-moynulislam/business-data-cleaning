@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from cleaner.consent_terms import is_consent_column as _is_consent_col
 from cleaner.errors import CleanerError
 
 DEFAULT_MAPS = {
@@ -44,11 +45,6 @@ COMPANY_MAPS = {
 }
 RECORD_TYPES = ("contacts", "companies")
 WARN_SKIPPED_SHARE = 0.20
-# Same consent/suppression terms used by cleaner.checks.merge.
-CONSENT_TERMS = (
-    "unsub", "opt_out", "optout", "opted_out", "optedout", "opted_in", "optedin", "do_not", "donot",
-    "no_contact", "dnc", "bounce", "opt_in", "optin", "consent", "subscribed",
-)
 SAFE_NUM_OR_PHONE = re.compile(r"[+-](?:\d+(?:[.,]\d+)?|\s*\d[\d\s().\-]*(?:;ext=\d+)?)\Z")
 # Lower these constants in tests to verify splitting without creating huge files.
 HUBSPOT_MAX_ROWS = 1_048_575  # data rows; the header is one more line
@@ -63,12 +59,6 @@ def _find_cleaned(folder):
             f"Expected exactly 1 file matching '*_cleaned.csv' in '{folder}', found {len(matches)}."
         )
     return matches[0]
-
-
-def _is_consent_col(name):
-    """Return True if a column name looks like unsubscribe/opt-out/dnc/bounce/consent."""
-    norm = re.sub(r"[\W_]+", "_", str(name).casefold())
-    return any(term in norm for term in CONSENT_TERMS)
 
 
 def _safe_cell(value):
