@@ -7,6 +7,8 @@ import pandas as pd
 
 from cleaner.checks.fuzzy import similar_groups
 from cleaner.checks.validate import comparison_key
+from cleaner.consent_terms import (BLOCKED, CONSENTED, NOT_BLOCKED, REFUSED, column_kind,
+                                   value_key)
 from cleaner.rules.changes import merge_changes
 from cleaner.rules.column_rules import header_words
 from cleaner.rules.email_kinds import is_role
@@ -16,12 +18,6 @@ from cleaner.rules.unicode import words_only
 MERGED_FROM = "_merged_from"
 OTHER_EMAILS = "other_emails"
 TITLES = {"mr", "mrs", "ms", "miss", "dr", "prof", "sir", "md", "mx"}
-BLOCK_TERMS = ("unsub", "opt_out", "optout", "opted_out", "optedout", "do_not", "donot", "no_contact", "dnc", "bounce")
-CONSENT_TERMS = ("opt_in", "optin", "opted_in", "optedin", "consent", "subscribed")
-BLOCKED = {"yes", "y", "true", "1", "x", "unsubscribed", "opted out", "do not contact", "bounced"}
-NOT_BLOCKED = {"no", "n", "false", "0"}
-REFUSED = {"no", "n", "false", "0", "unsubscribed", "opted out"}
-CONSENTED = {"yes", "y", "true", "1", "x", "subscribed", "opted in"}
 PHONE_COL_RE = re.compile(r"(^|_)(phone|mobile|tel|telephone|whatsapp|cell|phone_number|contact_number)($|_)", re.I)
 COMPANY_COL_RE = re.compile(r"(^|_)(company|org|organization|organisation|employer|business|firm|account_name|company_name)($|_)", re.I)
 EMAIL_COL_RE = re.compile(r"(^|_)(e?mail|work_email|contact_email|email_address)($|_)", re.I)
@@ -124,23 +120,22 @@ def _norm(text):
 
 
 def _merge_wins_mode(column, settings):
-    """Return 'yes', 'no' or 'off' for a column (explicit setting or name default)."""
+    """Return 'yes', 'no' or 'off' for a column (explicit setting or name default).
+    A name like "no consent" gives 'ask': no value wins, rows that differ go to review."""
     spec = settings.get("columns", {}).get(column, {})
     if spec.get("merge_wins") is not None:
         return spec["merge_wins"]
-    names = [re.sub(r"[\W_]+", "_", str(n).casefold()) for n in (column, *spec.get("aliases", []))]
-    if any(term in name for name in names for term in BLOCK_TERMS):
-        return "yes"
-    if any(term in name for name in names for term in CONSENT_TERMS):
-        return "no"
-    return "off"
+    kinds = {column_kind(name) for name in (column, *spec.get("aliases", []))}
+    return "yes" if "block" in kinds else "ask" if "unsure" in kinds else "no" if "consent" in kinds else "off"
 
 
 def _classify_flag(value, mode):
     """Return 'win', 'lose', 'empty' or 'unclear' for a value in a merge_wins column."""
-    cleaned = value.strip().casefold()
+    cleaned = value_key(value)
     if cleaned == "":
         return "empty"
+    if mode == "ask":
+        return "unclear"
     if mode == "yes":
         return "win" if cleaned in BLOCKED else "lose" if cleaned in NOT_BLOCKED else "unclear"
     return "win" if cleaned in REFUSED else "lose" if cleaned in CONSENTED else "unclear"
@@ -209,7 +204,13 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
             for column in data_columns:
                 mode = win_modes[column]
                 mine = data[column][order[survivor]]
-                if mode != "off":
+                if mode == "ask":  # direction unknown: show every difference, pick no winner
+                    said = {value_key(data[column][order[r]]): data[column][order[r]] for r in rows}
+                    said.pop("", None)
+                    if len(said) > 1:
+                        shown = " vs ".join(f"'{v}'" for v in said.values())
+                        unclear.append(f"{column}: {shown} (check what this column means)")
+                elif mode != "off":
                     mine_kind = _classify_flag(mine, mode)
                     if mine_kind == "unclear":
                         unclear.append(f"{column}: unclear value '{mine}' (row {survivor})")
