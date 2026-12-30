@@ -186,7 +186,7 @@ def main(argv=None):
     except ValueError as exc:  # a damaged or re-saved run file; no file content is shown
         print(f"Error: could not read a run file ({type(exc).__name__}).", file=sys.stderr)
         return 1
-    print(f"Wrote {out_path}")
+    print(f"Wrote {out_path.resolve()}")
     return 0
 
 

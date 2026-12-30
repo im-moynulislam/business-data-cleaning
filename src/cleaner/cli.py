@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from pathlib import Path
 
 from cleaner.columns import detect_type
 from cleaner.errors import CleanerError
@@ -40,14 +41,16 @@ def main():
             options["delimiter"] = args.delimiter
         if args.encoding:
             options["encoding"] = args.encoding
-        df = read_and_stack([args.input_file] + args.also, args.sheet, options)
+        files = [args.input_file] + args.also
         if args.profile:
-            from cleaner.profile import write_profile
+            from cleaner.profile import read_for_profile, write_profile
+            df = read_for_profile(files, args.sheet, options)
             folder = write_profile(df, args.input_file, args.output_folder)
             for note in df.attrs.get("notes", []):
                 print(f"Note: {note}")
-            print(f"Profile report and suggested settings saved in: {folder}")
+            print(f"Profile report and suggested settings saved in: {Path(folder).resolve()}")
             return
+        df = read_and_stack(files, args.sheet, options)
         if not args.client:
             label = args.type or detect_type(df.columns)
             settings = BUILT_IN[label]
@@ -68,4 +71,4 @@ def main():
         if key == "Notes":
             continue
         print(f"{key:>26}: {value}")
-    print(f"\nReports saved in: {result['folder']}")
+    print(f"\nReports saved in: {Path(result['folder']).resolve()}")

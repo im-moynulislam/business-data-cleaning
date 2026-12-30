@@ -63,6 +63,19 @@ def _no_values(text):
     return text
 
 
+def _print_files(run_folder, merge_path, merge_count, export_paths, skipped_path, report_path):
+    """Say what each file is and where it is (full paths, no client values)."""
+    review = next(p for p in run_folder.glob("*_review.csv") if p.name != "merge_review.csv")
+    print("\nYour files (do not save over the CSV files in Excel):")
+    print(f"  Run folder: {run_folder.resolve()}")
+    print(f"  Rows to review: {review.resolve()}")
+    print(f"  Merges to check: {Path(merge_path).resolve() if merge_count else 'no merges, nothing to check'}")
+    for path in export_paths:
+        print(f"  CRM import file: {Path(path).resolve()}")
+    print(f"  Rows left out of the import: {Path(skipped_path).resolve()}")
+    print(f"  Client report: {Path(report_path).resolve()}")
+
+
 def run_crm_job(job_folder, client_name, target, map_file=None, filename=None, records="contacts"):
     """Run every step; a step that raises is named as FAILED."""
     step = ["verify_inputs"]
@@ -110,7 +123,7 @@ def _run_steps(step, job_folder, client_name, target, map_file, filename, record
     print("check_run: OK (0 problems)")
 
     step[0] = "merge_review"
-    _, group_count, row_count = build_merge_review(run_folder)
+    merge_path, group_count, row_count = build_merge_review(run_folder)
     print(f"merge_review: OK (groups={group_count}, rows={row_count})")
 
     step[0] = "merge_map"
@@ -135,9 +148,10 @@ def _run_steps(step, job_folder, client_name, target, map_file, filename, record
     print(f"export: OK (exported={exp['exported']}, skipped={exp['skipped']})")
 
     step[0] = "client_report"
-    build_client_report(run_folder, client_name=client_name)
+    report_path = build_client_report(run_folder, client_name=client_name)
     print("client_report: OK (1 file)")
     write_marker(job_dir, run_folder, target)
+    _print_files(run_folder, merge_path, group_count, exp["export_paths"], exp["skipped_path"], report_path)
     return 0
 
 
@@ -156,6 +170,7 @@ def main(argv=None):
     try:
         if args.approve:
             approve_job(args.job_folder)
+            print(f"Files to send are in: {Path(args.job_folder).expanduser().resolve() / 'deliver'}")
             return 0
         if not args.client or not args.target:
             parser.error("--client and --target are required unless using --approve.")

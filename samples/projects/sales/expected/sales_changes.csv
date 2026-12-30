@@ -1034,7 +1034,6 @@
 255,ORD-100143,phone,8801547508189,01547508189,phone number written as 01XXXXXXXXX,Review file
 255,ORD-100143,delivered_date,20250112,2025-01-12,date written as YYYY-MM-DD,Review file
 256,ORD-100144,order_date,11/01/2025 23:52:00,2025-01-11 23:52:00,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
-256,ORD-100144,category,Home Décor,Home Decor,changed to the usual spelling: Home Décor -> Home Decor,Cleaned file
 257,#100144,order_id,#100144,ORD-100144,ID written in the usual form,Cleaned file
 257,#100144,phone,01891-274081,01891274081,phone number written as 01XXXXXXXXX,Cleaned file
 257,#100144,shipping_fee,৳0,0,removed commas / currency symbol,Cleaned file
@@ -1208,7 +1207,6 @@
 298,ORD-100168,channel,facebook,Facebook,replaced using client's rule: facebook -> Facebook,Cleaned file
 298,ORD-100168,phone,01530438105.0,01530438105,phone number written as 01XXXXXXXXX,Cleaned file
 298,ORD-100168,coupon_code,NULL,,null-like value set to blank,Cleaned file
-298,ORD-100168,category,Home Décor,Home Decor,changed to the usual spelling: Home Décor -> Home Decor,Cleaned file
 299,ORD-100168,coupon_code,n/a,,null-like value set to blank,Cleaned file
 299,ORD-100168,courier, Steadfast,Steadfast,trimmed spaces,Cleaned file
 300,ORD-100168,phone,015 3043 8105,01530438105,phone number written as 01XXXXXXXXX,Cleaned file
@@ -1238,7 +1236,6 @@
 305,ORD-100171,discount,nil,0,empty value replaced by the default (0),Review file
 305,ORD-100171,line_total,2.11k,2110,1.5k written as 1500,Review file
 305,ORD-100171,payment_method,CASH ON DELIVERY,COD,replaced using client's rule: Cash on Delivery -> COD,Review file
-305,ORD-100171,category,Home Décor,Home Decor,changed to the usual spelling: Home Décor -> Home Decor,Review file
 305,ORD-100171,email,mahbub.parvez309@yahoo.con,mahbub.parvez309@yahoo.com,email domain corrected: yahoo.con -> yahoo.com,Review file
 306,ORD-100171,order_date,2025/01/13,2025-01-13,date written as YYYY-MM-DD HH:MM:SS,Review file
 306,ORD-100171,order_status,Delivered ,Delivered,trimmed spaces,Review file
@@ -1449,7 +1446,6 @@
 356,ORD-100202,order_date,20250116,2025-01-16,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
 356,ORD-100202,product_sku,SKU0062,SKU-0062,ID written in the usual form,Cleaned file
 356,ORD-100202,line_total,"BDT 2,050",2050,removed commas / currency symbol,Cleaned file
-356,ORD-100202,category,Home Décor,Home Decor,changed to the usual spelling: Home Décor -> Home Decor,Cleaned file
 357,ORD-100203,order_date,01-16-2025 07:31:31 PM,2025-01-16 19:31:31,date written as YYYY-MM-DD HH:MM:SS,Cleaned file
 357,ORD-100203,email,n/a,,null-like value set to blank,Cleaned file
 357,ORD-100203,city,KHULNA,Khulna,replaced using client's rule: khulna -> Khulna,Cleaned file

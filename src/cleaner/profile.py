@@ -10,6 +10,8 @@ from datetime import date
 import pandas as pd
 
 from cleaner.constants import DEFAULT_NULL_WORDS, EMAIL_PATTERN
+from cleaner.errors import CleanerError
+from cleaner.io.merge import read_and_stack
 from cleaner.io.readers import GARBLED, normalize_header
 from cleaner.io.writers import new_run_folder, write_excel_report
 from cleaner.profile_safety import (canonical_advice, is_address_part, is_bd_international, is_company_column,
@@ -318,6 +320,25 @@ def profile_column(name, series, total_rows):
         spec["missing"] = "flag"
     info["spec"] = spec
     return info
+
+
+def read_for_profile(paths, sheet, options):
+    """Read the file(s) for --profile. When the first line cannot be the header, try "auto".
+    Notes about skipped title lines keep the line numbers only, never the contents."""
+    try:
+        df = read_and_stack(paths, sheet, options)
+    except CleanerError as first_error:
+        if options.get("header_row"):  # the person chose the header row: do not change it
+            raise
+        try:
+            df = read_and_stack(paths, sheet, {**options, "header_row": "auto"})
+        except CleanerError:
+            raise first_error
+        if not any("above the header" in note for note in df.attrs.get("notes", [])):
+            raise first_error
+    df.attrs["notes"] = [note.split("):")[0] + ")." if note.startswith("Skipped ") and "above the header" in note
+                         else note for note in df.attrs.get("notes", [])]
+    return df
 
 
 def profile_table(df):

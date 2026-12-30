@@ -182,6 +182,7 @@ def main(argv=None):
               file=sys.stderr)
         return 1
 
+    out_path = out_path.resolve()  # a full path is easy to find
     if group_count == 0:
         print(f"No merges found. Wrote header only (0 groups, 0 rows) to: {out_path}")
     else:
