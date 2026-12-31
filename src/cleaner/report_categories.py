@@ -89,6 +89,14 @@ def is_email_column(column):
     return bool(words) and (words[-1] in EMAIL_WORDS or words[-2:] in (["e", "mail"],))
 
 
+def shown_names(columns):
+    """{column: name that is safe to show}. A file without a header row has client values where the
+    names should be; then only positions are shown."""
+    names = [str(c) for c in columns if not str(c).startswith("_")]
+    headerless = any(re.search(r"[^@\s]+@[^@\s]+\.[^@\s]+", n) or len(re.sub(r"\D", "", n)) >= 7 for n in names)
+    return {n: f"column {i}" if headerless else n for i, n in enumerate(names, 1)}
+
+
 def categorise_text(raw):
     """Map an action or reason string to a fixed privacy-safe category or 'other'."""
     text = str(raw or "").strip()

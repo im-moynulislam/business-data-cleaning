@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 from cleaner.constants import EMAIL_PATTERN, FLAGS, REASON, REVIEW
 from cleaner.errors import CleanerError
-from cleaner.report_categories import MERGED_INTO_RE, categorise_text, is_email_column
+from cleaner.report_categories import MERGED_INTO_RE, categorise_text, is_email_column, shown_names
 
 CSV_ENCODING = "utf-8-sig"
 MANY_REASONS = ("One row can have more than one reason, so the counts can add up to more than "
@@ -156,11 +156,14 @@ def build_client_report(run_folder, client_name=None, report_date=None):
     fallback_name = summary.iloc[0].get("Client", "") if not summary.empty else ""
     merged = sum(1 for v in errors[REASON] if MERGED_INTO_RE.search(str(v))) if REASON in errors.columns else 0
     col_counts = Counter(str(v).strip() for v in changes["column"] if str(v).strip()) if "column" in changes.columns else Counter()
+    names = shown_names(cleaned.columns)
+    headerless = any(shown != name for name, shown in names.items())
     stats = {
         "client_name": (client_name or fallback_name or "Client").strip(),
         "report_date": report_date or date.today().isoformat(),
         "rows_read": rows_read, "cleaned": len(cleaned), "review": len(review), "rejected": len(errors), "merged": merged,
-        "by_column": sorted(col_counts.items(), key=lambda x: (-x[1], x[0])),
+        "by_column": sorted(((names.get(c, "another column" if headerless else c), n)
+                             for c, n in col_counts.items()), key=lambda x: (-x[1], x[0])),
         "by_action": _count_categories(changes["action"]) if "action" in changes.columns else [],
         "review_reasons": _count_categories(review[REVIEW], split_semi=True) if REVIEW in review.columns else [],
         "error_reasons": _count_categories(errors[REASON], split_semi=True) if REASON in errors.columns else [],

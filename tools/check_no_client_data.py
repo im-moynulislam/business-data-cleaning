@@ -15,12 +15,13 @@ import sys
 DATA_EXTENSIONS = frozenset({
     ".csv", ".tsv", ".xlsx", ".xlsm", ".xls", ".xlsb", ".ods",
     ".json", ".jsonl", ".ndjson", ".db", ".sqlite", ".sqlite3",
-    ".zip", ".pdf",
+    ".zip", ".pdf", ".txt", ".tab",
 })
 
-# Explicit repository configuration files that are allowed even if they match DATA_EXTENSIONS.
-# Currently none outside samples/, tests/, and clients/example_*.json.
-ALLOWED_CONFIG_FILES = frozenset()
+# The project's own files that are allowed even though they match DATA_EXTENSIONS
+# (besides samples/, tests/, and clients/example_*.json).
+ALLOWED_CONFIG_FILES = frozenset({"requirements.txt", "requirements-dev.txt", "START_HERE.txt",
+                                  "clients/README.txt"})
 
 
 def is_allowed(path_text):

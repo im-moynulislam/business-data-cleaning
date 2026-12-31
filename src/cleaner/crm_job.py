@@ -12,7 +12,7 @@ from pathlib import Path
 from cleaner.check_run import check_run
 from cleaner.checks.merge import permission_columns
 from cleaner.client_report import build_client_report
-from cleaner.crm_delivery import approve_job, clear_marker, write_marker
+from cleaner.crm_delivery import approve_job, clear_delivery, clear_marker, warn_other_name, write_marker
 from cleaner.errors import CleanerError
 from cleaner.export_salesforce import disputed_columns, print_salesforce
 from cleaner.exports import (DEFAULT_MAPS, RECORD_TYPES, check_country, export_run, map_command,
@@ -21,7 +21,7 @@ from cleaner.jobs import _load_job, check_job
 from cleaner.merge_map import build_merge_map
 from cleaner.merge_review import build_merge_review
 from cleaner.pipeline import clean_file
-from cleaner.settings.load import load_client
+from cleaner.settings.load import load_client, safe_client_name
 
 CSV_ENCODING = "utf-8-sig"
 # Error texts after these words can list cells of the input (a file without a header row).
@@ -91,12 +91,12 @@ def run_crm_job(job_folder, client_name, target, map_file=None, filename=None, r
 
 def _run_steps(step, job_folder, client_name, target, map_file, filename, records, country):
     """Execute verify -> clean -> check -> merge_review -> export -> client_report."""
+    job_dir, job = _load_job(job_folder)
+    clear_marker(job_dir)  # an unfinished run must never be approvable
+    clear_delivery(job_dir)  # nor may the files of an earlier run be sent in its place
     if target not in DEFAULT_MAPS:
         raise CleanerError(f"Unknown target '{target}'. Choose 'hubspot' or 'salesforce'.")
     check_country(target, country)
-    job_dir, job = _load_job(job_folder)
-
-    clear_marker(job_dir)  # an unfinished run must never be approvable
     problems = check_job(job_dir)
     if problems:
         print(f"verify_inputs: FAILED ({len(problems)} problem(s))")
@@ -112,7 +112,9 @@ def _run_steps(step, job_folder, client_name, target, map_file, filename, record
     step[0] = "clean_file"
     settings = load_client(client_name)
     custom_map = _load_custom_map(map_file)
-    result = clean_file(input_file, settings, client_name, output_folder=job_dir / "output")
+    warn_other_name(job, client_name)
+    label = safe_client_name(job["client"])  # file names and the report carry the job's own client
+    result = clean_file(input_file, settings, label, output_folder=job_dir / "output")
     run_folder = Path(result["folder"])
     c_n = len(result.get("cleaned", ()))
     r_n = len(result.get("review", ()))
@@ -154,9 +156,9 @@ def _run_steps(step, job_folder, client_name, target, map_file, filename, record
     print(f"export: OK (exported={exp['exported']}, skipped={exp['skipped']})")
 
     step[0] = "client_report"
-    report_path = build_client_report(run_folder, client_name=client_name)
+    report_path = build_client_report(run_folder, client_name=label)
     print("client_report: OK (1 file)")
-    write_marker(job_dir, run_folder, target)
+    write_marker(job_dir, run_folder, target, client_name)
     _print_files(run_folder, merge_path, group_count, exp["export_paths"], exp["skipped_path"], report_path)
     return 0
 

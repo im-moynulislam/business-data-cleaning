@@ -15,3 +15,29 @@ deliver/
 *.db
 *.sqlite
 *.sqlite3
+
+# A client's file left anywhere in this folder must not go into Git.
+*.csv
+*.tsv
+*.tab
+*.txt
+*.xlsx
+*.xlsm
+*.xls
+*.xlsb
+*.ods
+*.json
+*.jsonl
+*.ndjson
+*.zip
+*.pdf
+profile.md
+# The project's own files of these kinds
+!/samples/**
+!/tests/**
+!/clients/example_*.json
+!/clients/README.txt
+!/requirements.txt
+!/requirements-dev.txt
+!/START_HERE.txt
+__pycache__/

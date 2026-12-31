@@ -14,7 +14,15 @@ Set-Location "C:\path\to\business-data-cleaning-main"
 $env:PYTHONPATH = "src"
 ```
 
-Confirm you have a client settings file in `clients\<name>.json` (for example, `clients\acme.json`).
+Type both lines again every time you open a new PowerShell window.
+
+Only the first time on a computer, install what RowMend needs (this needs the internet and can take a few minutes):
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+If you use Git in this folder, also run `git config core.hooksPath .githooks` once. It refuses commits that hold data files.
 
 ## 2. Create a private job folder
 
@@ -31,6 +39,8 @@ This creates a dated folder under `C:\Users\<You>\RowMendJobs\YYYY-MM-DD_acme\` 
 
 ## 3. Add the client's file (with integrity hash)
 
+The examples use the folder name `2026-12-29_acme`. **Yours has today's date**: use the path that step 2 printed.
+
 ```powershell
 python -m cleaner.jobs add "$HOME\RowMendJobs\2026-12-29_acme" "C:\path\to\client_leads.csv"
 ```
@@ -45,14 +55,24 @@ python -m cleaner.jobs check "$HOME\RowMendJobs\2026-12-29_acme"
 
 ### New kind of file? Get suggested settings first
 
+Every client needs a settings file, `clients\<name>.json`. If you already have one for this client, go to step 4.
+
 ```powershell
-python -m cleaner "C:\path\to\client_leads.csv" --profile
+python -m cleaner "$HOME\RowMendJobs\2026-12-29_acme\input\client_leads.csv" "$HOME\RowMendJobs\2026-12-29_acme\output" --profile
 ```
+
+The last part of the command matters: the report holds client values, so it must be saved inside the job folder (and is deleted with it). The screen shows the folder where it was saved.
 
 Read `profile.md`, especially **Please confirm**, before you use `suggested_settings.json`:
 - **Phone numbers with no clear country** get `"phone": true`. Only spaces, dashes, dots and brackets are removed; unclear values (extensions, two numbers) stay as written. Numbers are **not** checked, even though `"invalid": "flag"` is written there. Ask the client for the country, then use `"phone": "intl"` with `"default_country"`.
 - **A suggested `"default_country"`** comes from the state, province or postal code columns, never from the phone digits. The reason is shown. Confirm it with the client.
 - **Duplicate rules** from the profiler only send rows to review; nothing is merged.
+
+When you have checked the suggestions, copy the file to `clients\acme.json` (use the folder the screen showed). This replaces a file of the same name, so do it only for a new client:
+
+```powershell
+Copy-Item "<folder shown>\suggested_settings.json" clients\acme.json
+```
 
 ## 4. Run the whole CRM job
 
@@ -155,9 +175,12 @@ This copies only these files into `deliver\`:
 - `*_errors.csv`
 - `*_changes.csv`
 - `export_*.csv` (and `export_*_skipped.csv`)
+- `merge_map.csv` (row numbers only: which row was joined into which)
 - `client_report.html`
 
 It never copies `job.json`, the original input file, or `merge_review.csv`.
+
+`deliver\` is emptied every time you run step 4 or `--approve`. If either one fails, `deliver\` stays empty: send nothing until `--approve` says `deliver: OK`.
 
 ## 8. Send files to the client
 
@@ -179,7 +202,9 @@ Then delete it (you must type the folder name to confirm, or pass `--yes <folder
 python -m cleaner.jobs delete "$HOME\RowMendJobs\2026-12-29_acme"
 ```
 
-Note: normal deletion does not securely erase a disk; copies saved elsewhere are not touched.
+Before you delete, close Excel and any Explorer or PowerShell window that is open inside the job folder.
+
+Note: normal deletion does not securely erase a disk; copies saved elsewhere are not touched. Delete those by hand, for example the file the client sent you (in Downloads or your email) and any `_profile` folder under `output\` in the RowMend folder.
 
 ## Common errors and what to do
 
@@ -187,6 +212,10 @@ Note: normal deletion does not securely erase a disk; copies saved elsewhere are
 - **`verify_inputs: FAILED`**: A file in `input\` was missing or altered after `add`. Do not proceed; re-confirm the original file with the client and start a new job folder.
 - **`Expected 1 file in input/, found N`**: Pass `--file <filename>` to choose which input file to clean.
 - **`Approve refused: the export files hold no data row`**: There is nothing to import. Fix the export (see "If the export fails or warns") and run step 4 again.
+- **`Could not read --map file`**: Open the file in Notepad, choose **Save As**, set **Encoding** to **UTF-8** and save.
+- **`derive would replace the values of the column`**: The client's file already has that column. In `clients\<name>.json`, give the `derive` rule another column name or remove the rule.
+- **`A file was added to the job after the last run`**: Run step 4 again, then approve.
+- **`WARNING: this job was made for ...`**: The `--client` name differs from the job's client. Check that you used the right settings file before you send anything.
 - **`Consent/suppression column(s) are not mapped`**: Make a small map file, for example `{"unsubscribed": "Unsubscribed"}` (use `null` instead of the name only to leave it out on purpose), and run the job again with `--map map.json`. Make sure your CRM import actually honours that column.
 - **Check the client's columns for consent by hand, on every job.** RowMend knows unsubscribe and consent words in English, French, Spanish, German, Portuguese, Italian, Dutch and Bangla, but no word list is complete (abbreviations, typos and other languages are missed). Open the file, read every column name and the values in any yes/no column, and ask the client if unsure. For a missed column, set `"merge_wins": "yes"` (yes means do not contact) or `"no"` (no means no consent) in the settings, and put it in your map: the export does **not** stop for a column it does not recognise. For names such as `no consent` or `consent withdrawn` RowMend picks no winner and sends differing rows to review; set `merge_wins` once you know what the values mean.
 - **`check_run: FAILED`**: Stop immediately and deliver nothing. Inspect the run folder using `python -m cleaner.check_run <input_file> <run_folder> --client <name>` to see the mismatch before fixing settings or reporting a bug.

@@ -74,7 +74,8 @@ def apply_reference(cleaned, original, changes, settings, ref):
     for _, line in ref.iterrows():
         k = line[key_column].casefold()
         if k and k in listed:
-            raise CleanerError(f"The reference file lists '{line[key_column]}' more than once.")
+            raise CleanerError(f"The reference file lists a value of its column '{key_column}' more than once "
+                               f"(second time on data row {len(listed) + 1}).")
         listed[k] = line
     by_name = defaultdict(set)
     name_column = rule.get("fill_key_from")

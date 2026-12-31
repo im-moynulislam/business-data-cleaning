@@ -8,6 +8,7 @@ import pandas as pd
 from cleaner.errors import CleanerError
 from cleaner.jobs import _load_job, _sha256
 from cleaner.merge_review import OUTPUT_NAME
+from cleaner.settings.load import safe_client_name
 
 MARKER = "last_run.json"
 PATTERNS = ("*_cleaned.csv", "*_review.csv", "*_errors.csv", "*_changes.csv",
@@ -24,10 +25,28 @@ def clear_marker(job_dir):
     (job_dir / "output" / MARKER).unlink(missing_ok=True)
 
 
-def write_marker(job_dir, run_dir, target):
+def clear_delivery(job_dir):
+    """Empty deliver/ of run files, so that an earlier delivery can never be sent by mistake."""
+    try:
+        for old in _deliverables(job_dir / "deliver"):
+            old.unlink()
+    except OSError as exc:
+        raise CleanerError("deliver/ holds files of an earlier delivery that could not be removed. Send nothing "
+                           "from it. Close Excel and any program using these files, then try again.") from exc
+
+
+def warn_other_name(job, settings_name):
+    """The job belongs to one client: say so loudly when another client's settings were used."""
+    if settings_name and safe_client_name(job["client"]) != safe_client_name(settings_name):
+        print(f"WARNING: this job was made for '{job['client']}' but the settings used are "
+              f"'{settings_name}'. Check that these are the right settings before you send anything.")
+
+
+def write_marker(job_dir, run_dir, target, settings_name=None):
     """Remember which run passed every step, and the fingerprint of each file."""
     data = {"run": Path(run_dir).resolve().relative_to(job_dir.resolve()).as_posix(), "target": target,
-            "files": {p.name: _sha256(p) for p in _deliverables(Path(run_dir))}}
+            "files": {p.name: _sha256(p) for p in _deliverables(Path(run_dir))},
+            "inputs": _load_job(job_dir)[1]["files"], "settings": settings_name}
     (job_dir / "output" / MARKER).write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
@@ -67,11 +86,15 @@ def _has_data_row(path):
 
 def approve_job(job_folder):
     """Fill deliver/ from the last successful run; never copies job.json or input files."""
-    job_dir, _ = _load_job(job_folder)
+    job_dir, job = _load_job(job_folder)
+    clear_delivery(job_dir)  # whatever happens next, no earlier delivery stays behind
     try:
         data = json.loads((job_dir / "output" / MARKER).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise CleanerError("The last run did not finish successfully. Run the job first.") from exc
+    if data.get("inputs") != job["files"]:
+        raise CleanerError("A file was added to the job after the last run. Run the job again.")
+    warn_other_name(job, data.get("settings"))
     run_dir = job_dir / data["run"]
     sources = [run_dir / name for name in data["files"]]
     if any(not p.is_file() or _sha256(p) != data["files"][p.name] for p in sources):
@@ -85,8 +108,6 @@ def approve_job(job_folder):
     deliver_dir = job_dir / "deliver"
     deliver_dir.mkdir(exist_ok=True)
     try:
-        for old in _deliverables(deliver_dir):  # never mix with files of an earlier run
-            old.unlink()
         for source in sources:
             shutil.copy2(source, deliver_dir / source.name)
     except OSError as exc:  # usually a file that is open in Excel: leave no half delivery behind

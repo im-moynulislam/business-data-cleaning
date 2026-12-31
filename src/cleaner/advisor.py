@@ -19,7 +19,7 @@ from cleaner.errors import CleanerError
 from cleaner.io.readers import read_table
 from cleaner.merge_review import OUTPUT_NAME as MERGE_REVIEW_NAME
 from cleaner.profile import profile_table
-from cleaner.report_categories import MERGED_INTO_RE
+from cleaner.report_categories import MERGED_INTO_RE, shown_names
 from cleaner.rules.dates import NUMERIC_DATE, detect_date_order, split_time
 from cleaner.rules.numbers import BANGLA_DIGITS
 
@@ -60,28 +60,34 @@ def _advise_dataframe(df):
 
     prof = profile_table(df)
     cols = prof["columns"]
+    names = shown_names(df.columns)  # never show cells that sit where the column names should be
+    show = lambda column: names.get(str(column), str(column))
     items = []
+    if any(show(column) != str(column) for column in df.columns if not str(column).startswith("_")):
+        items.append((0, "The first row looks like data, not column names.",
+                      "Without column names nothing can be matched to the right field, and names are not shown here.",
+                      "Ask the client for a file with a header row."))
 
     if rows > ROW_LIMIT:
         items.append((1, f"Large file: {rows:,} rows (over {ROW_LIMIT:,}).",
                       "Standard quote limits are 100,000 rows and large runs use more time and memory.",
                       "Confirm scope/pricing with the client before running."))
-    consent_cols = [c["column"] for c in cols if _is_consent_col(c["column"])]
+    consent_cols = [show(c["column"]) for c in cols if _is_consent_col(c["column"])]
     if consent_cols:
         items.append((2, f"Consent/suppression column(s) looks like: {', '.join(consent_cols)}.",
                       "Opt-out and bounce protection must never be lost during merges or exports.",
                       "Keep them mapped and verify merge consent rules in the client settings."))
-    garbled_cols = [c["column"] for c in cols if c.get("garbled")]
+    garbled_cols = [show(c["column"]) for c in cols if c.get("garbled")]
     if garbled_cols:
         items.append((3, f"Garbled text looks like wrong encoding in: {', '.join(garbled_cols)}.",
                       "Bad encoding breaks names, cities, and duplicate matching.",
                       'Try setting "read": {"fix_mojibake": true} in client settings.'))
-    mixed_cols = [c["column"] for c in cols if c["kind"] == "date" and _has_mixed_dates(df[c["column"]])]
+    mixed_cols = [show(c["column"]) for c in cols if c["kind"] == "date" and _has_mixed_dates(df[c["column"]])]
     if mixed_cols:
         items.append((4, f"Mixed day/month date order looks like an issue in: {', '.join(mixed_cols)}.",
                       "Values like 03/04/2025 can be interpreted two different ways.",
                       "Ask the client which date order is standard before finalizing settings."))
-    zero_cols = [c["column"] for c in cols if c["kind"] != "empty" and _has_leading_zeros(df[c["column"]])]
+    zero_cols = [show(c["column"]) for c in cols if c["kind"] != "empty" and _has_leading_zeros(df[c["column"]])]
     if zero_cols:
         items.append((5, f"Leading zeros look present in: {', '.join(zero_cols)}.",
                       "Postal codes, phones, or IDs lose leading zeros if treated as numbers.",
@@ -92,7 +98,7 @@ def _advise_dataframe(df):
                       "Confirm this is not a partial export before running a full job."))
 
     found = [f"{label}: {', '.join(ns)}" for label, kinds in ROLE_GROUPS
-             if (ns := [c["column"] for c in cols if c["kind"] in kinds])]
+             if (ns := [show(c["column"]) for c in cols if c["kind"] in kinds])]
     if found:
         items.append((7, "Detected column roles — " + "; ".join(found) + ".",
                       "Column roles are guessed from headers and patterns.",

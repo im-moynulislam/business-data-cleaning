@@ -3,6 +3,7 @@
 import re
 from datetime import date
 
+from cleaner.errors import CleanerError
 from cleaner.rules.bd_places import NAMES
 from cleaner.rules.names import split_person_name
 
@@ -57,6 +58,17 @@ def derive_columns(df, rules, notes=None):
     """Add the columns of the derive rules to df (a copy is returned).
     A rule whose source column is not in the file is skipped, and a note says so."""
     df = df.copy()
+    in_file = set(df.columns)
+
+    def put(name, values):
+        """A derived column may fill empty cells, but never replaces a value from the file."""
+        values = list(values)
+        if name in in_file and any(old.strip() and old != new for old, new in zip(df[name], values)):
+            raise CleanerError(f"derive would replace the values of the column '{name}', which the file already "
+                               "has. Nothing was saved. In the client settings, give the derived column a new "
+                               "name (or remove that derive rule).")
+        df[name] = values
+
     for rule in rules:
         kind, source = rule["type"], rule.get("from")
         needed = source if isinstance(source, list) else [source]
@@ -67,25 +79,25 @@ def derive_columns(df, rules, notes=None):
             continue
         if kind == "split":
             part, sep = int(rule.get("part", 1)), rule.get("separator", " ")
-            df[rule["column"]] = df[source].map(lambda text, part=part, sep=sep: _pick_split(text, part, sep))
+            put(rule["column"], df[source].map(lambda text, part=part, sep=sep: _pick_split(text, part, sep)))
         elif kind == "extract":
             pattern, group = re.compile(rule["pattern"]), int(rule.get("group", 0))
 
             def grab(text):
                 found = pattern.search(text)
                 return (found.group(group) or "") if found else ""
-            df[rule["column"]] = df[source].map(grab)
+            put(rule["column"], df[source].map(grab))
         elif kind == "concat":
             sep = rule.get("separator", " ")
-            df[rule["column"]] = [sep.join(v for v in values if v.strip())
-                                  for values in zip(*(df[c] for c in source))]
+            put(rule["column"], [sep.join(v for v in values if v.strip())
+                                 for values in zip(*(df[c] for c in source))])
         elif kind == "bd_location":
             places = df[source].map(find_place)
-            df[rule.get("district", "district")] = [p[0] for p in places]
-            df[rule.get("division", "division")] = [p[1] for p in places]
+            put(rule.get("district", "district"), [p[0] for p in places])
+            put(rule.get("division", "division"), [p[1] for p in places])
         elif kind == "date_parts":
             for part in rule["parts"]:
-                df[f"{source}_{part}"] = df[source].map(lambda text, part=part: date_part(text, part))
+                put(f"{source}_{part}", df[source].map(lambda text, part=part: date_part(text, part)))
     return df
 
 
