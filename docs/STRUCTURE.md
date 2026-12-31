@@ -37,6 +37,7 @@ src/cleaner/
   check_run.py          proves a finished run lost and invented nothing
   merge_review.py       side-by-side sheet for checking every merge by hand
   exports.py            import files for HubSpot and Salesforce (see EXPORTS.md)
+  export_salesforce.py  Salesforce only: TRUE/FALSE checkboxes, state without country, --country
   export_map.py         suggests a column map for the export (see EXPORTS.md)
   consent_terms.py      unsubscribe and consent words in 8 languages, used by merge, export and advisor
   jobs.py               one private folder per client job

@@ -3,7 +3,7 @@
 Create import-ready CSV files (plain UTF-8 without BOM) from a completed RowMend run folder's `*_cleaned.csv` file only. Rows from `*_review.csv` and `*_errors.csv` are never included.
 
 ```bash
-python -m cleaner.exports <run_folder> --target hubspot|salesforce [--records contacts|companies] [--map my_map.json]
+python -m cleaner.exports <run_folder> --target hubspot|salesforce [--records contacts|companies] [--map my_map.json] [--country "Canada"]
 ```
 
 Output files written inside `<run_folder>`:
@@ -29,6 +29,25 @@ The default is `--records contacts`. Use `companies` for lists of businesses wit
 | `state` | `State/Region` | `Billing State/Province` |
 | `postal_code` | `Postal code` | `Billing Zip/Postal Code` |
 | `country` | `Country/Region` | `Billing Country` |
+
+## Salesforce only
+Use `--target salesforce` for Salesforce. In a HubSpot file the Salesforce wizard shows columns as Unmapped. Import `contacts` as Contacts and `companies` as Accounts. HubSpot files are not changed by any rule below.
+
+### Opt-out checkboxes (`Email Opt Out`, `Do Not Call`)
+A column mapped to one of these two headers is written as `TRUE` (do not contact) or `FALSE`. The words are those in `consent_terms.py`. The **column name** gives the direction, and the screen says which was used:
+
+| Column | Value | Written |
+|---|---|---|
+| block column (`unsubscribed`, `désabonné`, `do_not_call`) | yes / no | `TRUE` / `FALSE` |
+| consent column (`subscribed`, `opt_in`) | yes / no | `FALSE` / `TRUE` |
+
+- An unclear value is never written as `FALSE`: the row goes to the skipped file.
+- An empty value stays empty, and the rows are counted. **Salesforce may treat an empty checkbox as unchecked (not opted out).** Ask the client about these rows before importing.
+- If the name does not show the direction (unknown, or such as `no consent`), the export stops. In the client settings, put the file's header under `"aliases"` of a column named `do_not_contact` or `subscribed`, then clean again.
+- A CRM job also stops when `merge_wins` in the settings says the opposite of the column name. The `exports` command does not read settings, so it goes by the name only.
+
+### State and country
+Salesforce can refuse a state on a row with no country. Such a state is left empty in the export (the cleaned file keeps it) and counted. `--country "Canada"` (also in `crm_job`) writes **your** country into every exported row whose country is empty, and adds the country column if there is none. Use it only when you know that all those rows are in that country. RowMend never guesses a country.
 
 ## Map helper (`cleaner.export_map`)
 ```bash
@@ -67,30 +86,30 @@ Consent/suppression columns get `""`: replace it with a header or `null`, or the
 | `postal_code` | `Postal Code` | unconfirmed |
 | `country` | `Country/Region` | unconfirmed |
 
-### Salesforce Leads
-- **Official references checked:**
-  - https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.essentials_import_checklist.htm&type=5
-  - https://help.salesforce.com/s/articleView?language=en_US&id=sales.lead_import_wizard.htm&type=5
-  - https://help.salesforce.com/s/articleView?id=000381876&language=en_US&type=1
-- **Verified from official docs:** Salesforce CSV imports use UTF-8 encoding with comma delimiters. Required fields for Leads include `Last Name` and `Company`; `First Name` and `Email` are standard mapped fields.
-- **Default header mapping in `exports.py`:**
+### Salesforce Contacts and Accounts
 
-| RowMend column | Export header | Status |
+**Confirmed by a successful live import: none.** The one live test (Developer Edition, Data Import Wizard, 10 company rows) failed on every row, because there was a state (`QC`) and no country. It does not confirm any header.
+
+**Not tested live:** every Contact header below, every Account header above, `Email Opt Out`, `Do Not Call`, the `TRUE`/`FALSE` values, the state rule and `--country`. The Contact names were not checked against Salesforce's documentation either.
+
+| RowMend column | Contact header | Live import |
 |---|---|---|
-| `first_name` | `First Name` | verified |
-| `last_name` | `Last Name` | verified (required) |
-| `email` | `Email` | verified |
-| `phone` | `Phone` | unconfirmed |
-| `company` | `Company` | verified (required) |
-| `job_title` | `Title` | unconfirmed |
-| `website` | `Website` | unconfirmed |
-| `address` | `Street` | unconfirmed |
-| `city` | `City` | unconfirmed |
-| `state` | `State/Province` | unconfirmed |
-| `postal_code` | `Zip/Postal Code` | unconfirmed |
-| `country` | `Country` | unconfirmed |
-| `lead_source` | `Lead Source` | unconfirmed |
-| `lead_status` | `Lead Status` | unconfirmed |
+| `first_name` | `First Name` | not confirmed |
+| `last_name` | `Last Name` (required) | not confirmed |
+| `email` | `Email` | not confirmed |
+| `phone` | `Phone` | not confirmed |
+| `company` | `Account Name` (required) | not confirmed |
+| `job_title` | `Title` | not confirmed |
+| `website` | `Website` | not confirmed |
+| `address` | `Mailing Street` | not confirmed |
+| `city` | `Mailing City` | not confirmed |
+| `state` | `Mailing State/Province` | not confirmed |
+| `postal_code` | `Mailing Zip/Postal Code` | not confirmed |
+| `country` | `Mailing Country` | not confirmed |
+| `lead_source` | `Lead Source` | not confirmed |
+| `lead_status` | `Lead Status` | not confirmed |
+
+`Lead Status` is a Lead field; on a Contact import it may show as Unmapped. A map made before this change may still say `Company`, `Street` or `State/Province`: the screen warns you, so change them to the names above.
 
 ## Custom mapping (`--map`)
 Pass a JSON object to add, rename, or explicitly drop columns:

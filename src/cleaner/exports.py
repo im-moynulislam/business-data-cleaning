@@ -2,7 +2,7 @@
 
 Usage:
     python -m cleaner.exports <run_folder> --target hubspot|salesforce
-        [--records contacts|companies] [--map my_map.json]
+        [--records contacts|companies] [--map my_map.json] [--country NAME (salesforce only)]
 """
 
 import argparse, csv, io, json, os, re, shlex, sys
@@ -13,6 +13,7 @@ import pandas as pd
 
 from cleaner.consent_terms import is_consent_column as _is_consent_col
 from cleaner.errors import CleanerError
+from cleaner.export_salesforce import SalesforceRules, print_salesforce
 
 DEFAULT_MAPS = {
     "hubspot": {
@@ -23,9 +24,10 @@ DEFAULT_MAPS = {
     },
     "salesforce": {
         "first_name": "First Name", "last_name": "Last Name", "email": "Email",
-        "phone": "Phone", "company": "Company", "job_title": "Title",
-        "website": "Website", "address": "Street", "city": "City",
-        "state": "State/Province", "postal_code": "Zip/Postal Code", "country": "Country",
+        "phone": "Phone", "company": "Account Name", "job_title": "Title",
+        "website": "Website", "address": "Mailing Street", "city": "Mailing City",
+        "state": "Mailing State/Province", "postal_code": "Mailing Zip/Postal Code",
+        "country": "Mailing Country",
         "lead_source": "Lead Source", "lead_status": "Lead Status",
     },
 }
@@ -85,7 +87,8 @@ def maps_for(target, records="contacts"):
 def _field_headers(field, target, mapping, records):
     """CRM headers that mean this field. Company names count only for --records companies."""
     company = COMPANY_MAPS[target].get(field) if records == "companies" else None
-    return {DEFAULT_MAPS[target].get(field), company, mapping.get(field)} - {None, ""}
+    old = "Company" if (target, field, records) == ("salesforce", "company", "contacts") else None
+    return {DEFAULT_MAPS[target].get(field), company, old, mapping.get(field)} - {None, ""}
 
 
 def _has_multi_value(row, target, mapping, records):
@@ -201,9 +204,15 @@ def print_skips(res, command):
               f"     {command}")
 
 
-def export_run(run_folder, target, custom_map=None, records="contacts"):
+def check_country(target, country):
+    if country is not None and target != "salesforce":
+        raise CleanerError("--country works only with --target salesforce.")
+
+
+def export_run(run_folder, target, custom_map=None, records="contacts", country=None, disputed=()):
     """Build export_<target>.csv (or parts for HubSpot) and export_<target>_skipped.csv."""
     defaults = maps_for(target, records)
+    check_country(target, country)
     folder = Path(run_folder).resolve()  # so every printed path is a full path
     if not folder.exists() or not folder.is_dir():
         raise CleanerError(f"Run folder does not exist or is not a folder: {folder}")
@@ -236,6 +245,9 @@ def export_run(run_folder, target, custom_map=None, records="contacts"):
     out_headers = [header for _, header in kept_pairs]
     if len(set(out_headers)) != len(out_headers):
         raise CleanerError("Two columns are mapped to the same CRM header. Map one of them to null in --map.")
+    rules = SalesforceRules(kept_pairs, records, country, disputed) if target == "salesforce" else None
+    if rules:
+        out_headers = rules.headers
 
     _remove_stale_exports(folder, target)
     out_path = folder / f"export_{target}.csv"
@@ -249,7 +261,7 @@ def export_run(run_folder, target, custom_map=None, records="contacts"):
         skip_w = csv.writer(skip_f)
         skip_w.writerow([*(_safe_cell(c)[0] for c in data_cols), "skip_reason"])
         for rec in df.to_dict(orient="records"):
-            reason = _skip_reason(rec, target, mapping, records)
+            reason = _skip_reason(rec, target, mapping, records) or (rules.problem(rec) if rules else "")
             if reason:
                 row_vals = []
                 for col in data_cols:
@@ -261,8 +273,8 @@ def export_run(run_folder, target, custom_map=None, records="contacts"):
                 reasons[reason] += 1
             else:
                 row_vals = []
-                for col, _ in kept_pairs:
-                    val, changed = _safe_cell(rec.get(col, ""))
+                for value in rules.values(rec) if rules else [rec.get(col, "") for col, _ in kept_pairs]:
+                    val, changed = _safe_cell(value)
                     formula_fixed += int(changed)
                     row_vals.append(val)
                 exported_rows.append(row_vals)
@@ -291,6 +303,7 @@ def export_run(run_folder, target, custom_map=None, records="contacts"):
         "reasons": dict(reasons),
         "dropped_columns": dropped_cols,
         "formula_fixed": formula_fixed,
+        "salesforce": rules.report() if rules else None,
     }
 
 
@@ -302,9 +315,11 @@ def main(argv=None):
     parser.add_argument("--map", dest="map_file", help="Optional JSON file overriding column mappings.")
     parser.add_argument("--records", default="contacts", choices=RECORD_TYPES,
                         help="'companies' for lists of organisations without person names.")
+    parser.add_argument("--country", help="Salesforce only: YOUR country name for rows that have none.")
     args = parser.parse_args(argv)
     command = None
     try:
+        check_country(args.target, args.country)
         if Path(args.run_folder).is_dir():
             command = map_command(args.run_folder, args.target, args.records, args.run_folder)
         custom_map = (
@@ -312,7 +327,7 @@ def main(argv=None):
             if args.map_file
             else None
         )
-        res = export_run(args.run_folder, args.target, custom_map, args.records)
+        res = export_run(args.run_folder, args.target, custom_map, args.records, args.country)
     except (CleanerError, OSError, json.JSONDecodeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         print("export: FAILED")
@@ -333,6 +348,7 @@ def main(argv=None):
     print(f"Formula-safe cells prefixed with apostrophe: {res['formula_fixed']}")
     if res["dropped_columns"]:
         print(f"Left out columns (not mapped): {', '.join(res['dropped_columns'])}")
+    print_salesforce(res)
     print_skips(res, command)
     if nothing_exported(res):
         print(f"export: FAILED (0 of {res['total']} rows exported). Do not import or send these files.")

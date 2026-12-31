@@ -78,7 +78,7 @@ def test_salesforce_export_requires_last_name_and_company(tmp_path):
     assert res["skipped"] == 2
 
     rows = _read_plain_utf8(res["export_path"])
-    assert rows[0] == ["First Name", "Last Name", "Company", "Email", "Lead Source", "Lead Status"]
+    assert rows[0] == ["First Name", "Last Name", "Account Name", "Email", "Lead Source", "Lead Status"]
     assert rows[1] == ["Bob", "Jones", "Beta LLC", "bob@example.com", "Web", "New"]
     skipped = _read_plain_utf8(res["skipped_path"])
     assert "company" in skipped[1][-1]

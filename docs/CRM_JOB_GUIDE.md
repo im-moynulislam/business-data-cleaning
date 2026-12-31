@@ -63,6 +63,7 @@ python -m cleaner.crm_job "$HOME\RowMendJobs\2026-12-29_acme" --client acme --ta
 Options found in `cleaner.crm_job`:
 - `--client NAME`: settings file name in `clients\<name>.json`
 - `--target hubspot|salesforce`: CRM export format
+- `--country "Canada"`: Salesforce only; your country for rows that have none
 - `--records contacts|companies`: use `companies` for a list of organisations with no person names (default `contacts`)
 - `--map FILE`: optional JSON file overriding column mappings
 - `--file NAME`: pick one file inside `input\` if there are multiple files
@@ -82,6 +83,15 @@ At the end, under **Your files**, the screen shows the full path of each file:
 - **Rows to review** (`*_review.csv`): rows a person must check.
 - **Merges to check** (`merge_review.csv`): rows that were joined together. It says `no merges, nothing to check` when there are none.
 - **CRM import file**, **Rows left out of the import** and **Client report**.
+
+### Importing into Salesforce
+
+1. Run step 4 with `--target salesforce`. Do not import a HubSpot file into Salesforce: its columns show as Unmapped.
+2. Import people as **Contacts** (default) and organisations as **Accounts** (`--records companies`).
+3. Read what the screen says about each opt-out column: check that `block` or `consent` is what the client means.
+4. If it says states were left empty, ask the client for the country. Only if you know it, run again with `--country "Canada"` (your country name). If your Salesforce uses a country list, spell it as the list does.
+5. After the import, open 10 records in Salesforce and compare them with the import file.
+6. Find one person who opted out and check that Salesforce shows them as opted out (the box is ticked). If it does not, stop and tell the client not to email or call from this import.
 
 ## Opening CSV files in Excel without damage
 

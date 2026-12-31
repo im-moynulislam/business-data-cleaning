@@ -2,7 +2,7 @@
 
 Usage:
     python -m cleaner.crm_job <job_folder> --client NAME --target hubspot|salesforce
-        [--records contacts|companies] [--map FILE] [--file NAME]
+        [--records contacts|companies] [--map FILE] [--file NAME] [--country NAME]
     python -m cleaner.crm_job <job_folder> --approve
 """
 
@@ -13,8 +13,9 @@ from cleaner.check_run import check_run
 from cleaner.client_report import build_client_report
 from cleaner.crm_delivery import approve_job, clear_marker, write_marker
 from cleaner.errors import CleanerError
-from cleaner.exports import (DEFAULT_MAPS, RECORD_TYPES, export_run, map_command, nothing_exported,
-                             print_skips)
+from cleaner.export_salesforce import disputed_columns, print_salesforce
+from cleaner.exports import (DEFAULT_MAPS, RECORD_TYPES, check_country, export_run, map_command,
+                             nothing_exported, print_skips)
 from cleaner.jobs import _load_job, check_job
 from cleaner.merge_map import build_merge_map
 from cleaner.merge_review import build_merge_review
@@ -76,20 +77,22 @@ def _print_files(run_folder, merge_path, merge_count, export_paths, skipped_path
     print(f"  Client report: {Path(report_path).resolve()}")
 
 
-def run_crm_job(job_folder, client_name, target, map_file=None, filename=None, records="contacts"):
+def run_crm_job(job_folder, client_name, target, map_file=None, filename=None, records="contacts",
+                country=None):
     """Run every step; a step that raises is named as FAILED."""
     step = ["verify_inputs"]
     try:
-        return _run_steps(step, job_folder, client_name, target, map_file, filename, records)
+        return _run_steps(step, job_folder, client_name, target, map_file, filename, records, country)
     except Exception:
         print(f"{step[0]}: FAILED")
         raise
 
 
-def _run_steps(step, job_folder, client_name, target, map_file, filename, records):
+def _run_steps(step, job_folder, client_name, target, map_file, filename, records, country):
     """Execute verify -> clean -> check -> merge_review -> export -> client_report."""
     if target not in DEFAULT_MAPS:
         raise CleanerError(f"Unknown target '{target}'. Choose 'hubspot' or 'salesforce'.")
+    check_country(target, country)
     job_dir, job = _load_job(job_folder)
 
     clear_marker(job_dir)  # an unfinished run must never be approvable
@@ -134,10 +137,11 @@ def _run_steps(step, job_folder, client_name, target, map_file, filename, record
     command = map_command(run_folder, target, records, job_dir)
     next_step = f"Next, make a column map, check it, then run this job again with --map:\n  {command}"
     try:
-        exp = export_run(run_folder, target, custom_map, records)
+        exp = export_run(run_folder, target, custom_map, records, country, disputed_columns(settings))
     except CleanerError:
         print(next_step)
         raise
+    print_salesforce(exp)
     print_skips(exp, command)
     if exp["dropped_columns"]:
         print(f"Columns left out of the export (not mapped): {len(exp['dropped_columns'])}")
@@ -165,6 +169,7 @@ def main(argv=None):
     parser.add_argument("--records", default="contacts", choices=RECORD_TYPES,
                         help="'companies' for lists of organisations without person names.")
     parser.add_argument("--file", dest="filename", help="Input filename inside input/ when several exist.")
+    parser.add_argument("--country", help="Salesforce only: YOUR country name for rows that have none.")
     parser.add_argument("--approve", action="store_true", help="Copy approved files into deliver/.")
     args = parser.parse_args(argv)
     try:
@@ -175,7 +180,7 @@ def main(argv=None):
         if not args.client or not args.target:
             parser.error("--client and --target are required unless using --approve.")
         return run_crm_job(args.job_folder, args.client, args.target, args.map_file, args.filename,
-                           args.records)
+                           args.records, args.country)
     except (CleanerError, OSError) as exc:
         print(f"FAILED: {_no_values(str(exc))}", file=sys.stderr)
         return 1

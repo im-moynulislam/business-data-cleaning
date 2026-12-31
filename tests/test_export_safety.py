@@ -169,7 +169,7 @@ def test_job_that_stops_at_consent_shows_the_map_command(tmp_path, monkeypatch, 
     assert "export: FAILED" in out and "python -m cleaner.export_map" in out
 
 
-def test_account_name_does_not_count_as_a_lead_company(tmp_path):
+def test_account_name_counts_as_a_contact_company(tmp_path):
     run = _run_folder(tmp_path, ["last_name", "org"], [["Lee", "Made Up Co"]])
     res = exports.export_run(run, "salesforce", {"org": "Account Name"})
-    assert res["reasons"] == {"Missing company": 1}
+    assert res["exported"] == 1 and res["reasons"] == {}
