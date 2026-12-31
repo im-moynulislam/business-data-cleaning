@@ -15,7 +15,7 @@ import pandas as pd
 
 from cleaner.constants import EMAIL_PATTERN
 from cleaner.errors import CleanerError
-from cleaner.exports import RECORD_TYPES, DEFAULT_MAPS, _find_cleaned, _is_consent_col, maps_for
+from cleaner.exports import RECORD_TYPES, DEFAULT_MAPS, _find_cleaned, may_hold_refusals, maps_for
 from cleaner.profile_safety import is_company_column
 from cleaner.rules.web import clean_url, is_url
 
@@ -71,7 +71,7 @@ def suggest_map(columns, target, records="contacts", values=None, notes=None):
     values, notes = values or {}, [] if notes is None else notes
     matches, partial, emails, result = {}, [], [], {}
     for column in columns:
-        if _is_consent_col(column):
+        if may_hold_refusals(column, values.get(column, ())):
             result[column] = ""  # the owner must give a header or null
             continue
         result[column] = None

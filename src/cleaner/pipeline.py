@@ -5,7 +5,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from cleaner.checks.merge import merge_duplicate_rows, review_lost_refusals
+from cleaner.checks.merge import merge_duplicate_rows, review_lost_refusals, review_refused_addresses
 from cleaner.checks.reference import add_reference_checks, apply_reference, load_reference, with_reference_canonical
 from cleaner.checks.row_rules import run_checks
 from cleaner.checks.validate import validate_rows
@@ -89,6 +89,7 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
     review_lost_refusals(active, rejects, reviews, settings)
     for row, why in merged_away.items():
         rejects[row].append(why)
+    review_refused_addresses(cleaned, rejects, reviews, settings)
     for row, why in conflicts.items():
         reviews[row].append(why)
     if inv:

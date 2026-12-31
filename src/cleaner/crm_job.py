@@ -10,6 +10,7 @@ import argparse, json, sys
 from pathlib import Path
 
 from cleaner.check_run import check_run
+from cleaner.checks.merge import permission_columns
 from cleaner.client_report import build_client_report
 from cleaner.crm_delivery import approve_job, clear_marker, write_marker
 from cleaner.errors import CleanerError
@@ -137,7 +138,8 @@ def _run_steps(step, job_folder, client_name, target, map_file, filename, record
     command = map_command(run_folder, target, records, job_dir)
     next_step = f"Next, make a column map, check it, then run this job again with --map:\n  {command}"
     try:
-        exp = export_run(run_folder, target, custom_map, records, country, disputed_columns(settings))
+        exp = export_run(run_folder, target, custom_map, records, country, disputed_columns(settings),
+                         permission_columns(settings))
     except CleanerError:
         print(next_step)
         raise

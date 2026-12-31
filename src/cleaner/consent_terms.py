@@ -99,6 +99,7 @@ WITHDRAWN = _keys(
     "caducado, revogado, revogada, recusado, negado, revocato, revocata, rifiutato, negato, ritirato,"
     "widerrufen, widerruf, abgelehnt, verweigert, zurückgezogen, abgelaufen, ingetrokken, geweigerd,"
     "afgewezen, প্রত্যাহার, বাতিল, না, নাই, নেই, নয়, দেননি, দেয়নি")
+LATE_NEGATORS = _keys("not, never, none, without, missing, pending, unknown, unconfirmed")
 YES_NO_PAIRS = [tuple(_words(p)) for p in ("yes no, y n, oui non, sí no, ja nein, sim não, sì no, ja nee,"
                                            "হ্যাঁ না").split(",")]
 
@@ -144,7 +145,10 @@ def column_kind(name):
     if not (hits or any(t in plain for t in ENGLISH_CONSENT) or runs & CONSENT_PHRASES
             or any(s in joined for s in CONSENT_STEMS)):
         return ""
-    negated = any(w in NEGATORS for w in words[:max(hits, default=0)])
+    negated = (any(w in NEGATORS for w in words[:max(hits, default=0)])
+               # "consent not given", "subscribed: no longer": the negation can stand behind the word too.
+               or any(w in LATE_NEGATORS for w in words[min(hits, default=len(words)) + 1:])
+               or "nolonger" in "".join(words))
     if negated or set(words) & WITHDRAWN or any(w.startswith(NEGATED_STARTS) for w in words):
         return "unsure"
     return "consent"
@@ -176,3 +180,26 @@ BLOCKED = YES | UNSUBSCRIBED | _values(
 NOT_BLOCKED = NO
 REFUSED = NO | UNSUBSCRIBED
 CONSENTED = YES | SUBSCRIBED
+
+
+# ---- columns the export may not leave out by itself (their direction is not guessed) ----
+# Names that may say who can be mailed, when the values answer yes or no.
+PERMISSION_NAMES = ("subscri", "newsletter", "marketing", "permission", "suppress", "gdpr", "mailing",
+                    "contactable", "blocked",
+                    "noemail", "nomail", "canemail", "canmail", "allowemail", "allowmail", "oktoemail", "emailok", "emailopt",
+                    "optstatus", "spam", "complain", "werbung", "publicidad", "infolettre", "nieuwsbrief")
+# Cells that say "do not mail", whatever the column is called.
+REFUSAL_VALUES = ((UNSUBSCRIBED - {"baja"}) | (BLOCKED - YES - {"baja"}) | _values(
+    "unsubscribe, opt out, opt-out, optout, opted-out, suppressed, complained, spam complaint, hard bounce,"
+    "not subscribed, non-subscribed, never subscribed, do not email, do not mail"))
+
+
+def may_hold_refusals(name, values=()):
+    """True if leaving this column out could make a person mailable who said no."""
+    if is_consent_column(name):
+        return True
+    said = {value_key(v) for v in values} - {""}
+    if said & REFUSAL_VALUES:
+        return True
+    joined = "".join(_words(name))
+    return bool(said) and said <= (YES | NO | SUBSCRIBED) and (joined == "dne" or any(w in joined for w in PERMISSION_NAMES))

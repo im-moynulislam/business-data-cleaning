@@ -12,6 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 from cleaner.consent_terms import is_consent_column as _is_consent_col
+from cleaner.consent_terms import may_hold_refusals
 from cleaner.errors import CleanerError
 from cleaner.export_salesforce import SalesforceRules, print_salesforce
 
@@ -209,7 +210,7 @@ def check_country(target, country):
         raise CleanerError("--country works only with --target salesforce.")
 
 
-def export_run(run_folder, target, custom_map=None, records="contacts", country=None, disputed=()):
+def export_run(run_folder, target, custom_map=None, records="contacts", country=None, disputed=(), required=()):
     """Build export_<target>.csv (or parts for HubSpot) and export_<target>_skipped.csv."""
     defaults = maps_for(target, records)
     check_country(target, country)
@@ -231,7 +232,7 @@ def export_run(run_folder, target, custom_map=None, records="contacts", country=
 
     # Never drop consent/suppression columns silently.
     # "" (as export_map writes it) is not a decision yet: it needs a header or null.
-    unmapped_consent = [c for c in data_cols if _is_consent_col(c)
+    unmapped_consent = [c for c in data_cols if (c in required or may_hold_refusals(c, df[c]))
                         and (c not in mapping or (mapping[c] is not None and not mapping[c].strip()))]
     if unmapped_consent:
         raise CleanerError(

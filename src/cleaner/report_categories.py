@@ -56,6 +56,7 @@ FIXED_CATEGORIES = (
     ("possible email typo", "Possible email typo"), ("not merged automatically", "Kept apart for a person to check"),
     ("extra email kept", "Extra email address kept"), ("multiple phone numbers", "Several phone numbers separated"),
     ("multiple email addresses", "Several email addresses separated"), ("country not recognised", "Country not recognised"),
+    ("row has the same email address", "Possible refusal on the same email address"),
     ("invalid", "Invalid value"),  # after the more exact "invalid ..." lines
 )
 

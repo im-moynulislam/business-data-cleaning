@@ -78,6 +78,12 @@ def _full_name(data, i):
     return " ".join(str(data[c][i]) for c in ("first_name", "last_name") if c in data)
 
 
+def _given_names_differ(a, b):
+    """John Smith / Joan Smith: the first word differs. Word order and initials alone do not count."""
+    left, right = _norm(a).split(), _norm(b).split()
+    return bool(left and right) and sorted(left) != sorted(right) and left[0] != right[0]
+
+
 def _weak_match_only(group, present):
     """True if every match column is phone and/or company."""
     cols = group.get("columns", [])
@@ -113,10 +119,21 @@ def _clusters(df, group, present, email_cols):
     return [rows for rows in same.values() if len(rows) > 1]
 
 
+def _is_initial(word):
+    return len(word) == 1 and word.isascii() and word.isalpha()
+
+
 def _norm(text):
-    """Values that differ only by capitals, punctuation, a middle initial or a title count as the same."""
+    """Values that differ only by capitals, punctuation, a middle initial or a title count as the same.
+    One character of another script (王, ক) is a whole word, not an initial."""
     words = words_only(text.casefold()).split()
-    return " ".join(w for w in words if w not in TITLES and (len(w) > 1 or not w.isalpha() or len(words) == 1))
+    return " ".join(w for w in words if w not in TITLES and (not _is_initial(w) or len(words) == 1))
+
+
+def _differs(mine, theirs):
+    """An initial on one side only is harmless; J / M Smith or A / B Street are not the same."""
+    initials = [[w for w in words_only(t.casefold()).split() if _is_initial(w)] for t in (mine, theirs)]
+    return _norm(mine) != _norm(theirs) or bool(all(initials) and initials[0] != initials[1])
 
 
 def _merge_wins_mode(column, settings):
@@ -127,6 +144,11 @@ def _merge_wins_mode(column, settings):
         return spec["merge_wins"]
     kinds = {column_kind(name) for name in (column, *spec.get("aliases", []))}
     return "yes" if "block" in kinds else "ask" if "unsure" in kinds else "no" if "consent" in kinds else "off"
+
+
+def permission_columns(settings):
+    """Columns that the settings (name, alias or "merge_wins") mark as saying who may be mailed."""
+    return {c for c in settings.get("columns", {}) if _merge_wins_mode(c, settings) != "off"}
 
 
 def _classify_flag(value, mode):
@@ -162,6 +184,12 @@ def _unsafe_reason(rows, data, order, group, present, email_cols):
                           and bool(_exact_name_key(data[c][order[rows[0]]])) for c in cols)
         if not exact_names and not _shared_non_role_email(rows, data, order, email_cols):
             return "Not merged automatically: similar names without identical name or non-shared-mailbox email."
+        for c in cols:
+            if c in email_cols or _is_company_col(c, present.get(c, {})):
+                continue
+            values = [str(data[c][order[r]]) for r in rows]
+            if any(_given_names_differ(a, b) for i, a in enumerate(values) for b in values[i + 1:]):
+                return "Not merged automatically: the first names differ. They may be two people sharing an address."
     return ""
 
 
@@ -201,6 +229,7 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
                         else max(rows, key=lambda r: (filled[r], -order[r])))
             others = sorted((r for r in rows if r != survivor), key=lambda r: (-filled[r], order[r]))
             clash, unclear = [], []
+            own_emails = {_email_key(data[c][order[survivor]]) for c in email_cols} - {""}
             for column in data_columns:
                 mode = win_modes[column]
                 mine = data[column][order[survivor]]
@@ -236,6 +265,12 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
                     if theirs == "":
                         continue
                     if mine == "":
+                        their_emails = {_email_key(data[c][order[other]]) for c in email_cols} - {""}
+                        if (mode in ("yes", "no") and _classify_flag(theirs, mode) == "lose"
+                                and own_emails and their_emails and not own_emails & their_emails):
+                            # permission belongs to the address that gave it
+                            unclear.append(f"{column}: empty, but '{theirs}' for another email address (row {other})")
+                            continue
                         data[column][order[survivor]] = mine = theirs
                         touched.add(column)
                         updates.append((survivor, column, theirs, f"filled from the duplicate on row {other}"))
@@ -251,7 +286,7 @@ def merge_duplicate_rows(cleaned, original, changes, settings):
                                 data[OTHER_EMAILS][order[survivor]] = combined
                                 touched.add(OTHER_EMAILS)
                                 updates.append((survivor, OTHER_EMAILS, combined, f"extra email kept from the duplicate on row {other}"))
-                    elif _norm(mine) != _norm(theirs) and column not in match_columns:
+                    elif _differs(mine, theirs) and column not in match_columns:
                         if mode == "off" or (_classify_flag(mine, mode) != "unclear"
                                              and _classify_flag(theirs, mode) != "unclear"):
                             clash.append(f"{column}: '{mine}' vs '{theirs}' (row {other})")
@@ -296,3 +331,32 @@ def review_lost_refusals(table, rejects, reviews, settings):
                         and theirs.strip().casefold() != mine.strip().casefold()):
                     reviews[first].append(f"The rejected duplicate on row {row} has a different {column} - "
                                           "it may be a refusal")
+
+
+def review_refused_addresses(table, rejects, reviews, settings):
+    """A refusal belongs to the email address: any other row that would mail the same address needs a person."""
+    columns = [c for c in table.columns if not c.startswith("_")]
+    emails = [c for c in columns if c == OTHER_EMAILS or _is_email_col(c, settings["columns"].get(c, {}))]
+    modes = {c: m for c in columns if (m := _merge_wins_mode(c, settings)) != "off"}
+    if not emails or not modes:
+        return
+    addresses = defaultdict(set)
+    for column in emails:
+        for row, value in table[column].items():
+            addresses[row].update(_email_key(part) for part in str(value).split(";") if part.strip())
+    for column, mode in modes.items():
+        values = table[column].to_dict()
+        kinds = {row: _classify_flag(value, mode) for row, value in values.items()}
+        refused = defaultdict(dict)  # address -> {what a row says (no, or unclear): the first such row}
+        for row, kind in kinds.items():
+            if kind in ("win", "unclear"):
+                for address in addresses[row]:
+                    refused[address].setdefault(value_key(values[row]), row)
+        for row in table.index:
+            if row in rejects or kinds[row] == "win" or any("may be a refusal" in why for why in reviews.get(row, [])):
+                continue
+            mine = value_key(values[row])
+            found = [r for a in addresses[row] for said, r in refused.get(a, {}).items() if said != mine]
+            if found:
+                reviews[row].append(f"Row {min(found)} has the same email address and a different {column} - "
+                                    "it may be a refusal")
