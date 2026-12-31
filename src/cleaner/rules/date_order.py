@@ -2,8 +2,24 @@
 
 import copy
 
-from cleaner.rules.dates import date_format_list, detect_date_order
+from cleaner.rules.dates import NUMERIC_DATE, date_format_list, detect_date_order
 from cleaner.rules.numbers import BANGLA_DIGITS
+
+
+def unsure_date_rows(df, settings):
+    """{column: rows} where "auto" had to guess: the column mixes both orders, or nothing decides, and
+    the date itself could be read either way."""
+    found = {}
+    for column, spec in settings["columns"].items():
+        if (spec.get("date_order") != "auto" or spec.get("type") != "date" or spec.get("date_formats")
+                or column not in df.columns):
+            continue
+        values = df[column].str.translate(BANGLA_DIGITS).str.strip()
+        order, _, (day_first, month_first) = detect_date_order(values)
+        if order == "mixed" or not (day_first or month_first):
+            found[column] = [row for row, v in values.items() if (m := NUMERIC_DATE.match(v))
+                             and int(m[1]) <= 12 and int(m[2]) <= 12 and m[1].zfill(2) != m[2].zfill(2)]
+    return found
 
 
 def resolve_date_orders(df, settings):

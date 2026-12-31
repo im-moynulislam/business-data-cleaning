@@ -39,11 +39,13 @@ def companies(run, *values):
 def test_c01_extra_email_kept_in_a_note(run):
     rows = [["Ann Roe", e, "01711111111", "Acme"] for e in ("ann@acme.com", "aroe@gmail.com")]
     r = people(run, rows, group("name", "phone"))
-    assert len(r["cleaned"]) == 1 and "aroe@gmail.com" in r["cleaned"].to_csv()
+    # Changed: different emails never merge (they may be two people), both go to review.
+    assert len(r["cleaned"]) == 0 and len(r["errors"]) == 0 and len(r["review"]) == 2
+    assert "aroe@gmail.com" in r["review"].to_csv()
 def test_c01_second_email_not_silently_dropped(run):
     rows = [["Smith", e, "01711111111", "Acme"] for e in ("j.smith@acme.com", "m.smith@acme.com")]
     r = people(run, rows, group("name", "phone"))
-    assert len(r["review"]) == 1 or "m.smith@acme.com" in r["cleaned"].to_csv()
+    assert len(r["review"]) == 2 and sorted(r["review"]["email"]) == ["j.smith@acme.com", "m.smith@acme.com"]
 
 def test_c02_nickname_sharing_a_phone_goes_to_review(run):
     r = people(run, NICK, group("phone", action="review"))

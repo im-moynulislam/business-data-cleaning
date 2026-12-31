@@ -49,10 +49,10 @@ def test_c01_other_emails_created_only_when_needed_and_check_run_passes(run, tmp
 
     diff_email = [["Smith", "j.smith@acme.com", "01711111111", "Acme"], ["Smith", "m.smith@acme.com", "01711111111", "Acme"]]
     r_diff = _people(run, diff_email, {"columns": ["name", "phone"], "action": "merge"})
-    assert len(r_diff["cleaned"]) == 1 and len(r_diff["errors"]) == 1
-    assert r_diff["cleaned"]["email"].iloc[0] == "j.smith@acme.com"
-    assert r_diff["cleaned"]["other_emails"].iloc[0] == "m.smith@acme.com"
-    assert "other_emails" in list(r_diff["changes"]["column"])
+    # Changed: different emails never merge automatically, both rows go to review.
+    assert len(r_diff["cleaned"]) == 0 and len(r_diff["errors"]) == 0 and len(r_diff["review"]) == 2
+    assert sorted(r_diff["review"]["email"]) == ["j.smith@acme.com", "m.smith@acme.com"]
+    assert "other_emails" not in r_diff["review"].columns
 
     input_file = tmp_path / "input.csv"
     settings = {"columns": BASE, "duplicate_groups": [{"columns": ["name", "phone"], "action": "merge"}]}
@@ -66,7 +66,9 @@ def test_extra_email_survives_a_second_merge_and_nicknames_never_merge(tmp_path)
               {"columns": ["full_name"], "action": "merge", "survivor": "last"}]
     rows = [["Ann Lee", "a@x.com", "111", "1"], ["Ann Lee", "old@x.com", "111", ""], ["Ann Lee", "a@x.com", "222", ""]]
     out = _clean(tmp_path / "one", header, rows, cols, groups)
-    assert "old@x.com" in set(out["cleaned"]["other_emails"]) | set(out["review"]["other_emails"])
+    # Changed: a second email address stops the merge; every address stays on its own row.
+    assert out["errors"].empty and out["cleaned"].empty
+    assert sorted(out["review"]["email"]) == ["a@x.com", "a@x.com", "old@x.com"]
     rows = [["Bob Smith", "b@x.com", "1", ""], ["Robert Smith", "b@x.com", "1", ""]]
     keep = [{"columns": ["email"], "action": "merge", "on_conflict": "keep"}]
     out = _clean(tmp_path / "two", header, rows, cols, keep)

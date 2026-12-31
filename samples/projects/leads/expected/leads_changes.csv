@@ -935,6 +935,9 @@
 156,LD-103367,website,www.falconanalytics.com,https://falconanalytics.com,web address tidied,Cleaned file
 156,LD-103367,address,  105 Jeffrey Port Apt. 518  ,105 Jeffrey Port Apt. 518,trimmed spaces,Cleaned file
 156,LD-103367,created_date,21/04/2025,2025-04-21,date written as YYYY-MM-DD,Cleaned file
+157,LD-103380,phone,+46 8 12 22 75,+468122275,phone number written in the international form,Review file
+157,LD-103380,lead_source,linkedin,LinkedIn,changed to the usual spelling: linkedin -> LinkedIn,Review file
+157,LD-103380,lead_status,unqualified,Unqualified,changed to the usual spelling: unqualified -> Unqualified,Review file
 158,LD-103392,phone,07400 104973,+447400104973,phone number written in the international form,Cleaned file
 158,LD-103392,website,https://www.fairviewsolutions.co.uk/,https://fairviewsolutions.co.uk,web address tidied,Cleaned file
 158,LD-103392,country,Great Britain,GB,country written in one standard way,Cleaned file
@@ -1184,6 +1187,11 @@
 202,LD-104367,linkedin,https://www.linkedin.com/in/conor-walsh-1231/,https://www.linkedin.com/in/conor-walsh-1231,web address tidied,Cleaned file
 202,LD-104367,employees,"9,627",9627,removed commas / currency symbol,Cleaned file
 202,LD-104367,created_date,"February 16, 2024",2024-02-16,date written as YYYY-MM-DD,Cleaned file
+203,LD-104383,first_name,OLAF,Olaf,name written with proper capitals,Review file
+203,LD-104383,last_name,KLISZ,Klisz,name written with proper capitals,Review file
+203,LD-104383,country,Poland,PL,country written in one standard way,Review file
+203,LD-104383,annual_revenue,"82,000,000",82000000,removed commas / currency symbol,Review file
+203,LD-104383,created_date,17-Jun-25,2025-06-17,date written as YYYY-MM-DD,Review file
 204,LD-104401,job_title,SUPPLY CHAIN MANAGER,Supply Chain Manager,job title written with proper capitals,Cleaned file
 204,LD-104401,company,Tandem Labs llc,Tandem Labs LLC,"company name tidied (ending, capitals, spaces)",Cleaned file
 204,LD-104401,email,COURTNEY.BROOKS@TANDEMLABS.COM,courtney.brooks@tandemlabs.com,converted to lowercase,Cleaned file
@@ -1267,7 +1275,6 @@
 216,LD-104756,annual_revenue,"$82,000,000",82000000,removed commas / currency symbol,Review file
 216,LD-104756,created_date,"June 17, 2025",2025-06-17,date written as YYYY-MM-DD,Review file
 216,LD-104756,lead_source,partner,Partner,changed to the usual spelling: partner -> Partner,Review file
-216,LD-104756,other_emails,,olaf.klisz@eastgatepackaging.pl,extra email kept from the duplicate on row 203,Review file
 217,LD-104784,phone,+44 121 238 6207,+441212386207,phone number written in the international form,Cleaned file
 217,LD-104784,website,http://www.pioneersystems.co.uk/,https://pioneersystems.co.uk,web address tidied,Cleaned file
 217,LD-104784,linkedin,linkedin.com/in/leonard-patel-9291,https://www.linkedin.com/in/leonard-patel-9291,web address tidied,Cleaned file
@@ -1791,7 +1798,6 @@
 309,LD-106951,website,RIVERBENDNETWORKS.SE,https://riverbendnetworks.se,web address tidied,Review file
 309,LD-106951,employees,"9,012",9012,removed commas / currency symbol,Review file
 309,LD-106951,created_date,22/08/2025,2025-08-22,date written as YYYY-MM-DD,Review file
-309,LD-106951,other_emails,,cnilsson13@icloud.com,extra email kept from the duplicate on row 157,Review file
 310,LD-107009,last_name,STAHR,Stahr,name written with proper capitals,Cleaned file
 310,LD-107009,country,Deutschland,DE,country written in one standard way,Cleaned file
 310,LD-107009,annual_revenue,"$884,000,000",884000000,removed commas / currency symbol,Cleaned file

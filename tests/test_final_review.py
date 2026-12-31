@@ -101,7 +101,8 @@ def test_permission_is_not_carried_to_another_address(tmp_path, column, value):
                 "duplicate_groups": [{"columns": ["name", "phone"], "action": "merge", "survivor": "first"}]}
     run = _job(tmp_path, f"name,email,phone,{column}\nAnn Lee,ann@work.com,5551234567,\n"
                          f"Ann Lee,ann@home.com,5551234567,{value}\n", settings)
-    assert len(run["cleaned"]) == 0 and run["review"][column].tolist() == [""]
+    # Changed: the rows are no longer merged at all, so each keeps its own value.
+    assert len(run["cleaned"]) == 0 and len(run["errors"]) == 0 and run["review"][column].tolist() == ["", value]
 
 
 def test_permission_still_fills_in_for_the_same_address(tmp_path):

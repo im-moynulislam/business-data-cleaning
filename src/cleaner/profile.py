@@ -21,7 +21,7 @@ from cleaner.rules.email_kinds import is_disposable, is_role
 from cleaner.rules.geo import format_state, is_state, to_iso2
 from cleaner.rules.web import clean_url, is_url
 from cleaner.rules.company import consolidate
-from cleaner.rules.dates import NUMERIC_DATE, date_format_list, detect_date_order, split_time, standard_date, excel_serial_to_date
+from cleaner.rules.dates import NUMERIC_DATE, TEXT_FORMATS, date_format_list, detect_date_order, split_time, standard_date, excel_serial_to_date
 from cleaner.rules.numbers import BANGLA_DIGITS, number_from_words, read_number_text
 from cleaner.rules.phone import BD_PHONE, bd_phone
 from cleaner.rules.unicode import ODD
@@ -183,9 +183,18 @@ def profile_column(name, series, total_rows):
             spec["excel_dates"] = True
             issue("Some dates are Excel serial numbers (e.g. 45672)")
         spec["date_order"] = "auto"
-        numeric = [split_time(v.translate(BANGLA_DIGITS))[0] for v in sample if NUMERIC_DATE.match(v)]
+        # every value, not a sample: one month-first date among 100,000 rows matters
+        numeric = [split_time(v.translate(BANGLA_DIGITS))[0] for v in values if NUMERIC_DATE.match(v)]
         if numeric:
             order, ambiguous, (day_first, month_first) = detect_date_order(numeric)
+            if ambiguous and (order == "mixed" or not (day_first or month_first)):
+                # Unsure: no numeric date is changed; the rows go to review.
+                del spec["date_order"]
+                spec["date_formats"] = ["%Y/%m/%d", *TEXT_FORMATS]
+                info["questions"].append(
+                    "is 03/04/2025 the 3rd of April or the 4th of March? The file does not say, so dates written with "
+                    'numbers only are left unchanged and go to review. When the client has answered, replace '
+                    '"date_formats" with "date_order": "dmy" (day first) or "mdy" (month first).')
             if order == "mixed":
                 issue(f"Dates are written both day-first ({day_first}) and month-first ({month_first})")
             elif order == "mdy":
@@ -208,7 +217,7 @@ def profile_column(name, series, total_rows):
             if min(good) < "1990-01-01":
                 issue(f"{sum(1 for g in good if g < '1990-01-01')} date(s) are before 1990")
     elif (numbers and not never_a_number(name) and not ID_NAME.search(key) and sum(map(plain_number, values)) >= 0.95 * len(values)
-          and not any(re.fullmatch(r"0\d+", v) for v in sample)):
+          and not any(re.fullmatch(r"0\d+", v) for v in values)):
         numbers = [_as_number(v) for v in sample if plain_number(v)]
         whole = all(x == int(x) for x in numbers)
         info["kind"] = "whole number" if whole else "number"
@@ -360,9 +369,7 @@ def suggest_settings(profile, df=None):
     """A settings dictionary that fits the data. A starting point, to be checked with the client."""
     settings = {"columns": {}}
     found = {w for c in profile["columns"] for w in c["null_words"]}
-    extra = sorted(found - set(DEFAULT_NULL_WORDS))
-    if extra:
-        settings["null_words"] = DEFAULT_NULL_WORDS + extra
+    extra = found - set(DEFAULT_NULL_WORDS)
     for column in profile["columns"]:
         if column["kind"] == "empty":
             settings["columns"][column["key"]] = {"required_column": False}
@@ -384,6 +391,13 @@ def suggest_settings(profile, df=None):
             spec["country_column"] = country
         elif column["kind"] == "postal code":
             spec.pop("postal_code", None)  # postal codes differ by country: no country column, no rule
+    # "NA", "Nil" or "unknown" can be a surname, a country code (Namibia) or an answer in a text column.
+    # They mean "empty" only where the column cannot hold such a word.
+    for column in profile["columns"]:
+        spec = settings["columns"].get(column["key"], {})
+        words = sorted(extra & set(column["null_words"]))
+        if words and any(k in spec for k in ("type", "phone", "postal_code", "id_format", "url")):
+            spec["null_words"] = words
     if any(c.get("odd") or c.get("garbled") for c in profile["columns"]):
         settings["unicode_cleanup"] = True
     read = {}

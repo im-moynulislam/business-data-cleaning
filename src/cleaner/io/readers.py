@@ -127,11 +127,23 @@ def _open_book(path):
         raise CleanerError(f"Could not open the Excel file ({error}).")
 
 
+ZERO_FORMAT = re.compile(r"0{2,}")
+
+
+def _shown_value(cell):
+    """A whole number formatted 00000 is shown by Excel with its leading zeros (ZIP codes, phones)."""
+    value = cell.value
+    if (isinstance(value, (int, float)) and not isinstance(value, bool) and ZERO_FORMAT.fullmatch(cell.number_format)
+            and value >= 0 and value == int(value)):
+        return str(int(value)).zfill(len(cell.number_format))
+    return value
+
+
 def _sheet_rows(ws, fill_merged=True):
-    grid = [list(cells) for cells in ws.iter_rows(min_row=1, min_col=1, values_only=True)]
+    grid = [[_shown_value(cell) for cell in cells] for cells in ws.iter_rows(min_row=1, min_col=1)]
     if fill_merged:
         for merged in ws.merged_cells.ranges:
-            value = ws.cell(merged.min_row, merged.min_col).value
+            value = _shown_value(ws.cell(merged.min_row, merged.min_col))
             if value is None:
                 continue
             for r in range(merged.min_row, merged.max_row + 1):
@@ -297,6 +309,8 @@ def find_header(rows, header_row="auto"):
     need = max(2, math.ceil(0.6 * widest))
     for position, (_, values) in enumerate(sample[:-1]):
         cells = [v.strip() for v in values if v.strip()]
+        if len(cells) > 1 and len(set(cells)) == 1:  # a merged title row, copied into every column
+            continue
         if len(cells) >= need and sum(not _is_number(c) for c in cells) >= 0.7 * len(cells):
             return position
     return 0
@@ -371,7 +385,8 @@ def table_from_rows(rows, name, options=None, notes=None):
     seen = [normalize_header(h) for h in header]
     repeated = sorted({h for h in seen if seen.count(h) > 1})
     if repeated:
-        raise CleanerError(f"These column names appear more than once: {repeated}. Rename one and try again.")
+        raise CleanerError(f"These column names appear more than once: {repeated}. Rename one and try again."
+                           + _title_hint(position, options))
     wrong = [(n, len(v)) for n, v in data if len(v) != len(header)]
     if wrong:
         examples = "\n".join(f"  line {n}: {count} values" for n, count in wrong[:5])

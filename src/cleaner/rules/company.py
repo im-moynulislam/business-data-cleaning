@@ -33,6 +33,9 @@ SMALL_WORDS = {"and", "of", "the", "for", "de", "du", "la", "le", "von", "van", 
 ACRONYMS_UPPER = {"USA", "UK", "IT", "HR", "AI", "BMW", "IBM", "HP", "SAP", "GM", "UPS", "TV", "PR", "DNA", "KFC", "BBC", "AT&T"}
 
 
+SHORT_AND = re.compile(r"[^\W_]{1,2}&[^\W_]+|[^\W_]+&[^\W_]{1,2}")
+
+
 def _tokens(text):
     return text.replace("&", " & ").split()
 
@@ -71,6 +74,8 @@ def _mc(word):
 
 
 def _case_word(word, keep_caps):
+    if any(c.isdigit() for c in word) or SHORT_AND.fullmatch(word.strip(".,;:()[]\"'")):
+        return word  # 3M, 7-ELEVEN, AT&T: recasing or spacing would change the name
     if re.search(r"[,;](?=.)", word):  # 'BEGUM,MOSAMMAT': each side of the comma is its own word
         return "".join(_case_word(piece, keep_caps) for piece in re.split(r"([,;])", word))
     core = word.strip(".,;:()[]\"'")
@@ -101,7 +106,9 @@ def company_name(value, keep_caps=(), drop_the=False):
     name, ending = split_ending(" ".join(value.split()))
     if drop_the and re.match(r"(?i)the\s+\S", name):
         name = name[4:].lstrip()
-    name = re.sub(r"\s*&\s*", " & ", name).strip()
+    # 'AT&T', 'M&S' are one word; 'SMITH&SONS' and 'A & B' are two
+    name = " ".join(w if SHORT_AND.fullmatch(w) else re.sub(r"\s*&\s*", " & ", w) for w in name.split())
+    name = " ".join(name.split())
     if name and (name == name.upper() or name == name.lower()):
         words = name.split()
         name = " ".join(w.lower() if (i and w.strip(",;").lower() in SMALL_WORDS) else _case_word(w, keep) for i, w in enumerate(words))

@@ -1,10 +1,20 @@
 """Builds the cleaned, review and errors tables from the findings."""
 
-
 import pandas as pd
 
 from cleaner.checks.validate import find_invalid
 from cleaner.constants import FLAGS, NUMBER_TYPES, REASON, REVIEW, ROW
+
+
+def _would_lose(values):
+    """True if writing the column as numbers would change what a value says: a leading + or a leading
+    zero (codes, IDs, phone numbers), or more digits than a computer number holds.
+    A stray "02" in a column of quantities is only padding."""
+    text = values[values != ""].astype(str)
+    digits = text.str.replace(r"[eE].*|\D", "", regex=True).str.lstrip("0").str.len()
+    zero_led = text.str.match(r"-?0\d")
+    return bool((digits > 15).any() or text.str.startswith("+").any() or text.str.match(r"-?0\d\d").any()
+                or (zero_led.any() and zero_led.mean() >= 0.1))
 
 
 def build_results(df, original, settings, rejects, reviews, flags):
@@ -26,7 +36,7 @@ def build_results(df, original, settings, rejects, reviews, flags):
             continue
         values = processed[column]
         # Convert only if every kept value is good. Flagged bad values stay as they are.
-        if not find_invalid(values, spec).any():
+        if not find_invalid(values, spec).any() and not _would_lose(values):
             numbers = pd.to_numeric(values, errors="coerce")
             whole = numbers.notna().any() and (numbers.dropna() % 1 == 0).all()
             if kind == "whole_number" or (spec.get("integer_if_whole") and whole):

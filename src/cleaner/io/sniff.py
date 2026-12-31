@@ -33,10 +33,35 @@ def decode_bytes(raw, encoding="auto"):
         return raw.decode("utf-8"), "utf-8", None
     except UnicodeDecodeError:
         pass
+    mixed = _decode_mixed(raw)
+    if mixed:
+        return mixed
     try:
         return raw.decode("cp1252"), "cp1252", "The file is not UTF-8. Read it as Windows-1252; check special characters."
     except UnicodeDecodeError:
         return raw.decode("latin-1"), "latin-1", "The file is not UTF-8 or Windows-1252. Read it as Latin-1; check special characters."
+
+
+def _decode_mixed(raw):
+    """A UTF-8 file with a few Windows-1252 lines (two exports pasted together): decode line by line,
+    so that the good lines are not garbled. None when no line is clearly UTF-8."""
+    lines, windows, utf8 = [], [], False
+    for number, line in enumerate(raw.splitlines(keepends=True), start=1):
+        try:
+            text = line.decode("utf-8")
+            utf8 = utf8 or not line.isascii()
+        except UnicodeDecodeError:
+            try:
+                text = line.decode("cp1252")
+            except UnicodeDecodeError:
+                text = line.decode("latin-1")
+            windows.append(number)
+        lines.append(text)
+    if not (utf8 and windows):
+        return None
+    shown = ", ".join(map(str, windows[:10])) + (" ..." if len(windows) > 10 else "")
+    return "".join(lines), "utf-8", (f"The file mixes two encodings. {len(windows)} line(s) are not UTF-8 and were read "
+                                     f"as Windows-1252: line {shown}. Check special characters on those lines.")
 
 
 def _field_counts(lines, delimiter):

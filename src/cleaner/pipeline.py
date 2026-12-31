@@ -5,7 +5,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from cleaner.checks.merge import merge_duplicate_rows, review_lost_refusals, review_refused_addresses
+from cleaner.checks.merge import merge_duplicate_rows, review_lost_refusals, review_refused_addresses, review_refused_phones
 from cleaner.checks.reference import add_reference_checks, apply_reference, load_reference, with_reference_canonical
 from cleaner.checks.row_rules import run_checks
 from cleaner.checks.validate import validate_rows
@@ -18,7 +18,7 @@ from cleaner.reports.inventory import add_inventory_checks, build_inventory, fil
 from cleaner.reports.sales import add_sales_summary, build_orders_report
 from cleaner.results import build_results
 from cleaner.rules.column_rules import apply_column_rules, clean_cells
-from cleaner.rules.date_order import resolve_date_orders
+from cleaner.rules.date_order import resolve_date_orders, unsure_date_rows
 from cleaner.rules.derive import derive_columns, derived_names
 from cleaner.rules.company import apply_company_groups
 from cleaner.rules.email import apply_email_domains, apply_email_typos, flag_email_typos
@@ -61,6 +61,7 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
     check_inventory_settings(settings, renamed.columns)
     if inv:
         settings = with_number_columns(settings)
+    guessed_dates = unsure_date_rows(renamed, settings)
     settings, date_notes = resolve_date_orders(renamed, settings)
     notes += date_notes
     cleaned, changes = clean_cells(renamed, settings)
@@ -84,12 +85,17 @@ def clean_file(input_file, settings, label, output_folder="output", sheet=None, 
     active = cleaned.drop(index=list(merged_away)) if merged_away else cleaned
     rejects, reviews, flags = validate_rows(active, settings)
     flag_email_typos(active, settings, flags)
+    for column, rows in guessed_dates.items():
+        for row in active.index.intersection(rows):
+            flags[row].append(f"{column} could be read in either order (day or month first) and was read "
+                              "day first - please check")
     add_reference_checks(findings, rejects, reviews, flags)
     run_checks(active, settings, rejects, reviews, flags)
     review_lost_refusals(active, rejects, reviews, settings)
     for row, why in merged_away.items():
         rejects[row].append(why)
     review_refused_addresses(cleaned, rejects, reviews, settings)
+    review_refused_phones(cleaned, rejects, reviews, settings)
     for row, why in conflicts.items():
         reviews[row].append(why)
     if inv:
