@@ -9,7 +9,9 @@ import re
 import pandas as pd
 
 from cleaner.constants import CHANGE_COLUMNS
+from cleaner.io.readers import normalize_header
 from cleaner.rules.column_rules import header_words
+from cleaner.rules.geo import CA_PROVINCES, POSTAL, REGIONS, US_STATES, format_state
 from cleaner.rules.numbers import BANGLA_DIGITS, read_number_text
 from cleaner.rules.spelling import apply_canonical
 
@@ -112,6 +114,61 @@ def canonical_advice(name, values):
     return "ask"
 
 
+def _share(values, test):
+    return sum(1 for v in values if test(v)) / len(values)
+
+
+def _state_country(values):
+    """US or CA when at least 90% of the values are its states, and Australia does not explain them as well."""
+    shares = {c: _share(values, lambda v: format_state(v, "abbr", c) in REGIONS[c]) for c in ("US", "CA", "AU")}
+    for country in ("US", "CA"):
+        if shares[country] >= 0.9 and shares[country] > shares["AU"]:
+            return country
+    return ""
+
+
+def _postal_shape(values):
+    """"GB", "CA" or "5 digits" when at least 90% of the values have that form, else ""."""
+    for shape, pattern in (("GB", POSTAL["GB"][0].replace(" ", " ?")), ("CA", POSTAL["CA"][0].replace(" ", " ?")),
+                           ("5 digits", POSTAL["US"][0])):
+        if _share(values, lambda v: re.fullmatch(pattern, v.upper())) >= 0.9:
+            return shape
+    return ""
+
+
+def phone_country(df, null_words):
+    """(ISO2, evidence) from the state / province and postal code columns, or None. Phone digits are
+    never looked at. A country column, or evidence that is mixed or unclear, means None.
+    Five digits alone are not evidence (France, Germany ...): only a column called "zip" counts as US."""
+    found, five_digits, evidence = set(), False, []
+    for column in df.columns:
+        words = set(normalize_header(column).split("_"))
+        if words & {"country", "nation", "pays"}:
+            return None
+        state = bool(words & {"state", "province"})
+        postal = any(re.search(r"zip|postal|postcode", w) for w in words)
+        if not (state or postal):
+            continue
+        values = [v.strip() for v in df[column].astype(str) if v.strip() and v.strip().lower() not in null_words]
+        if not values:
+            continue
+        country = _state_country(values) if state else _postal_shape(values)
+        if not country:
+            return None
+        if country == "5 digits":
+            five_digits = True
+            if not any(w.startswith("zip") for w in words):
+                continue
+            country = "US"
+        found.add(country)
+        what = {"US": "US states" if state else "US ZIP codes", "CA": "Canadian provinces" if state else
+                "Canadian postal codes", "GB": "UK postcodes"}[country]
+        evidence.append(f"at least 90% of the values in '{column}' are {what}")
+    if len(found) != 1 or (five_digits and found != {"US"}):
+        return None
+    return found.pop(), " and ".join(evidence)
+
+
 def questions(profile, settings):
     """The lines of "Please confirm"."""
     lines = []
@@ -122,9 +179,13 @@ def questions(profile, settings):
             lines.append(f'{name}: should obvious typos such as gmial.com be corrected? If yes, add "email_typos": true.')
         if column["kind"] != "phone" or "country_column" in spec or spec.get("phone") == "bd":
             continue
-        if "phone" not in spec:
-            lines.append(f'{name}: which country are these phone numbers from? No phone rule was suggested. '
-                         'Add "phone": "intl" and "default_country".')
+        if spec.get("phone") is True:
+            lines.append(f'{name}: which country are these phone numbers from? For now only spaces, dashes and '
+                         'brackets are removed. Change to "phone": "intl" and add "default_country".')
+        elif "default_country" in spec:
+            code, why = profile["phone_country"]
+            lines.append(f'{name}: "default_country": "{code}" was suggested because {why}. Is that the '
+                         'country of the phone numbers written without + ?')
         elif not column.get("all_plus"):
             lines.append(f'{name}: some numbers have no + country code. Which "default_country" should they get?')
     return lines

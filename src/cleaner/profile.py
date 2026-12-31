@@ -16,7 +16,7 @@ from cleaner.io.readers import GARBLED, normalize_header
 from cleaner.io.writers import new_run_folder, write_excel_report
 from cleaner.profile_safety import (canonical_advice, is_address_part, is_bd_international, is_company_column,
                                     is_person_contact, negative_is_wrong, never_a_number, one_case, plain_number, questions,
-                                    says_not_a_name)
+                                    phone_country, says_not_a_name)
 from cleaner.rules.email_kinds import is_disposable, is_role
 from cleaner.rules.geo import format_state, is_state, to_iso2
 from cleaner.rules.web import clean_url, is_url
@@ -32,6 +32,7 @@ SAMPLE = 5000
 ANY_DATE = date_format_list("mixed")
 ID_NAME = re.compile(r"(^|_)(id|code|sku|ref|no|number|zip|postcode|pin)$|^(id|code)_")
 PHONE_NAME = re.compile(r"phone|mobile|tel|contact|whatsapp|cell")
+IDENTIFIER = re.compile(r"(^|_)(id|code|ref)$")  # 'contact_id' is not a phone number
 DATE_NAME = re.compile(r"date|time|_at$|^dob|birth|created|updated")
 NAME_NAME = re.compile(r"(^|_)(name|customer|client|contact_person|supplier|vendor|company)($|_)")
 COUNTRY_NAME = re.compile(r"(^|_)(country|nation|country_code|country_name)($|_)")
@@ -158,8 +159,8 @@ def profile_column(name, series, total_rows):
         bad = [(r, v) for r, v in filled if not BD_PHONE.fullmatch(bd_phone(v.translate(BANGLA_DIGITS)))]
         if bad:
             issue(f"{len(bad)} value(s) are not valid Bangladeshi mobile numbers", bad)
-    elif (PHONE_NAME.search(key) and _ratio(intl, n) >= 0.6) or (
-            _ratio(bd, n) >= 0.5 and (PHONE_NAME.search(key) or any(v.startswith(("0", "+")) for v in sample))):
+    elif not IDENTIFIER.search(key) and ((PHONE_NAME.search(key) and _ratio(intl, n) >= 0.6) or (
+            _ratio(bd, n) >= 0.5 and (PHONE_NAME.search(key) or any(v.startswith(("0", "+")) for v in sample)))):
         # Digits alone never say which country a number is from: a rule needs + prefixes or a country column.
         info["kind"] = "phone"
         info["international"] = _ratio(sum(1 for v in sample if v.startswith(("+", "00"))), n) >= 0.6
@@ -314,6 +315,8 @@ def profile_column(name, series, total_rows):
             spec.pop("case", None)
             spec.pop("canonical", None)
 
+    if POSTAL_NAME.search(key):
+        spec.pop("duplicate", None)  # many people and businesses share one postal code
     if empty == 0 and not found_null:
         spec["missing"] = "review"
     elif empty + sum(found_null.values()) <= 0.2 * total_rows and info["kind"] != "free text":
@@ -348,7 +351,8 @@ def profile_table(df):
     same = texts.duplicated(keep=False)
     result = {"rows": len(df), "columns": columns, "duplicate_rows": int(texts.duplicated().sum()),
               "duplicate_row_numbers": [int(i) for i in df.index[same][:10]],
-              "notes": list(df.attrs.get("notes", []))}
+              "notes": list(df.attrs.get("notes", [])),
+              "phone_country": phone_country(df, NULLISH)}
     return result
 
 
@@ -365,8 +369,14 @@ def suggest_settings(profile, df=None):
             continue
         settings["columns"][column["key"]] = dict(column["spec"])
     country = next((c["key"] for c in profile["columns"] if c["kind"] == "country"), None)
+    hint = profile.get("phone_country")
     for column in profile["columns"]:
         spec = settings["columns"].get(column["key"], {})
+        if column["kind"] == "phone" and not country:
+            if hint:
+                spec.update(phone="intl", default_country=hint[0], invalid="review")
+            elif "phone" not in spec:  # no evidence of a country: only separators are removed
+                spec.update(phone=True, invalid="flag")
         if column["kind"] == "phone" and country:
             only_bd = next(c for c in profile["columns"] if c["key"] == country).get("only_bd")
             spec.update({"phone": "bd"} if only_bd else {"phone": "intl", "country_column": country}, invalid="review")
@@ -383,7 +393,7 @@ def suggest_settings(profile, df=None):
         read["fix_mojibake"] = True
     if read:
         settings["read"] = read
-    names = [c for c in profile["columns"] if NAME_NAME.search(c["key"]) and c["kind"] == "text"]
+    names = [c for c in profile["columns"] if (NAME_NAME.search(c["key"]) or c["key"] == "nom") and c["kind"] == "text"]
     contacts = [c["key"] for c in profile["columns"] if c["kind"] in ("email", "phone (Bangladesh)", "phone")]
     first = next((c["key"] for c in profile["columns"] if re.search(r"first|given|fname", c["key"]) and c["kind"] == "person name"), None)
     last = next((c["key"] for c in profile["columns"] if re.search(r"last|sur|family|lname", c["key"]) and c["kind"] == "person name"), None)
@@ -391,7 +401,7 @@ def suggest_settings(profile, df=None):
         settings["columns"]["full_name"] = {}
         settings["derive"] = [{"type": "concat", "column": "full_name", "from": [first, last], "separator": " "}]
         settings["duplicate_groups"] = [{"columns": ["full_name"], "similar": 0.85, "same_any": contacts, "action": "review"}]
-    elif names and contacts:
+    elif contacts and (names := names or [c for c in profile["columns"] if c["kind"] == "company"]):
         # Same name written a little differently AND the same phone or email: very few false alarms
         settings["duplicate_groups"] = [{"columns": [names[0]["key"]], "similar": 0.85, "same_any": contacts,
                                          "action": "review"}]

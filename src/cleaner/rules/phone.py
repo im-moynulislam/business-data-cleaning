@@ -28,6 +28,26 @@ def looks_like_several(value):
     return "/" in value and len(re.sub(r"\D", "", value.split("/")[0])) >= MIN_PHONE_DIGITS
 
 
+# Signs that removing the separators would glue two things together or add a digit.
+NOT_SAFE_TO_JOIN = re.compile(
+    r"[\r\n\t]"                                  # two lines
+    r"|^\+?\d+\.0+$"                             # 5145550001.0 from Excel: the 0 is not a digit of the number
+    r"|^(\+|00).*\(\s*0\s*\)"                    # +44 (0)1524: the 0 is not dialled after +44
+    r"|\s-\s"                                    # a range, or an extension after a dash
+    r"|\d\s*\(\d{1,6}\)$"                        # 418 629-0001 (201)
+    r"|\d{3}[-.]\d{4}\D.*\d{3}[-.]\d{4}"         # 629-0001 629-0002
+    r"|^\(?\d{3}\)?[ .-]*\d{3}[ .-]+\d{4}\D+\d"  # anything after 418 629 0001
+    r"|\d{6,}\D+\d{1,4}$"                        # 01524 400001 201
+    r"|\d{7,}\s+\d{7,}"                          # two long numbers
+    r"|^\d{4}[-./]\d{1,2}[-./]\d{1,2}$|^\d{1,2}[-./]\d{1,2}[-./]\d{4}$")  # a date
+
+
+def safe_to_strip(value):
+    """True when the text is clearly one number, so "phone": true may remove its separators."""
+    text = value.strip()
+    return 7 <= len(re.sub(r"\D", "", text)) <= 15 and not NOT_SAFE_TO_JOIN.search(text)
+
+
 def _bd_phone_one(value):
     """Clean one Bangladeshi mobile number -> 01XXXXXXXXX, or return value unchanged."""
     text = value.strip()

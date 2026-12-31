@@ -89,7 +89,7 @@ def test_units_are_never_letters_stuck_to_numbers():
     ["01712345678", "01812345678"], ["212-555-0101", "(415) 555-0102"]])
 def test_no_country_is_guessed_from_digits(tmp_path, values):
     spec = _suggest(phone=values)["phone"]
-    assert "phone" not in spec and "duplicate" not in spec
+    assert spec["phone"] is True and "default_country" not in spec and "duplicate" not in spec  # TASK 29
     assert "default_country" in _report(tmp_path, {"phone": values})
 
 

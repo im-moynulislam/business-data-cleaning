@@ -64,6 +64,12 @@ def _ending(tail):
     return ENDING_OF.get(key) or ENDING_OF.get(compact) or ""
 
 
+def _mc(word):
+    """Mcmillen -> McMillen in each part of a hyphenated word, the same rule person names use.
+    "Mac" is never guessed (Machinery)."""
+    return "-".join("Mc" + p[2].upper() + p[3:] if re.match(r"Mc[a-z]{2,}", p) else p for p in word.split("-"))
+
+
 def _case_word(word, keep_caps):
     if re.search(r"[,;](?=.)", word):  # 'BEGUM,MOSAMMAT': each side of the comma is its own word
         return "".join(_case_word(piece, keep_caps) for piece in re.split(r"([,;])", word))
@@ -85,8 +91,8 @@ def _case_word(word, keep_caps):
         return word  # HP, SKF, BMW: no vowels, kept as written
     if "'" in word or "-" in word:
         # a capital after ' only before two letters: O'Brien, but Bob's
-        return re.sub(r"(^|-|'(?=[^\W\d_]{2}))([^\W\d_])", lambda m: m.group(1) + m.group(2).upper(), word.lower())
-    return word[:1].upper() + word[1:].lower()
+        return _mc(re.sub(r"(^|-|'(?=[^\W\d_]{2}))([^\W\d_])", lambda m: m.group(1) + m.group(2).upper(), word.lower()))
+    return _mc(word[:1].upper() + word[1:].lower())
 
 
 def company_name(value, keep_caps=(), drop_the=False):

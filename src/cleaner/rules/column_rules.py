@@ -14,7 +14,7 @@ from cleaner.rules.company import company_name
 from cleaner.rules.geo import format_country, format_postal, format_state, to_iso2
 from cleaner.rules.intl_phone import format_phone
 from cleaner.rules.names import job_title_case, name_case, strip_honorific
-from cleaner.rules.phone import bd_phone, looks_like_several, split_phone_list
+from cleaner.rules.phone import bd_phone, looks_like_several, safe_to_strip, split_phone_list
 from cleaner.rules.spelling import _words
 from cleaner.rules.web import clean_url
 from cleaner.rules.unicode import tidy_unicode
@@ -73,10 +73,10 @@ def apply_column_rules(value, spec, country=""):
     elif spec.get("phone"):
         phone_parts = split_phone_list(value)
         if phone_parts is not None:
-            if all(re.fullmatch(r"\+?[\d\s()./-]+", p) for p in phone_parts):
+            if all(re.fullmatch(r"\+?[\d\s()./-]+", p) and safe_to_strip(p) for p in phone_parts):
                 step(";".join(re.sub(r"[\s()./-]", "", p) for p in phone_parts),
                      "multiple phone numbers cleaned and separated with ;")
-        elif not looks_like_several(value) and re.fullmatch(r"\+?[\d\s()./-]+", value):
+        elif not looks_like_several(value) and re.fullmatch(r"\+?[\d\s()./-]+", value) and safe_to_strip(value):
             step(re.sub(r"[\s()./-]", "", value), "removed phone separators")
     if spec.get("id_format"):
         step(format_id(value, spec["id_format"]), "ID written in the usual form")

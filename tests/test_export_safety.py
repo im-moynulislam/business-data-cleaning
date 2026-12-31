@@ -101,7 +101,7 @@ def test_skip_reasons_are_printed_and_warned_above_20_percent(tmp_path, capsys, 
 def test_map_helper_suggests_only_clear_matches(tmp_path, capsys):
     columns = ["business_name", "Courriel", "telephone1", "Code Postal", "zip_code", "Internet",
                "name", "email_opt_out", "licence"]
-    run = _run_folder(tmp_path, columns, [["Made Up Bakery"] + ["x"] * 8])
+    run = _run_folder(tmp_path, columns, [["Made Up Bakery"] + ["x"] * 4 + ["www.made-up.example"] + ["x"] * 3])
     code, out = _map(run)
     assert code == 0
     assert json.loads(out.read_text(encoding="utf-8-sig")) == {

@@ -43,6 +43,17 @@ To verify the input hash later:
 python -m cleaner.jobs check "$HOME\RowMendJobs\2026-12-29_acme"
 ```
 
+### New kind of file? Get suggested settings first
+
+```powershell
+python -m cleaner "C:\path\to\client_leads.csv" --profile
+```
+
+Read `profile.md`, especially **Please confirm**, before you use `suggested_settings.json`:
+- **Phone numbers with no clear country** get `"phone": true`. Only spaces, dashes, dots and brackets are removed; unclear values (extensions, two numbers) stay as written. Numbers are **not** checked, even though `"invalid": "flag"` is written there. Ask the client for the country, then use `"phone": "intl"` with `"default_country"`.
+- **A suggested `"default_country"`** comes from the state, province or postal code columns, never from the phone digits. The reason is shown. Confirm it with the client.
+- **Duplicate rules** from the profiler only send rows to review; nothing is merged.
+
 ## 4. Run the whole CRM job
 
 ```powershell

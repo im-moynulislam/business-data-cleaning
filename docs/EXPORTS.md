@@ -34,7 +34,14 @@ The default is `--records contacts`. Use `companies` for lists of businesses wit
 ```bash
 python -m cleaner.export_map <run_folder> --target hubspot|salesforce [--records contacts|companies] --out my_map.json
 ```
-It writes one entry for every data column: a CRM header where the whole column name is in a short fixed list, otherwise `null` (left out). If two columns match one header, neither gets it. Consent/suppression columns get `""`: replace it with a header or `null`, or the export refuses. It never overwrites a file and never applies it. Open the file, check it, then pass it with `--map`.
+It writes one entry for every data column: a CRM header where the whole column name is in a short fixed list, otherwise `null` (left out). If two columns match one header, neither gets it.
+
+The values are checked too (they are never printed):
+- A column that is mostly email addresses is never suggested as a website or phone. If its name says so, it is suggested as the email header (contacts, when no other column has it), otherwise `null`. The screen says which.
+- A website header needs mostly web addresses. A column with `website` anywhere in its name (such as `service's_website_(if_available)`) is suggested when its values are web addresses.
+- With `--records companies` only, a column called `name` or `nom` is suggested as the company name, if no clearer company column exists.
+
+Consent/suppression columns get `""`: replace it with a header or `null`, or the export refuses. It never overwrites a file and never applies it. Open the file, check it, then pass it with `--map`.
 
 ## Verification status (checked 2026-12-29)
 

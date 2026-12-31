@@ -36,7 +36,7 @@ FIXED_CATEGORIES = (
     ("disposable email", "Disposable email domain"), ("missing required", "Missing required value"),
     ("duplicate", "Duplicate record"), ("test record", "Test or placeholder record"),
     ("removed commas / currency symbol", "Commas or currency symbols removed"),
-    ("trimmed spaces", "Extra spaces removed"), ("converted to lowercase", "Converted to lowercase"), ("converted to uppercase", "Converted to uppercase"),
+    ("trimmed spaces", "Extra spaces removed"), ("repeated spaces", "Extra spaces removed"), ("converted to lowercase", "Converted to lowercase"), ("converted to uppercase", "Converted to uppercase"),
     ("removed unit text", "Unit words removed from numbers"), ("k written as", "Short number written in full"),
     ("excel date number", "Excel date number written as a date"),
     ("removed hidden", "Hidden characters removed"), ("title", "Title removed from name"),
