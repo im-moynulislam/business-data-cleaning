@@ -40,7 +40,11 @@ src/cleaner/
   export_salesforce.py  Salesforce only: TRUE/FALSE checkboxes, state without country, --country
   export_map.py         suggests a column map for the export (see EXPORTS.md)
   consent_terms.py      unsubscribe and consent words in 8 languages, used by merge, export and advisor
-  shopify/              Shopify updates: export_read.py (store export), supplier_read.py (supplier price file)
+  shopify/              Shopify updates: export_read.py (store export), supplier_read.py (supplier price/stock),
+                        supplier_settings.py (saved supplier JSON settings), match.py (SKU matching),
+                        safety.py (limits and approvals), stock.py (stock matching),
+                        update_file.py (verified update CSVs), report.py (reports),
+                        client_report.py (HTML summary), safe_errors.py (no cell values in errors), job.py (job runs and --approve), __main__.py (CLI)
   jobs.py               one private folder per client job
   job_delete.py         safe deletion that never follows links
 tests/                  one file per topic, golden tests, structure tests
