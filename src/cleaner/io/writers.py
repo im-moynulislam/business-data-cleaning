@@ -18,11 +18,14 @@ _UNSAFE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
 def new_run_folder(output_folder, label):
     parent = Path(output_folder) / label
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
+    # Made before the loop: if a file is in the way, Windows raises FileExistsError
+    # for it, which the loop would take for "this name is used" and never end.
+    parent.mkdir(parents=True, exist_ok=True)
     number = 1
     while True:
         folder = parent / (stamp if number == 1 else f"{stamp}_{number}")
         try:
-            folder.mkdir(parents=True)
+            folder.mkdir()
             return folder
         except FileExistsError:
             number += 1
