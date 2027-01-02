@@ -8,6 +8,7 @@ import pytest
 from cleaner import export_map, exports
 from cleaner.advisor import _is_consent_col as advisor_sees
 from cleaner.checks.merge import _merge_wins_mode, merge_duplicate_rows, review_lost_refusals
+from cleaner.consent_terms import is_consent_column
 from cleaner.errors import CleanerError
 from cleaner.pipeline import clean_file
 
@@ -85,7 +86,7 @@ def test_names_in_both_directions(form):
 @pytest.mark.parametrize("name", LOOK_ALIKES)
 def test_look_alikes_are_not_caught(name):
     assert _merge_wins_mode(name, {}) == "off"
-    assert not exports._is_consent_col(name)
+    assert not is_consent_column(name)
     assert not advisor_sees(name)
 
 
@@ -152,7 +153,7 @@ def test_negated_consent_name_never_picks_a_winner(name, survivor):
         assert conflicts, pair
         assert kept == pair[0 if survivor == "first" else 1]  # the kept row is not overwritten
     assert _merge(name, "yes", "yes", survivor)[1] == {}
-    assert exports._is_consent_col(name)
+    assert is_consent_column(name)
     assert export_map.suggest_map([name], "hubspot")[0][name] == ""
 
 

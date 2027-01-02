@@ -11,7 +11,7 @@ import pandas as pd
 from cleaner.constants import CHANGE_COLUMNS
 from cleaner.io.readers import normalize_header
 from cleaner.rules.column_rules import header_words
-from cleaner.rules.geo import CA_PROVINCES, POSTAL, REGIONS, US_STATES, format_state
+from cleaner.rules.geo import POSTAL, REGIONS, format_state
 from cleaner.rules.numbers import BANGLA_DIGITS, read_number_text
 from cleaner.rules.spelling import apply_canonical
 

@@ -11,7 +11,6 @@ from pathlib import Path
 
 import pandas as pd
 
-from cleaner.consent_terms import is_consent_column as _is_consent_col
 from cleaner.consent_terms import may_hold_refusals
 from cleaner.errors import CleanerError
 from cleaner.export_salesforce import SalesforceRules, print_salesforce
